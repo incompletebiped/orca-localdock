@@ -22,6 +22,7 @@ LocalDock uses Orca's plugin host API 1 (manifest format 2, Orca 1.4.274 or late
 - **What LocalDock does instead:** it uses the hosts in the user's SSH config, like the ork-db plugin. `ssh -G <alias>` resolves each one exactly as `ssh` would, `ssh-keygen -F` checks the server's key against `known_hosts`, and LocalDock opens one connection of its own (`packages/core/src/ssh/sshConfig.ts`, `SshConnection.ts`) with the user's identity files and agent. Spawning `ssh` per command would also work, but each spawn is a full SSH login (several seconds on a distant server), and a sync runs many commands. Sites saved with an Orca SSH host id (by an earlier, since-retired build that used Orca's hosts) are found through `orca host list` when an SSH config alias has the same name.
 - **Limits:** hosts added only in Orca's settings (not in the SSH config) don't show up; jump hosts (`ProxyJump`, `ProxyCommand`) aren't supported; passphrase-protected keys need the agent.
 - **In the code:** `PluginOrcaHost.listSshHosts()`, `findSshHost()` and `openSession()` in `packages/orca-plugin/src/worker/orca/pluginHost.ts`. If Orca adds an SSH API, only these change.
+- **Plan:** [ORCA-SSH-PLAN.md](ORCA-SSH-PLAN.md) proposes an Orca API that keeps LocalDock's streaming (a live stream per command over Orca's connection).
 
 ## Also on the wishlist
 

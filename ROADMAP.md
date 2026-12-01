@@ -53,7 +53,7 @@
 
 See [docs/ORCA-GAPS.md](docs/ORCA-GAPS.md).
 
-- [ ] Orca's SSH hosts and connections for plugins (LocalDock uses the SSH config until then). What LocalDock would gain is in the README's "Roadmap: using Orca's SSH hosts".
+- [ ] Orca's SSH hosts and connections for plugins (LocalDock uses the SSH config until then). What LocalDock would gain is in the README's "Roadmap: using Orca's SSH hosts"; the proposed Orca API that keeps streaming, and the steps to get there, are in [docs/ORCA-SSH-PLAN.md](docs/ORCA-SSH-PLAN.md).
 - [ ] A host API for Orca's browser, to replace the CLI call used for links
 - [ ] An "Add Project" source, and Source Control provider integration
 
