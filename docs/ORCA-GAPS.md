@@ -1,6 +1,6 @@
 # What LocalDock needs from Orca
 
-LocalDock uses Orca's plugin host API 1 (manifest format 2, Orca 1.4.248 or later) for everything Orca offers plugins. Where Orca has no plugin API yet (its SSH hosts, its browser), LocalDock uses the same thing a terminal would, as described below.
+LocalDock uses Orca's plugin host API 1 (manifest format 2, Orca 1.4.274 or later) for everything Orca offers plugins. Where Orca has no plugin API yet (its SSH hosts, its browser), LocalDock uses the same thing a terminal would, as described below.
 
 ## What LocalDock uses today
 

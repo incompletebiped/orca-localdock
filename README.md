@@ -17,7 +17,9 @@
    - **Start / Stop** the local site, and open it, WP Admin or Mailpit in Orca's browser (the local URL is a link too). LocalDock starts Docker Desktop if needed, and offers to quit it and free disk space when no site is running.
    - **Database:** pull the live database, or push selected table groups (content, settings, …) with an automatic server-side backup and rollback.
 
-A status bar item shows the site and its pending changes (↑ to push, ↓ to pull); click it to check the server.
+A status bar item shows the site and its pending changes (↑ to push, ↓ to pull, ⚠ changed on both sides); click it to check the server.
+
+<img src="docs/media/status-bar.png" alt="The LocalDock status bar item: example.com ↑3 ↓2 ⚠1" width="158">
 
 Nothing is installed on your server, and LocalDock stores no server details: it reads your SSH config each time and trusts only the host keys in your `known_hosts`.
 
@@ -42,7 +44,7 @@ Screenshots use made-up sample data (example.com). See [docs/media](docs/media/R
 
 ### What you need
 
-- [Orca](https://github.com/stablyai/orca) 1.4.248 or later, with plugins turned on (**Settings → Plugins**)
+- [Orca](https://github.com/stablyai/orca) 1.4.274 or later, with plugins turned on (**Settings → Plugins**)
 - [DDEV](https://ddev.com/get-started/) and the Docker it uses (Docker Desktop, OrbStack, Colima, …), to run sites locally. You can pull a site without them and start it later.
 - OpenSSH: `ssh` and `ssh-keygen`, built into Windows 10 and later, macOS and Linux
 - SSH access to a cPanel server, as root (sees every account on a WHM server) or as a cPanel account's own user (sees that account's sites). Jump hosts (`ProxyJump`) aren't supported yet.
@@ -164,6 +166,16 @@ orca plugin dev request . state        # call the worker as the panel does
 
 The LocalDock tab appears in the right sidebar and follows the project you focus. Create a new, empty project, focus it, and click **Use LocalDock in this project**.
 
+## Release a new version
+
+The Orca plugin directory lists the plugin from its `vX.Y.Z` tags. From an up-to-date `main` with nothing uncommitted:
+
+```sh
+npm run release -- patch     # or minor, major, or an exact version such as 0.2.0
+```
+
+It sets the version in `orca-plugin.json`, runs the checks CI runs and `orca plugin validate`, then asks before it commits, tags and pushes both. The listing updates within about 30 minutes; add `--wait` to keep checking until it does. CI also fails a tag that doesn't match the manifest's version.
+
 ## Clear a pulled site out of a project
 
 An unfinished pull can be cleared from the tab (**Start over**). To clear a finished pull, or from a terminal:
@@ -183,6 +195,7 @@ plugin/                 the built worker and panel Orca runs (committed; made by
 packages/core/          sync engine, independent of Orca (TypeScript, tested)
 packages/orca-plugin/   the plugin's source: worker, sidebar panel, preview, build script
 docs/media/             icon, cover, screenshots and how they're made
+scripts/release.mjs     npm run release: version, checks, tag and push
 docs/ORCA-GAPS.md       which Orca APIs LocalDock uses, what Orca still needs to add, and where each gap lives
 docs/ARCHITECTURE.md    how the pieces fit together
 ```

@@ -16,7 +16,8 @@
     "typecheck": "tsc -b packages/core && tsc -p packages/orca-plugin",
     "lint": "eslint .",
     "test": "vitest run",
-    "reset-project": "tsc -b packages/core && node packages/core/scripts/reset-project.mjs"
+    "reset-project": "tsc -b packages/core && node packages/core/scripts/reset-project.mjs",
+    "release": "node scripts/release.mjs"
   },
   "devDependencies": {
     "@types/node": "^22.20.5",
