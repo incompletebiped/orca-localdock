@@ -31,7 +31,7 @@
 - [ ] Run `orca plugin validate` in CI (needs the Orca CLI on the runner)
 - [ ] Release script: version in the manifest matches the `vX.Y.Z` tag, push the tag, check `orca.dev/plugins/incompletebiped/orca-localdock`
 - [x] A hero image: the manifest `cover` (16:10) and the top of the README, plus a GitHub social preview image (`docs/media/social-preview.png`)
-- [ ] Set the social preview in the repo settings (Settings → General → Social preview; GitHub has no API for it)
+- [x] Set the social preview in the repo settings (Settings → General → Social preview; GitHub has no API for it)
 - [x] Screenshots of the sidebar in the README and the manifest, from made-up sample data (example.com)
 - [x] README install steps and an "Access it asks for" section
 - [ ] A status bar screenshot
