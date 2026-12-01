@@ -3,7 +3,7 @@
   "execution": "trusted-worker",
   "id": "localdock",
   "name": "LocalDock",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "Pull WordPress sites from cPanel servers over SSH, run them locally with DDEV, and sync changes back like Source Control.",
   "license": "MIT",
   "repository": "https://github.com/incompletebiped/orca-localdock",
