@@ -121,20 +121,11 @@ What it does with that access:
 | Servers over SSH, through your own SSH config (`ssh -G`, your keys and agent, `known_hosts`) | ✅ Working |
 | Resuming an interrupted pull; a dropped connection fails the step instead of hanging | ✅ Working |
 
-Orca doesn't share its own SSH hosts with plugins yet, which is why LocalDock reads your SSH config instead. See **[docs/ORCA-GAPS.md](docs/ORCA-GAPS.md)** for what LocalDock uses from Orca and what it's still missing, and the roadmap below for what changes once it can.
+Orca doesn't share its own SSH hosts with plugins yet, which is why LocalDock reads your SSH config instead. See **[docs/ORCA-GAPS.md](docs/ORCA-GAPS.md)** for what LocalDock uses from Orca and what it's still missing, and [ROADMAP.md](ROADMAP.md) for what changes once it can.
 
-## Roadmap: using Orca's SSH hosts
+## Roadmap
 
-Today LocalDock only sees servers in `~/.ssh/config`. Orca has its own SSH hosts (**Settings → SSH**), but plugins can't use them yet. If Orca opens them to plugins (listing the hosts, and running commands and transferring files over Orca's connection), LocalDock would switch to them:
-
-- [ ] **Servers set up in Orca show up in LocalDock.** Add a server once in Orca's settings and pull from it; no `~/.ssh/config` entry, and nothing to keep in sync between the two.
-- [ ] **Orca handles logging in.** Keys, passphrases and new host keys would go through Orca's own prompts, so there's no "connect once with `ssh` in a terminal" step, and passphrase-protected keys work without an agent. LocalDock would never read a key file itself.
-- [ ] **Jump hosts.** Servers behind a bastion (`ProxyJump`) would work wherever Orca's connection does.
-- [ ] **One connection, kept alive by Orca.** LocalDock would share Orca's connection to a server (the one its remote projects and terminals use) instead of logging in again, and Orca would reconnect after sleep or a network change.
-- [ ] **Sites tied to Orca's host id, not an alias name.** Renaming a `Host` alias wouldn't strand a pulled site.
-- [ ] **The same speed.** Parallel archive downloads and resumable pulls stay, as long as Orca's connection can run several commands at once.
-
-Only the host layer would change (`PluginOrcaHost.listSshHosts()`, `findSshHost()` and `openSession()` in `packages/orca-plugin/src/worker/orca/pluginHost.ts`). The SSH config would stay as a fallback for servers that aren't in Orca.
+See [ROADMAP.md](ROADMAP.md), including what changes once LocalDock can use Orca's SSH hosts.
 
 ## Try the panel
 
