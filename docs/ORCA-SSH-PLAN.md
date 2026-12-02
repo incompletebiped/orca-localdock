@@ -100,4 +100,4 @@ Orca opens the command on its own connection and passes the channel to the worke
 - [ ] Orca-backed `listSshHosts()`, `findSshHost()` and `openSession()` when the methods exist. The SSH config stays as the fallback for older Orca and servers not added in Orca.
 - [ ] `RemoteShell` over the stream socket. `RemoteFs` small calls over `ssh.fs.*`; uploads over a tar stream.
 - [ ] Save Orca's host id with each site, and keep finding older sites saved by alias.
-- [ ] Update `docs/ORCA-GAPS.md`, `ARCHITECTURE.md`, `SECURITY.md`, the README's "Roadmap: using Orca's SSH hosts" and the manifest's capabilities.
+- [ ] Update `docs/ORCA-GAPS.md`, `ARCHITECTURE.md`, `SECURITY.md`, ROADMAP.md's "Use Orca's SSH hosts" and the manifest's capabilities.
