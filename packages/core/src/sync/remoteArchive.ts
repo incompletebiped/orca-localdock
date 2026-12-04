@@ -3,8 +3,8 @@ import { once } from 'node:events';
 import { createWriteStream } from 'node:fs';
 import * as fs from 'node:fs/promises';
 import * as path from 'node:path';
-import type { Writable } from 'node:stream';
-import { Parser, type ReadEntry } from 'tar';
+import { PassThrough } from 'node:stream';
+import { entries, type ReadEntry } from 'tar';
 import { LocalDockError } from '../errors.js';
 import type { RemoteShell } from '../ssh/types.js';
 import { renameRetry } from '../util/fsRetry.js';
@@ -117,71 +117,76 @@ async function downloadOne(
   options: { signal: AbortSignal; onBytes: (n: number) => void; onFile?: (rel: string, entry: BaselineEntry) => void },
 ): Promise<void> {
   const pending = new Map(wanted);
-  const writes: Promise<void>[] = [];
-  let current: ReadEntry | undefined;
-  const parser = new Parser({ strict: true });
-  parser.on('entry', (entry: ReadEntry) => {
-    current = entry;
-    const rel = entry.path.replace(/^\.\//, '');
-    const meta = pending.get(rel);
-    if (!meta || !REGULAR.has(entry.type)) {
-      entry.resume();
-      return;
-    }
-    pending.delete(rel);
-    writes.push(
-      writeEntry(entry, siteDir, rel, options.onBytes).then(
-        async ({ hash, file }) => {
-          const st = await fs.stat(file);
-          const entry = { hash, size: st.size, remoteMtime: meta.mtime, localMtimeMs: st.mtimeMs };
-          result.files[rel] = entry;
-          options.onFile?.(rel, entry);
-        },
-        (err: unknown) => {
-          result.failed.push({ path: rel, error: err instanceof Error ? err.message : String(err) });
-        },
-      ),
-    );
-  });
-  const parsed = new Promise<void>((resolve, reject) => {
-    parser.on('end', resolve);
-    parser.on('error', (err: Error) => reject(new LocalDockError(`The server's file archive was unreadable: ${err.message}`, 'REMOTE_COMMAND_FAILED')));
-  });
 
   // --ignore-failed-read: a file deleted or unreadable since listing is skipped, not fatal (reported below).
   const command = `cd ${shq(root)} && tar -czf - --null --no-recursion --ignore-failed-read -T -`;
   // Every name starts with ./ so none can be read as a tar option (GNU tar before 1.29 does that with
   // names like --directory=/root even after --null). The ./ comes back in the archive and is stripped.
   const list = [...wanted.keys()].map((rel) => `./${rel}\0`).join('');
+
+  // The archive is read as it arrives: the command writes into `input`, the tar reader pulls from it.
+  const input = new PassThrough();
+  let execError: unknown;
+  const run = shell.exec(command, { stdin: list, stdout: input, signal: options.signal }).then(
+    (res) => {
+      // GNU tar: 0 = fine, 1 = some file changed while it was read (still archived), 2+ = failure.
+      if (res.code > 1) {
+        throw new LocalDockError(`Archiving server files failed (exit ${res.code}): ${res.stderr.trim() || 'no output'}`, 'REMOTE_COMMAND_FAILED');
+      }
+      input.end();
+    },
+  ).catch((err: unknown) => {
+    // Cancelled, cut off or failed: end the reader too, so the entry being written stops and its file is closed.
+    execError = err;
+    input.destroy(err instanceof Error ? err : new Error(String(err)));
+  });
+
   try {
-    const res = await shell.exec(command, { stdin: list, stdout: parser as unknown as Writable, signal: options.signal });
-    // GNU tar: 0 = fine, 1 = some file changed while it was read (still archived), 2+ = failure.
-    if (res.code > 1) {
-      throw new LocalDockError(`Archiving server files failed (exit ${res.code}): ${res.stderr.trim() || 'no output'}`, 'REMOTE_COMMAND_FAILED');
+    // gzip is detected and decompressed by the reader. The ratio check is off: the input is the user's own server.
+    for await (const entry of entries(input as AsyncIterable<Uint8Array>, { strict: true, maxDecompressionRatio: Infinity })) {
+      const rel = entry.path.replace(/^\.\//, '');
+      const meta = pending.get(rel);
+      // An entry that isn't read is skipped when the next one is.
+      if (!meta || !REGULAR.has(entry.type)) continue;
+      pending.delete(rel);
+      const written = await writeEntry(entry, siteDir, rel, options.onBytes);
+      if ('error' in written) {
+        result.failed.push({ path: rel, error: written.error });
+        continue;
+      }
+      const st = await fs.stat(written.file);
+      const baseline = { hash: written.hash, size: st.size, remoteMtime: meta.mtime, localMtimeMs: st.mtimeMs };
+      result.files[rel] = baseline;
+      options.onFile?.(rel, baseline);
     }
-    parser.end();
-    await parsed;
   } catch (err) {
-    // Cancelled or cut off: stop the entry being written so its file is closed, not left waiting for data.
-    parsed.catch(() => {});
-    current?.destroy();
-    throw err;
-  } finally {
-    // In-flight writes never reject; let them settle so nothing writes after we return.
-    await Promise.all(writes);
+    if (execError === undefined) {
+      // The archive itself is bad. `run` can't reject; the caller's abort stops the command.
+      throw new LocalDockError(`The server's file archive was unreadable: ${err instanceof Error ? err.message : String(err)}`, 'REMOTE_COMMAND_FAILED');
+    }
   }
+  await run;
+  if (execError !== undefined) throw execError;
   for (const rel of pending.keys()) result.failed.push({ path: rel, error: 'Not in the server archive (deleted or unreadable since listing)' });
 }
 
-/** Stream one archive entry to its file via a temp name, hashing on the way. Always consumes the entry. */
-async function writeEntry(entry: ReadEntry, siteDir: string, rel: string, onBytes: (n: number) => void): Promise<{ hash: string; file: string }> {
+/**
+ * Stream one archive entry to its file via a temp name, hashing on the way. A local problem
+ * (folder, disk) is returned as `error` and the rest of the body is read past; a broken or
+ * cancelled archive throws.
+ */
+async function writeEntry(
+  entry: ReadEntry,
+  siteDir: string,
+  rel: string,
+  onBytes: (n: number) => void,
+): Promise<{ hash: string; file: string } | { error: string }> {
   let file: string;
   try {
     file = localJoin(siteDir, rel);
     await fs.mkdir(path.dirname(file), { recursive: true });
   } catch (err) {
-    entry.resume();
-    throw err;
+    return { error: err instanceof Error ? err.message : String(err) };
   }
   const tmp = `${file}${PART_SUFFIX}`;
   const out = createWriteStream(tmp);
@@ -189,22 +194,32 @@ async function writeEntry(entry: ReadEntry, siteDir: string, rel: string, onByte
   out.on('error', (err) => (writeError ??= err));
   const hash = createHash('sha1');
   let complete = false;
+  const reader = entry.body.getReader();
   try {
-    for await (const chunk of entry as AsyncIterable<Buffer>) {
+    for (;;) {
+      const { done, value } = await reader.read();
+      if (done) break;
+      // Chunks are views into the reader's input: copy before handing one to the file stream.
+      const chunk = Buffer.from(value);
       hash.update(chunk);
       onBytes(chunk.length);
       // After a write error keep reading, so the archive stream moves on to the next file.
       // once() rejects on 'error' itself; racing a second once(out, 'error') left one listener behind per wait.
       if (!writeError && !out.write(chunk)) await once(out, 'drain').catch(() => {});
     }
-    complete = !entry.destroyed;
+    complete = true;
   } finally {
+    reader.releaseLock();
     out.end();
     await once(out, 'close').catch(() => {});
     if (writeError || !complete) await fs.rm(tmp, { force: true });
   }
-  if (writeError) throw writeError;
-  if (!complete) throw new LocalDockError('Download stopped part-way', 'CANCELLED');
-  await renameRetry(tmp, file);
+  if (writeError) return { error: writeError.message };
+  try {
+    await renameRetry(tmp, file);
+  } catch (err) {
+    await fs.rm(tmp, { force: true });
+    return { error: err instanceof Error ? err.message : String(err) };
+  }
   return { hash: hash.digest('hex'), file };
 }
