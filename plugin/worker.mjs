@@ -5,11 +5,11 @@ var __getOwnPropDesc = Object.getOwnPropertyDescriptor;
 var __getOwnPropNames = Object.getOwnPropertyNames;
 var __getProtoOf = Object.getPrototypeOf;
 var __hasOwnProp = Object.prototype.hasOwnProperty;
-var __require = /* @__PURE__ */ ((x) => typeof require !== "undefined" ? require : typeof Proxy !== "undefined" ? new Proxy(x, {
+var __require = /* @__PURE__ */ ((x2) => typeof require !== "undefined" ? require : typeof Proxy !== "undefined" ? new Proxy(x2, {
   get: (a, b2) => (typeof require !== "undefined" ? require : a)[b2]
-}) : x)(function(x) {
+}) : x2)(function(x2) {
   if (typeof require !== "undefined") return require.apply(this, arguments);
-  throw Error('Dynamic require of "' + x + '" is not supported');
+  throw Error('Dynamic require of "' + x2 + '" is not supported');
 });
 var __commonJS = (cb, mod) => function __require2() {
   try {
@@ -22,13 +22,13 @@ var __export = (target, all) => {
   for (var name in all)
     __defProp(target, name, { get: all[name], enumerable: true });
 };
-var __copyProps = (to2, from, except, desc) => {
+var __copyProps = (to, from, except, desc) => {
   if (from && typeof from === "object" || typeof from === "function") {
     for (let key of __getOwnPropNames(from))
-      if (!__hasOwnProp.call(to2, key) && key !== except)
-        __defProp(to2, key, { get: () => from[key], enumerable: !(desc = __getOwnPropDesc(from, key)) || desc.enumerable });
+      if (!__hasOwnProp.call(to, key) && key !== except)
+        __defProp(to, key, { get: () => from[key], enumerable: !(desc = __getOwnPropDesc(from, key)) || desc.enumerable });
   }
-  return to2;
+  return to;
 };
 var __toESM = (mod, isNodeMode, target) => (target = mod != null ? __create(__getProtoOf(mod)) : {}, __copyProps(
   // If the importer is in node compatibility mode or this is not an ESM
@@ -227,7 +227,7 @@ var require_reader = __commonJS({
         if (this._size - offset < lenB)
           return null;
         this._len = 0;
-        for (var i = 0; i < lenB; i++)
+        for (var i2 = 0; i2 < lenB; i2++)
           this._len = (this._len << 8) + (this._buf[offset++] & 255);
       } else {
         this._len = lenB;
@@ -283,8 +283,8 @@ var require_reader = __commonJS({
         return null;
       var values = [];
       var value = 0;
-      for (var i = 0; i < b2.length; i++) {
-        var byte = b2[i] & 255;
+      for (var i2 = 0; i2 < b2.length; i2++) {
+        var byte = b2[i2] & 255;
         value <<= 7;
         value += byte & 127;
         if ((byte & 128) === 0) {
@@ -314,12 +314,12 @@ var require_reader = __commonJS({
       this._offset = o;
       var fb = this._buf[this._offset];
       var value = 0;
-      for (var i = 0; i < this.length; i++) {
+      for (var i2 = 0; i2 < this.length; i2++) {
         value <<= 8;
         value |= this._buf[this._offset++] & 255;
       }
-      if ((fb & 128) === 128 && i !== 4)
-        value -= 1 << i * 8;
+      if ((fb & 128) === 128 && i2 !== 4)
+        value -= 1 << i2 * 8;
       return value >> 0;
     };
     module.exports = Reader;
@@ -338,19 +338,19 @@ var require_writer = __commonJS({
       size: 1024,
       growthFactor: 8
     };
-    function merge2(from, to2) {
+    function merge2(from, to) {
       assert2.ok(from);
       assert2.equal(typeof from, "object");
-      assert2.ok(to2);
-      assert2.equal(typeof to2, "object");
+      assert2.ok(to);
+      assert2.equal(typeof to, "object");
       var keys = Object.getOwnPropertyNames(from);
       keys.forEach(function(key) {
-        if (to2[key])
+        if (to[key])
           return;
         var value = Object.getOwnPropertyDescriptor(from, key);
-        Object.defineProperty(to2, key, value);
+        Object.defineProperty(to, key, value);
       });
-      return to2;
+      return to;
     }
     function Writer(options) {
       options = merge2(DEFAULT_OPTS, options || {});
@@ -373,15 +373,15 @@ var require_writer = __commonJS({
       this._ensure(1);
       this._buf[this._offset++] = b2;
     };
-    Writer.prototype.writeInt = function(i, tag) {
-      if (typeof i !== "number")
+    Writer.prototype.writeInt = function(i2, tag) {
+      if (typeof i2 !== "number")
         throw new TypeError("argument must be a Number");
       if (typeof tag !== "number")
         tag = ASN1.Integer;
       var sz = 4;
-      while (((i & 4286578688) === 0 || (i & 4286578688) === 4286578688 >> 0) && sz > 1) {
+      while (((i2 & 4286578688) === 0 || (i2 & 4286578688) === 4286578688 >> 0) && sz > 1) {
         sz--;
-        i <<= 8;
+        i2 <<= 8;
       }
       if (sz > 4)
         throw newInvalidAsn1Error("BER ints cannot be > 0xffffffff");
@@ -389,20 +389,20 @@ var require_writer = __commonJS({
       this._buf[this._offset++] = tag;
       this._buf[this._offset++] = sz;
       while (sz-- > 0) {
-        this._buf[this._offset++] = (i & 4278190080) >>> 24;
-        i <<= 8;
+        this._buf[this._offset++] = (i2 & 4278190080) >>> 24;
+        i2 <<= 8;
       }
     };
     Writer.prototype.writeNull = function() {
       this.writeByte(ASN1.Null);
       this.writeByte(0);
     };
-    Writer.prototype.writeEnumeration = function(i, tag) {
-      if (typeof i !== "number")
+    Writer.prototype.writeEnumeration = function(i2, tag) {
+      if (typeof i2 !== "number")
         throw new TypeError("argument must be a Number");
       if (typeof tag !== "number")
         tag = ASN1.Enumeration;
-      return this.writeInt(i, tag);
+      return this.writeInt(i2, tag);
     };
     Writer.prototype.writeBoolean = function(b2, tag) {
       if (typeof b2 !== "boolean")
@@ -414,17 +414,17 @@ var require_writer = __commonJS({
       this._buf[this._offset++] = 1;
       this._buf[this._offset++] = b2 ? 255 : 0;
     };
-    Writer.prototype.writeString = function(s3, tag) {
-      if (typeof s3 !== "string")
-        throw new TypeError("argument must be a string (was: " + typeof s3 + ")");
+    Writer.prototype.writeString = function(s, tag) {
+      if (typeof s !== "string")
+        throw new TypeError("argument must be a string (was: " + typeof s + ")");
       if (typeof tag !== "number")
         tag = ASN1.OctetString;
-      var len = Buffer2.byteLength(s3);
+      var len = Buffer2.byteLength(s);
       this.writeByte(tag);
       this.writeLength(len);
       if (len) {
         this._ensure(len);
-        this._buf.write(s3, this._offset);
+        this._buf.write(s, this._offset);
         this._offset += len;
       }
     };
@@ -443,16 +443,16 @@ var require_writer = __commonJS({
       if (!strings instanceof Array)
         throw new TypeError("argument must be an Array[String]");
       var self2 = this;
-      strings.forEach(function(s3) {
-        self2.writeString(s3);
+      strings.forEach(function(s) {
+        self2.writeString(s);
       });
     };
-    Writer.prototype.writeOID = function(s3, tag) {
-      if (typeof s3 !== "string")
+    Writer.prototype.writeOID = function(s, tag) {
+      if (typeof s !== "string")
         throw new TypeError("argument must be a string");
       if (typeof tag !== "number")
         tag = ASN1.OID;
-      if (!/^([0-9]+\.){3,}[0-9]+$/.test(s3))
+      if (!/^([0-9]+\.){3,}[0-9]+$/.test(s))
         throw new Error("argument is not a valid OID string");
       function encodeOctet(bytes2, octet) {
         if (octet < 128) {
@@ -477,7 +477,7 @@ var require_writer = __commonJS({
           bytes2.push(octet & 127);
         }
       }
-      var tmp = s3.split(".");
+      var tmp = s.split(".");
       var bytes = [];
       bytes.push(parseInt(tmp[0], 10) * 40 + parseInt(tmp[1], 10));
       tmp.slice(2).forEach(function(b2) {
@@ -611,8 +611,8 @@ var require_nacl_fast = __commonJS({
     (function(nacl) {
       "use strict";
       var gf = function(init) {
-        var i, r = new Float64Array(16);
-        if (init) for (i = 0; i < init.length; i++) r[i] = init[i];
+        var i2, r = new Float64Array(16);
+        if (init) for (i2 = 0; i2 < init.length; i2++) r[i2] = init[i2];
         return r;
       };
       var randombytes = function() {
@@ -621,96 +621,96 @@ var require_nacl_fast = __commonJS({
       var _0 = new Uint8Array(16);
       var _9 = new Uint8Array(32);
       _9[0] = 9;
-      var gf0 = gf(), gf1 = gf([1]), _121665 = gf([56129, 1]), D = gf([30883, 4953, 19914, 30187, 55467, 16705, 2637, 112, 59544, 30585, 16505, 36039, 65139, 11119, 27886, 20995]), D2 = gf([61785, 9906, 39828, 60374, 45398, 33411, 5274, 224, 53552, 61171, 33010, 6542, 64743, 22239, 55772, 9222]), X2 = gf([54554, 36645, 11616, 51542, 42930, 38181, 51040, 26924, 56412, 64982, 57905, 49316, 21502, 52590, 14035, 8553]), Y2 = gf([26200, 26214, 26214, 26214, 26214, 26214, 26214, 26214, 26214, 26214, 26214, 26214, 26214, 26214, 26214, 26214]), I2 = gf([41136, 18958, 6951, 50414, 58488, 44335, 6150, 12099, 55207, 15867, 153, 11085, 57099, 20417, 9344, 11139]);
-      function ts64(x, i, h, l) {
-        x[i] = h >> 24 & 255;
-        x[i + 1] = h >> 16 & 255;
-        x[i + 2] = h >> 8 & 255;
-        x[i + 3] = h & 255;
-        x[i + 4] = l >> 24 & 255;
-        x[i + 5] = l >> 16 & 255;
-        x[i + 6] = l >> 8 & 255;
-        x[i + 7] = l & 255;
+      var gf0 = gf(), gf1 = gf([1]), _121665 = gf([56129, 1]), D2 = gf([30883, 4953, 19914, 30187, 55467, 16705, 2637, 112, 59544, 30585, 16505, 36039, 65139, 11119, 27886, 20995]), D22 = gf([61785, 9906, 39828, 60374, 45398, 33411, 5274, 224, 53552, 61171, 33010, 6542, 64743, 22239, 55772, 9222]), X = gf([54554, 36645, 11616, 51542, 42930, 38181, 51040, 26924, 56412, 64982, 57905, 49316, 21502, 52590, 14035, 8553]), Y2 = gf([26200, 26214, 26214, 26214, 26214, 26214, 26214, 26214, 26214, 26214, 26214, 26214, 26214, 26214, 26214, 26214]), I2 = gf([41136, 18958, 6951, 50414, 58488, 44335, 6150, 12099, 55207, 15867, 153, 11085, 57099, 20417, 9344, 11139]);
+      function ts64(x2, i2, h, l) {
+        x2[i2] = h >> 24 & 255;
+        x2[i2 + 1] = h >> 16 & 255;
+        x2[i2 + 2] = h >> 8 & 255;
+        x2[i2 + 3] = h & 255;
+        x2[i2 + 4] = l >> 24 & 255;
+        x2[i2 + 5] = l >> 16 & 255;
+        x2[i2 + 6] = l >> 8 & 255;
+        x2[i2 + 7] = l & 255;
       }
-      function vn2(x, xi2, y, yi2, n) {
-        var i, d = 0;
-        for (i = 0; i < n; i++) d |= x[xi2 + i] ^ y[yi2 + i];
+      function vn(x2, xi, y2, yi, n) {
+        var i2, d = 0;
+        for (i2 = 0; i2 < n; i2++) d |= x2[xi + i2] ^ y2[yi + i2];
         return (1 & d - 1 >>> 8) - 1;
       }
-      function crypto_verify_16(x, xi2, y, yi2) {
-        return vn2(x, xi2, y, yi2, 16);
+      function crypto_verify_16(x2, xi, y2, yi) {
+        return vn(x2, xi, y2, yi, 16);
       }
-      function crypto_verify_32(x, xi2, y, yi2) {
-        return vn2(x, xi2, y, yi2, 32);
+      function crypto_verify_32(x2, xi, y2, yi) {
+        return vn(x2, xi, y2, yi, 32);
       }
-      function core_salsa20(o, p2, k2, c) {
-        var j0 = c[0] & 255 | (c[1] & 255) << 8 | (c[2] & 255) << 16 | (c[3] & 255) << 24, j1 = k2[0] & 255 | (k2[1] & 255) << 8 | (k2[2] & 255) << 16 | (k2[3] & 255) << 24, j2 = k2[4] & 255 | (k2[5] & 255) << 8 | (k2[6] & 255) << 16 | (k2[7] & 255) << 24, j3 = k2[8] & 255 | (k2[9] & 255) << 8 | (k2[10] & 255) << 16 | (k2[11] & 255) << 24, j4 = k2[12] & 255 | (k2[13] & 255) << 8 | (k2[14] & 255) << 16 | (k2[15] & 255) << 24, j5 = c[4] & 255 | (c[5] & 255) << 8 | (c[6] & 255) << 16 | (c[7] & 255) << 24, j6 = p2[0] & 255 | (p2[1] & 255) << 8 | (p2[2] & 255) << 16 | (p2[3] & 255) << 24, j7 = p2[4] & 255 | (p2[5] & 255) << 8 | (p2[6] & 255) << 16 | (p2[7] & 255) << 24, j8 = p2[8] & 255 | (p2[9] & 255) << 8 | (p2[10] & 255) << 16 | (p2[11] & 255) << 24, j9 = p2[12] & 255 | (p2[13] & 255) << 8 | (p2[14] & 255) << 16 | (p2[15] & 255) << 24, j10 = c[8] & 255 | (c[9] & 255) << 8 | (c[10] & 255) << 16 | (c[11] & 255) << 24, j11 = k2[16] & 255 | (k2[17] & 255) << 8 | (k2[18] & 255) << 16 | (k2[19] & 255) << 24, j12 = k2[20] & 255 | (k2[21] & 255) << 8 | (k2[22] & 255) << 16 | (k2[23] & 255) << 24, j13 = k2[24] & 255 | (k2[25] & 255) << 8 | (k2[26] & 255) << 16 | (k2[27] & 255) << 24, j14 = k2[28] & 255 | (k2[29] & 255) << 8 | (k2[30] & 255) << 16 | (k2[31] & 255) << 24, j15 = c[12] & 255 | (c[13] & 255) << 8 | (c[14] & 255) << 16 | (c[15] & 255) << 24;
-        var x0 = j0, x1 = j1, x2 = j2, x3 = j3, x4 = j4, x5 = j5, x6 = j6, x7 = j7, x8 = j8, x9 = j9, x10 = j10, x11 = j11, x12 = j12, x13 = j13, x14 = j14, x15 = j15, u2;
-        for (var i = 0; i < 20; i += 2) {
-          u2 = x0 + x12 | 0;
-          x4 ^= u2 << 7 | u2 >>> 32 - 7;
-          u2 = x4 + x0 | 0;
-          x8 ^= u2 << 9 | u2 >>> 32 - 9;
-          u2 = x8 + x4 | 0;
-          x12 ^= u2 << 13 | u2 >>> 32 - 13;
-          u2 = x12 + x8 | 0;
-          x0 ^= u2 << 18 | u2 >>> 32 - 18;
-          u2 = x5 + x1 | 0;
-          x9 ^= u2 << 7 | u2 >>> 32 - 7;
-          u2 = x9 + x5 | 0;
-          x13 ^= u2 << 9 | u2 >>> 32 - 9;
-          u2 = x13 + x9 | 0;
-          x1 ^= u2 << 13 | u2 >>> 32 - 13;
-          u2 = x1 + x13 | 0;
-          x5 ^= u2 << 18 | u2 >>> 32 - 18;
-          u2 = x10 + x6 | 0;
-          x14 ^= u2 << 7 | u2 >>> 32 - 7;
-          u2 = x14 + x10 | 0;
-          x2 ^= u2 << 9 | u2 >>> 32 - 9;
-          u2 = x2 + x14 | 0;
-          x6 ^= u2 << 13 | u2 >>> 32 - 13;
-          u2 = x6 + x2 | 0;
-          x10 ^= u2 << 18 | u2 >>> 32 - 18;
-          u2 = x15 + x11 | 0;
-          x3 ^= u2 << 7 | u2 >>> 32 - 7;
-          u2 = x3 + x15 | 0;
-          x7 ^= u2 << 9 | u2 >>> 32 - 9;
-          u2 = x7 + x3 | 0;
-          x11 ^= u2 << 13 | u2 >>> 32 - 13;
-          u2 = x11 + x7 | 0;
-          x15 ^= u2 << 18 | u2 >>> 32 - 18;
-          u2 = x0 + x3 | 0;
-          x1 ^= u2 << 7 | u2 >>> 32 - 7;
-          u2 = x1 + x0 | 0;
-          x2 ^= u2 << 9 | u2 >>> 32 - 9;
-          u2 = x2 + x1 | 0;
-          x3 ^= u2 << 13 | u2 >>> 32 - 13;
-          u2 = x3 + x2 | 0;
-          x0 ^= u2 << 18 | u2 >>> 32 - 18;
-          u2 = x5 + x4 | 0;
-          x6 ^= u2 << 7 | u2 >>> 32 - 7;
-          u2 = x6 + x5 | 0;
-          x7 ^= u2 << 9 | u2 >>> 32 - 9;
-          u2 = x7 + x6 | 0;
-          x4 ^= u2 << 13 | u2 >>> 32 - 13;
-          u2 = x4 + x7 | 0;
-          x5 ^= u2 << 18 | u2 >>> 32 - 18;
-          u2 = x10 + x9 | 0;
-          x11 ^= u2 << 7 | u2 >>> 32 - 7;
-          u2 = x11 + x10 | 0;
-          x8 ^= u2 << 9 | u2 >>> 32 - 9;
-          u2 = x8 + x11 | 0;
-          x9 ^= u2 << 13 | u2 >>> 32 - 13;
-          u2 = x9 + x8 | 0;
-          x10 ^= u2 << 18 | u2 >>> 32 - 18;
-          u2 = x15 + x14 | 0;
-          x12 ^= u2 << 7 | u2 >>> 32 - 7;
-          u2 = x12 + x15 | 0;
-          x13 ^= u2 << 9 | u2 >>> 32 - 9;
-          u2 = x13 + x12 | 0;
-          x14 ^= u2 << 13 | u2 >>> 32 - 13;
-          u2 = x14 + x13 | 0;
-          x15 ^= u2 << 18 | u2 >>> 32 - 18;
+      function core_salsa20(o, p, k2, c) {
+        var j0 = c[0] & 255 | (c[1] & 255) << 8 | (c[2] & 255) << 16 | (c[3] & 255) << 24, j1 = k2[0] & 255 | (k2[1] & 255) << 8 | (k2[2] & 255) << 16 | (k2[3] & 255) << 24, j2 = k2[4] & 255 | (k2[5] & 255) << 8 | (k2[6] & 255) << 16 | (k2[7] & 255) << 24, j3 = k2[8] & 255 | (k2[9] & 255) << 8 | (k2[10] & 255) << 16 | (k2[11] & 255) << 24, j4 = k2[12] & 255 | (k2[13] & 255) << 8 | (k2[14] & 255) << 16 | (k2[15] & 255) << 24, j5 = c[4] & 255 | (c[5] & 255) << 8 | (c[6] & 255) << 16 | (c[7] & 255) << 24, j6 = p[0] & 255 | (p[1] & 255) << 8 | (p[2] & 255) << 16 | (p[3] & 255) << 24, j7 = p[4] & 255 | (p[5] & 255) << 8 | (p[6] & 255) << 16 | (p[7] & 255) << 24, j8 = p[8] & 255 | (p[9] & 255) << 8 | (p[10] & 255) << 16 | (p[11] & 255) << 24, j9 = p[12] & 255 | (p[13] & 255) << 8 | (p[14] & 255) << 16 | (p[15] & 255) << 24, j10 = c[8] & 255 | (c[9] & 255) << 8 | (c[10] & 255) << 16 | (c[11] & 255) << 24, j11 = k2[16] & 255 | (k2[17] & 255) << 8 | (k2[18] & 255) << 16 | (k2[19] & 255) << 24, j12 = k2[20] & 255 | (k2[21] & 255) << 8 | (k2[22] & 255) << 16 | (k2[23] & 255) << 24, j13 = k2[24] & 255 | (k2[25] & 255) << 8 | (k2[26] & 255) << 16 | (k2[27] & 255) << 24, j14 = k2[28] & 255 | (k2[29] & 255) << 8 | (k2[30] & 255) << 16 | (k2[31] & 255) << 24, j15 = c[12] & 255 | (c[13] & 255) << 8 | (c[14] & 255) << 16 | (c[15] & 255) << 24;
+        var x0 = j0, x1 = j1, x2 = j2, x3 = j3, x4 = j4, x5 = j5, x6 = j6, x7 = j7, x8 = j8, x9 = j9, x10 = j10, x11 = j11, x12 = j12, x13 = j13, x14 = j14, x15 = j15, u;
+        for (var i2 = 0; i2 < 20; i2 += 2) {
+          u = x0 + x12 | 0;
+          x4 ^= u << 7 | u >>> 32 - 7;
+          u = x4 + x0 | 0;
+          x8 ^= u << 9 | u >>> 32 - 9;
+          u = x8 + x4 | 0;
+          x12 ^= u << 13 | u >>> 32 - 13;
+          u = x12 + x8 | 0;
+          x0 ^= u << 18 | u >>> 32 - 18;
+          u = x5 + x1 | 0;
+          x9 ^= u << 7 | u >>> 32 - 7;
+          u = x9 + x5 | 0;
+          x13 ^= u << 9 | u >>> 32 - 9;
+          u = x13 + x9 | 0;
+          x1 ^= u << 13 | u >>> 32 - 13;
+          u = x1 + x13 | 0;
+          x5 ^= u << 18 | u >>> 32 - 18;
+          u = x10 + x6 | 0;
+          x14 ^= u << 7 | u >>> 32 - 7;
+          u = x14 + x10 | 0;
+          x2 ^= u << 9 | u >>> 32 - 9;
+          u = x2 + x14 | 0;
+          x6 ^= u << 13 | u >>> 32 - 13;
+          u = x6 + x2 | 0;
+          x10 ^= u << 18 | u >>> 32 - 18;
+          u = x15 + x11 | 0;
+          x3 ^= u << 7 | u >>> 32 - 7;
+          u = x3 + x15 | 0;
+          x7 ^= u << 9 | u >>> 32 - 9;
+          u = x7 + x3 | 0;
+          x11 ^= u << 13 | u >>> 32 - 13;
+          u = x11 + x7 | 0;
+          x15 ^= u << 18 | u >>> 32 - 18;
+          u = x0 + x3 | 0;
+          x1 ^= u << 7 | u >>> 32 - 7;
+          u = x1 + x0 | 0;
+          x2 ^= u << 9 | u >>> 32 - 9;
+          u = x2 + x1 | 0;
+          x3 ^= u << 13 | u >>> 32 - 13;
+          u = x3 + x2 | 0;
+          x0 ^= u << 18 | u >>> 32 - 18;
+          u = x5 + x4 | 0;
+          x6 ^= u << 7 | u >>> 32 - 7;
+          u = x6 + x5 | 0;
+          x7 ^= u << 9 | u >>> 32 - 9;
+          u = x7 + x6 | 0;
+          x4 ^= u << 13 | u >>> 32 - 13;
+          u = x4 + x7 | 0;
+          x5 ^= u << 18 | u >>> 32 - 18;
+          u = x10 + x9 | 0;
+          x11 ^= u << 7 | u >>> 32 - 7;
+          u = x11 + x10 | 0;
+          x8 ^= u << 9 | u >>> 32 - 9;
+          u = x8 + x11 | 0;
+          x9 ^= u << 13 | u >>> 32 - 13;
+          u = x9 + x8 | 0;
+          x10 ^= u << 18 | u >>> 32 - 18;
+          u = x15 + x14 | 0;
+          x12 ^= u << 7 | u >>> 32 - 7;
+          u = x12 + x15 | 0;
+          x13 ^= u << 9 | u >>> 32 - 9;
+          u = x13 + x12 | 0;
+          x14 ^= u << 13 | u >>> 32 - 13;
+          u = x14 + x13 | 0;
+          x15 ^= u << 18 | u >>> 32 - 18;
         }
         x0 = x0 + j0 | 0;
         x1 = x1 + j1 | 0;
@@ -793,74 +793,74 @@ var require_nacl_fast = __commonJS({
         o[62] = x15 >>> 16 & 255;
         o[63] = x15 >>> 24 & 255;
       }
-      function core_hsalsa20(o, p2, k2, c) {
-        var j0 = c[0] & 255 | (c[1] & 255) << 8 | (c[2] & 255) << 16 | (c[3] & 255) << 24, j1 = k2[0] & 255 | (k2[1] & 255) << 8 | (k2[2] & 255) << 16 | (k2[3] & 255) << 24, j2 = k2[4] & 255 | (k2[5] & 255) << 8 | (k2[6] & 255) << 16 | (k2[7] & 255) << 24, j3 = k2[8] & 255 | (k2[9] & 255) << 8 | (k2[10] & 255) << 16 | (k2[11] & 255) << 24, j4 = k2[12] & 255 | (k2[13] & 255) << 8 | (k2[14] & 255) << 16 | (k2[15] & 255) << 24, j5 = c[4] & 255 | (c[5] & 255) << 8 | (c[6] & 255) << 16 | (c[7] & 255) << 24, j6 = p2[0] & 255 | (p2[1] & 255) << 8 | (p2[2] & 255) << 16 | (p2[3] & 255) << 24, j7 = p2[4] & 255 | (p2[5] & 255) << 8 | (p2[6] & 255) << 16 | (p2[7] & 255) << 24, j8 = p2[8] & 255 | (p2[9] & 255) << 8 | (p2[10] & 255) << 16 | (p2[11] & 255) << 24, j9 = p2[12] & 255 | (p2[13] & 255) << 8 | (p2[14] & 255) << 16 | (p2[15] & 255) << 24, j10 = c[8] & 255 | (c[9] & 255) << 8 | (c[10] & 255) << 16 | (c[11] & 255) << 24, j11 = k2[16] & 255 | (k2[17] & 255) << 8 | (k2[18] & 255) << 16 | (k2[19] & 255) << 24, j12 = k2[20] & 255 | (k2[21] & 255) << 8 | (k2[22] & 255) << 16 | (k2[23] & 255) << 24, j13 = k2[24] & 255 | (k2[25] & 255) << 8 | (k2[26] & 255) << 16 | (k2[27] & 255) << 24, j14 = k2[28] & 255 | (k2[29] & 255) << 8 | (k2[30] & 255) << 16 | (k2[31] & 255) << 24, j15 = c[12] & 255 | (c[13] & 255) << 8 | (c[14] & 255) << 16 | (c[15] & 255) << 24;
-        var x0 = j0, x1 = j1, x2 = j2, x3 = j3, x4 = j4, x5 = j5, x6 = j6, x7 = j7, x8 = j8, x9 = j9, x10 = j10, x11 = j11, x12 = j12, x13 = j13, x14 = j14, x15 = j15, u2;
-        for (var i = 0; i < 20; i += 2) {
-          u2 = x0 + x12 | 0;
-          x4 ^= u2 << 7 | u2 >>> 32 - 7;
-          u2 = x4 + x0 | 0;
-          x8 ^= u2 << 9 | u2 >>> 32 - 9;
-          u2 = x8 + x4 | 0;
-          x12 ^= u2 << 13 | u2 >>> 32 - 13;
-          u2 = x12 + x8 | 0;
-          x0 ^= u2 << 18 | u2 >>> 32 - 18;
-          u2 = x5 + x1 | 0;
-          x9 ^= u2 << 7 | u2 >>> 32 - 7;
-          u2 = x9 + x5 | 0;
-          x13 ^= u2 << 9 | u2 >>> 32 - 9;
-          u2 = x13 + x9 | 0;
-          x1 ^= u2 << 13 | u2 >>> 32 - 13;
-          u2 = x1 + x13 | 0;
-          x5 ^= u2 << 18 | u2 >>> 32 - 18;
-          u2 = x10 + x6 | 0;
-          x14 ^= u2 << 7 | u2 >>> 32 - 7;
-          u2 = x14 + x10 | 0;
-          x2 ^= u2 << 9 | u2 >>> 32 - 9;
-          u2 = x2 + x14 | 0;
-          x6 ^= u2 << 13 | u2 >>> 32 - 13;
-          u2 = x6 + x2 | 0;
-          x10 ^= u2 << 18 | u2 >>> 32 - 18;
-          u2 = x15 + x11 | 0;
-          x3 ^= u2 << 7 | u2 >>> 32 - 7;
-          u2 = x3 + x15 | 0;
-          x7 ^= u2 << 9 | u2 >>> 32 - 9;
-          u2 = x7 + x3 | 0;
-          x11 ^= u2 << 13 | u2 >>> 32 - 13;
-          u2 = x11 + x7 | 0;
-          x15 ^= u2 << 18 | u2 >>> 32 - 18;
-          u2 = x0 + x3 | 0;
-          x1 ^= u2 << 7 | u2 >>> 32 - 7;
-          u2 = x1 + x0 | 0;
-          x2 ^= u2 << 9 | u2 >>> 32 - 9;
-          u2 = x2 + x1 | 0;
-          x3 ^= u2 << 13 | u2 >>> 32 - 13;
-          u2 = x3 + x2 | 0;
-          x0 ^= u2 << 18 | u2 >>> 32 - 18;
-          u2 = x5 + x4 | 0;
-          x6 ^= u2 << 7 | u2 >>> 32 - 7;
-          u2 = x6 + x5 | 0;
-          x7 ^= u2 << 9 | u2 >>> 32 - 9;
-          u2 = x7 + x6 | 0;
-          x4 ^= u2 << 13 | u2 >>> 32 - 13;
-          u2 = x4 + x7 | 0;
-          x5 ^= u2 << 18 | u2 >>> 32 - 18;
-          u2 = x10 + x9 | 0;
-          x11 ^= u2 << 7 | u2 >>> 32 - 7;
-          u2 = x11 + x10 | 0;
-          x8 ^= u2 << 9 | u2 >>> 32 - 9;
-          u2 = x8 + x11 | 0;
-          x9 ^= u2 << 13 | u2 >>> 32 - 13;
-          u2 = x9 + x8 | 0;
-          x10 ^= u2 << 18 | u2 >>> 32 - 18;
-          u2 = x15 + x14 | 0;
-          x12 ^= u2 << 7 | u2 >>> 32 - 7;
-          u2 = x12 + x15 | 0;
-          x13 ^= u2 << 9 | u2 >>> 32 - 9;
-          u2 = x13 + x12 | 0;
-          x14 ^= u2 << 13 | u2 >>> 32 - 13;
-          u2 = x14 + x13 | 0;
-          x15 ^= u2 << 18 | u2 >>> 32 - 18;
+      function core_hsalsa20(o, p, k2, c) {
+        var j0 = c[0] & 255 | (c[1] & 255) << 8 | (c[2] & 255) << 16 | (c[3] & 255) << 24, j1 = k2[0] & 255 | (k2[1] & 255) << 8 | (k2[2] & 255) << 16 | (k2[3] & 255) << 24, j2 = k2[4] & 255 | (k2[5] & 255) << 8 | (k2[6] & 255) << 16 | (k2[7] & 255) << 24, j3 = k2[8] & 255 | (k2[9] & 255) << 8 | (k2[10] & 255) << 16 | (k2[11] & 255) << 24, j4 = k2[12] & 255 | (k2[13] & 255) << 8 | (k2[14] & 255) << 16 | (k2[15] & 255) << 24, j5 = c[4] & 255 | (c[5] & 255) << 8 | (c[6] & 255) << 16 | (c[7] & 255) << 24, j6 = p[0] & 255 | (p[1] & 255) << 8 | (p[2] & 255) << 16 | (p[3] & 255) << 24, j7 = p[4] & 255 | (p[5] & 255) << 8 | (p[6] & 255) << 16 | (p[7] & 255) << 24, j8 = p[8] & 255 | (p[9] & 255) << 8 | (p[10] & 255) << 16 | (p[11] & 255) << 24, j9 = p[12] & 255 | (p[13] & 255) << 8 | (p[14] & 255) << 16 | (p[15] & 255) << 24, j10 = c[8] & 255 | (c[9] & 255) << 8 | (c[10] & 255) << 16 | (c[11] & 255) << 24, j11 = k2[16] & 255 | (k2[17] & 255) << 8 | (k2[18] & 255) << 16 | (k2[19] & 255) << 24, j12 = k2[20] & 255 | (k2[21] & 255) << 8 | (k2[22] & 255) << 16 | (k2[23] & 255) << 24, j13 = k2[24] & 255 | (k2[25] & 255) << 8 | (k2[26] & 255) << 16 | (k2[27] & 255) << 24, j14 = k2[28] & 255 | (k2[29] & 255) << 8 | (k2[30] & 255) << 16 | (k2[31] & 255) << 24, j15 = c[12] & 255 | (c[13] & 255) << 8 | (c[14] & 255) << 16 | (c[15] & 255) << 24;
+        var x0 = j0, x1 = j1, x2 = j2, x3 = j3, x4 = j4, x5 = j5, x6 = j6, x7 = j7, x8 = j8, x9 = j9, x10 = j10, x11 = j11, x12 = j12, x13 = j13, x14 = j14, x15 = j15, u;
+        for (var i2 = 0; i2 < 20; i2 += 2) {
+          u = x0 + x12 | 0;
+          x4 ^= u << 7 | u >>> 32 - 7;
+          u = x4 + x0 | 0;
+          x8 ^= u << 9 | u >>> 32 - 9;
+          u = x8 + x4 | 0;
+          x12 ^= u << 13 | u >>> 32 - 13;
+          u = x12 + x8 | 0;
+          x0 ^= u << 18 | u >>> 32 - 18;
+          u = x5 + x1 | 0;
+          x9 ^= u << 7 | u >>> 32 - 7;
+          u = x9 + x5 | 0;
+          x13 ^= u << 9 | u >>> 32 - 9;
+          u = x13 + x9 | 0;
+          x1 ^= u << 13 | u >>> 32 - 13;
+          u = x1 + x13 | 0;
+          x5 ^= u << 18 | u >>> 32 - 18;
+          u = x10 + x6 | 0;
+          x14 ^= u << 7 | u >>> 32 - 7;
+          u = x14 + x10 | 0;
+          x2 ^= u << 9 | u >>> 32 - 9;
+          u = x2 + x14 | 0;
+          x6 ^= u << 13 | u >>> 32 - 13;
+          u = x6 + x2 | 0;
+          x10 ^= u << 18 | u >>> 32 - 18;
+          u = x15 + x11 | 0;
+          x3 ^= u << 7 | u >>> 32 - 7;
+          u = x3 + x15 | 0;
+          x7 ^= u << 9 | u >>> 32 - 9;
+          u = x7 + x3 | 0;
+          x11 ^= u << 13 | u >>> 32 - 13;
+          u = x11 + x7 | 0;
+          x15 ^= u << 18 | u >>> 32 - 18;
+          u = x0 + x3 | 0;
+          x1 ^= u << 7 | u >>> 32 - 7;
+          u = x1 + x0 | 0;
+          x2 ^= u << 9 | u >>> 32 - 9;
+          u = x2 + x1 | 0;
+          x3 ^= u << 13 | u >>> 32 - 13;
+          u = x3 + x2 | 0;
+          x0 ^= u << 18 | u >>> 32 - 18;
+          u = x5 + x4 | 0;
+          x6 ^= u << 7 | u >>> 32 - 7;
+          u = x6 + x5 | 0;
+          x7 ^= u << 9 | u >>> 32 - 9;
+          u = x7 + x6 | 0;
+          x4 ^= u << 13 | u >>> 32 - 13;
+          u = x4 + x7 | 0;
+          x5 ^= u << 18 | u >>> 32 - 18;
+          u = x10 + x9 | 0;
+          x11 ^= u << 7 | u >>> 32 - 7;
+          u = x11 + x10 | 0;
+          x8 ^= u << 9 | u >>> 32 - 9;
+          u = x8 + x11 | 0;
+          x9 ^= u << 13 | u >>> 32 - 13;
+          u = x9 + x8 | 0;
+          x10 ^= u << 18 | u >>> 32 - 18;
+          u = x15 + x14 | 0;
+          x12 ^= u << 7 | u >>> 32 - 7;
+          u = x12 + x15 | 0;
+          x13 ^= u << 9 | u >>> 32 - 9;
+          u = x13 + x12 | 0;
+          x14 ^= u << 13 | u >>> 32 - 13;
+          u = x14 + x13 | 0;
+          x15 ^= u << 18 | u >>> 32 - 18;
         }
         o[0] = x0 >>> 0 & 255;
         o[1] = x0 >>> 8 & 255;
@@ -902,66 +902,66 @@ var require_nacl_fast = __commonJS({
         core_hsalsa20(out, inp, k2, c);
       }
       var sigma = new Uint8Array([101, 120, 112, 97, 110, 100, 32, 51, 50, 45, 98, 121, 116, 101, 32, 107]);
-      function crypto_stream_salsa20_xor(c, cpos, m2, mpos, b2, n, k2) {
-        var z3 = new Uint8Array(16), x = new Uint8Array(64);
-        var u2, i;
-        for (i = 0; i < 16; i++) z3[i] = 0;
-        for (i = 0; i < 8; i++) z3[i] = n[i];
+      function crypto_stream_salsa20_xor(c, cpos, m, mpos, b2, n, k2) {
+        var z3 = new Uint8Array(16), x2 = new Uint8Array(64);
+        var u, i2;
+        for (i2 = 0; i2 < 16; i2++) z3[i2] = 0;
+        for (i2 = 0; i2 < 8; i2++) z3[i2] = n[i2];
         while (b2 >= 64) {
-          crypto_core_salsa20(x, z3, k2, sigma);
-          for (i = 0; i < 64; i++) c[cpos + i] = m2[mpos + i] ^ x[i];
-          u2 = 1;
-          for (i = 8; i < 16; i++) {
-            u2 = u2 + (z3[i] & 255) | 0;
-            z3[i] = u2 & 255;
-            u2 >>>= 8;
+          crypto_core_salsa20(x2, z3, k2, sigma);
+          for (i2 = 0; i2 < 64; i2++) c[cpos + i2] = m[mpos + i2] ^ x2[i2];
+          u = 1;
+          for (i2 = 8; i2 < 16; i2++) {
+            u = u + (z3[i2] & 255) | 0;
+            z3[i2] = u & 255;
+            u >>>= 8;
           }
           b2 -= 64;
           cpos += 64;
           mpos += 64;
         }
         if (b2 > 0) {
-          crypto_core_salsa20(x, z3, k2, sigma);
-          for (i = 0; i < b2; i++) c[cpos + i] = m2[mpos + i] ^ x[i];
+          crypto_core_salsa20(x2, z3, k2, sigma);
+          for (i2 = 0; i2 < b2; i2++) c[cpos + i2] = m[mpos + i2] ^ x2[i2];
         }
         return 0;
       }
       function crypto_stream_salsa20(c, cpos, b2, n, k2) {
-        var z3 = new Uint8Array(16), x = new Uint8Array(64);
-        var u2, i;
-        for (i = 0; i < 16; i++) z3[i] = 0;
-        for (i = 0; i < 8; i++) z3[i] = n[i];
+        var z3 = new Uint8Array(16), x2 = new Uint8Array(64);
+        var u, i2;
+        for (i2 = 0; i2 < 16; i2++) z3[i2] = 0;
+        for (i2 = 0; i2 < 8; i2++) z3[i2] = n[i2];
         while (b2 >= 64) {
-          crypto_core_salsa20(x, z3, k2, sigma);
-          for (i = 0; i < 64; i++) c[cpos + i] = x[i];
-          u2 = 1;
-          for (i = 8; i < 16; i++) {
-            u2 = u2 + (z3[i] & 255) | 0;
-            z3[i] = u2 & 255;
-            u2 >>>= 8;
+          crypto_core_salsa20(x2, z3, k2, sigma);
+          for (i2 = 0; i2 < 64; i2++) c[cpos + i2] = x2[i2];
+          u = 1;
+          for (i2 = 8; i2 < 16; i2++) {
+            u = u + (z3[i2] & 255) | 0;
+            z3[i2] = u & 255;
+            u >>>= 8;
           }
           b2 -= 64;
           cpos += 64;
         }
         if (b2 > 0) {
-          crypto_core_salsa20(x, z3, k2, sigma);
-          for (i = 0; i < b2; i++) c[cpos + i] = x[i];
+          crypto_core_salsa20(x2, z3, k2, sigma);
+          for (i2 = 0; i2 < b2; i2++) c[cpos + i2] = x2[i2];
         }
         return 0;
       }
       function crypto_stream(c, cpos, d, n, k2) {
-        var s3 = new Uint8Array(32);
-        crypto_core_hsalsa20(s3, n, k2, sigma);
-        var sn2 = new Uint8Array(8);
-        for (var i = 0; i < 8; i++) sn2[i] = n[i + 16];
-        return crypto_stream_salsa20(c, cpos, d, sn2, s3);
+        var s = new Uint8Array(32);
+        crypto_core_hsalsa20(s, n, k2, sigma);
+        var sn = new Uint8Array(8);
+        for (var i2 = 0; i2 < 8; i2++) sn[i2] = n[i2 + 16];
+        return crypto_stream_salsa20(c, cpos, d, sn, s);
       }
-      function crypto_stream_xor(c, cpos, m2, mpos, d, n, k2) {
-        var s3 = new Uint8Array(32);
-        crypto_core_hsalsa20(s3, n, k2, sigma);
-        var sn2 = new Uint8Array(8);
-        for (var i = 0; i < 8; i++) sn2[i] = n[i + 16];
-        return crypto_stream_salsa20_xor(c, cpos, m2, mpos, d, sn2, s3);
+      function crypto_stream_xor(c, cpos, m, mpos, d, n, k2) {
+        var s = new Uint8Array(32);
+        crypto_core_hsalsa20(s, n, k2, sigma);
+        var sn = new Uint8Array(8);
+        for (var i2 = 0; i2 < 8; i2++) sn[i2] = n[i2 + 16];
+        return crypto_stream_salsa20_xor(c, cpos, m, mpos, d, sn, s);
       }
       var poly1305 = function(key) {
         this.buffer = new Uint8Array(16);
@@ -998,29 +998,29 @@ var require_nacl_fast = __commonJS({
         this.pad[6] = key[28] & 255 | (key[29] & 255) << 8;
         this.pad[7] = key[30] & 255 | (key[31] & 255) << 8;
       };
-      poly1305.prototype.blocks = function(m2, mpos, bytes) {
+      poly1305.prototype.blocks = function(m, mpos, bytes) {
         var hibit = this.fin ? 0 : 1 << 11;
         var t0, t1, t2, t3, t4, t5, t6, t7, c;
         var d0, d1, d2, d3, d4, d5, d6, d7, d8, d9;
         var h0 = this.h[0], h1 = this.h[1], h2 = this.h[2], h3 = this.h[3], h4 = this.h[4], h5 = this.h[5], h6 = this.h[6], h7 = this.h[7], h8 = this.h[8], h9 = this.h[9];
         var r0 = this.r[0], r1 = this.r[1], r2 = this.r[2], r3 = this.r[3], r4 = this.r[4], r5 = this.r[5], r6 = this.r[6], r7 = this.r[7], r8 = this.r[8], r9 = this.r[9];
         while (bytes >= 16) {
-          t0 = m2[mpos + 0] & 255 | (m2[mpos + 1] & 255) << 8;
+          t0 = m[mpos + 0] & 255 | (m[mpos + 1] & 255) << 8;
           h0 += t0 & 8191;
-          t1 = m2[mpos + 2] & 255 | (m2[mpos + 3] & 255) << 8;
+          t1 = m[mpos + 2] & 255 | (m[mpos + 3] & 255) << 8;
           h1 += (t0 >>> 13 | t1 << 3) & 8191;
-          t2 = m2[mpos + 4] & 255 | (m2[mpos + 5] & 255) << 8;
+          t2 = m[mpos + 4] & 255 | (m[mpos + 5] & 255) << 8;
           h2 += (t1 >>> 10 | t2 << 6) & 8191;
-          t3 = m2[mpos + 6] & 255 | (m2[mpos + 7] & 255) << 8;
+          t3 = m[mpos + 6] & 255 | (m[mpos + 7] & 255) << 8;
           h3 += (t2 >>> 7 | t3 << 9) & 8191;
-          t4 = m2[mpos + 8] & 255 | (m2[mpos + 9] & 255) << 8;
+          t4 = m[mpos + 8] & 255 | (m[mpos + 9] & 255) << 8;
           h4 += (t3 >>> 4 | t4 << 12) & 8191;
           h5 += t4 >>> 1 & 8191;
-          t5 = m2[mpos + 10] & 255 | (m2[mpos + 11] & 255) << 8;
+          t5 = m[mpos + 10] & 255 | (m[mpos + 11] & 255) << 8;
           h6 += (t4 >>> 14 | t5 << 2) & 8191;
-          t6 = m2[mpos + 12] & 255 | (m2[mpos + 13] & 255) << 8;
+          t6 = m[mpos + 12] & 255 | (m[mpos + 13] & 255) << 8;
           h7 += (t5 >>> 11 | t6 << 5) & 8191;
-          t7 = m2[mpos + 14] & 255 | (m2[mpos + 15] & 255) << 8;
+          t7 = m[mpos + 14] & 255 | (m[mpos + 15] & 255) << 8;
           h8 += (t6 >>> 8 | t7 << 8) & 8191;
           h9 += t7 >>> 5 | hibit;
           c = 0;
@@ -1204,21 +1204,21 @@ var require_nacl_fast = __commonJS({
         this.h[9] = h9;
       };
       poly1305.prototype.finish = function(mac3, macpos) {
-        var g2 = new Uint16Array(10);
-        var c, mask, f2, i;
+        var g = new Uint16Array(10);
+        var c, mask, f, i2;
         if (this.leftover) {
-          i = this.leftover;
-          this.buffer[i++] = 1;
-          for (; i < 16; i++) this.buffer[i] = 0;
+          i2 = this.leftover;
+          this.buffer[i2++] = 1;
+          for (; i2 < 16; i2++) this.buffer[i2] = 0;
           this.fin = 1;
           this.blocks(this.buffer, 0, 16);
         }
         c = this.h[1] >>> 13;
         this.h[1] &= 8191;
-        for (i = 2; i < 10; i++) {
-          this.h[i] += c;
-          c = this.h[i] >>> 13;
-          this.h[i] &= 8191;
+        for (i2 = 2; i2 < 10; i2++) {
+          this.h[i2] += c;
+          c = this.h[i2] >>> 13;
+          this.h[i2] &= 8191;
         }
         this.h[0] += c * 5;
         c = this.h[0] >>> 13;
@@ -1227,19 +1227,19 @@ var require_nacl_fast = __commonJS({
         c = this.h[1] >>> 13;
         this.h[1] &= 8191;
         this.h[2] += c;
-        g2[0] = this.h[0] + 5;
-        c = g2[0] >>> 13;
-        g2[0] &= 8191;
-        for (i = 1; i < 10; i++) {
-          g2[i] = this.h[i] + c;
-          c = g2[i] >>> 13;
-          g2[i] &= 8191;
+        g[0] = this.h[0] + 5;
+        c = g[0] >>> 13;
+        g[0] &= 8191;
+        for (i2 = 1; i2 < 10; i2++) {
+          g[i2] = this.h[i2] + c;
+          c = g[i2] >>> 13;
+          g[i2] &= 8191;
         }
-        g2[9] -= 1 << 13;
+        g[9] -= 1 << 13;
         mask = (c ^ 1) - 1;
-        for (i = 0; i < 10; i++) g2[i] &= mask;
+        for (i2 = 0; i2 < 10; i2++) g[i2] &= mask;
         mask = ~mask;
-        for (i = 0; i < 10; i++) this.h[i] = this.h[i] & mask | g2[i];
+        for (i2 = 0; i2 < 10; i2++) this.h[i2] = this.h[i2] & mask | g[i2];
         this.h[0] = (this.h[0] | this.h[1] << 13) & 65535;
         this.h[1] = (this.h[1] >>> 3 | this.h[2] << 10) & 65535;
         this.h[2] = (this.h[2] >>> 6 | this.h[3] << 7) & 65535;
@@ -1248,11 +1248,11 @@ var require_nacl_fast = __commonJS({
         this.h[5] = (this.h[6] >>> 2 | this.h[7] << 11) & 65535;
         this.h[6] = (this.h[7] >>> 5 | this.h[8] << 8) & 65535;
         this.h[7] = (this.h[8] >>> 8 | this.h[9] << 5) & 65535;
-        f2 = this.h[0] + this.pad[0];
-        this.h[0] = f2 & 65535;
-        for (i = 1; i < 8; i++) {
-          f2 = (this.h[i] + this.pad[i] | 0) + (f2 >>> 16) | 0;
-          this.h[i] = f2 & 65535;
+        f = this.h[0] + this.pad[0];
+        this.h[0] = f & 65535;
+        for (i2 = 1; i2 < 8; i2++) {
+          f = (this.h[i2] + this.pad[i2] | 0) + (f >>> 16) | 0;
+          this.h[i2] = f & 65535;
         }
         mac3[macpos + 0] = this.h[0] >>> 0 & 255;
         mac3[macpos + 1] = this.h[0] >>> 8 & 255;
@@ -1271,14 +1271,14 @@ var require_nacl_fast = __commonJS({
         mac3[macpos + 14] = this.h[7] >>> 0 & 255;
         mac3[macpos + 15] = this.h[7] >>> 8 & 255;
       };
-      poly1305.prototype.update = function(m2, mpos, bytes) {
-        var i, want;
+      poly1305.prototype.update = function(m, mpos, bytes) {
+        var i2, want;
         if (this.leftover) {
           want = 16 - this.leftover;
           if (want > bytes)
             want = bytes;
-          for (i = 0; i < want; i++)
-            this.buffer[this.leftover + i] = m2[mpos + i];
+          for (i2 = 0; i2 < want; i2++)
+            this.buffer[this.leftover + i2] = m[mpos + i2];
           bytes -= want;
           mpos += want;
           this.leftover += want;
@@ -1289,87 +1289,87 @@ var require_nacl_fast = __commonJS({
         }
         if (bytes >= 16) {
           want = bytes - bytes % 16;
-          this.blocks(m2, mpos, want);
+          this.blocks(m, mpos, want);
           mpos += want;
           bytes -= want;
         }
         if (bytes) {
-          for (i = 0; i < bytes; i++)
-            this.buffer[this.leftover + i] = m2[mpos + i];
+          for (i2 = 0; i2 < bytes; i2++)
+            this.buffer[this.leftover + i2] = m[mpos + i2];
           this.leftover += bytes;
         }
       };
-      function crypto_onetimeauth(out, outpos, m2, mpos, n, k2) {
-        var s3 = new poly1305(k2);
-        s3.update(m2, mpos, n);
-        s3.finish(out, outpos);
+      function crypto_onetimeauth(out, outpos, m, mpos, n, k2) {
+        var s = new poly1305(k2);
+        s.update(m, mpos, n);
+        s.finish(out, outpos);
         return 0;
       }
-      function crypto_onetimeauth_verify(h, hpos, m2, mpos, n, k2) {
-        var x = new Uint8Array(16);
-        crypto_onetimeauth(x, 0, m2, mpos, n, k2);
-        return crypto_verify_16(h, hpos, x, 0);
+      function crypto_onetimeauth_verify(h, hpos, m, mpos, n, k2) {
+        var x2 = new Uint8Array(16);
+        crypto_onetimeauth(x2, 0, m, mpos, n, k2);
+        return crypto_verify_16(h, hpos, x2, 0);
       }
-      function crypto_secretbox(c, m2, d, n, k2) {
-        var i;
+      function crypto_secretbox(c, m, d, n, k2) {
+        var i2;
         if (d < 32) return -1;
-        crypto_stream_xor(c, 0, m2, 0, d, n, k2);
+        crypto_stream_xor(c, 0, m, 0, d, n, k2);
         crypto_onetimeauth(c, 16, c, 32, d - 32, c);
-        for (i = 0; i < 16; i++) c[i] = 0;
+        for (i2 = 0; i2 < 16; i2++) c[i2] = 0;
         return 0;
       }
-      function crypto_secretbox_open(m2, c, d, n, k2) {
-        var i;
-        var x = new Uint8Array(32);
+      function crypto_secretbox_open(m, c, d, n, k2) {
+        var i2;
+        var x2 = new Uint8Array(32);
         if (d < 32) return -1;
-        crypto_stream(x, 0, 32, n, k2);
-        if (crypto_onetimeauth_verify(c, 16, c, 32, d - 32, x) !== 0) return -1;
-        crypto_stream_xor(m2, 0, c, 0, d, n, k2);
-        for (i = 0; i < 32; i++) m2[i] = 0;
+        crypto_stream(x2, 0, 32, n, k2);
+        if (crypto_onetimeauth_verify(c, 16, c, 32, d - 32, x2) !== 0) return -1;
+        crypto_stream_xor(m, 0, c, 0, d, n, k2);
+        for (i2 = 0; i2 < 32; i2++) m[i2] = 0;
         return 0;
       }
       function set25519(r, a) {
-        var i;
-        for (i = 0; i < 16; i++) r[i] = a[i] | 0;
+        var i2;
+        for (i2 = 0; i2 < 16; i2++) r[i2] = a[i2] | 0;
       }
       function car25519(o) {
-        var i, v2, c = 1;
-        for (i = 0; i < 16; i++) {
-          v2 = o[i] + c + 65535;
+        var i2, v2, c = 1;
+        for (i2 = 0; i2 < 16; i2++) {
+          v2 = o[i2] + c + 65535;
           c = Math.floor(v2 / 65536);
-          o[i] = v2 - c * 65536;
+          o[i2] = v2 - c * 65536;
         }
         o[0] += c - 1 + 37 * (c - 1);
       }
-      function sel25519(p2, q2, b2) {
+      function sel25519(p, q, b2) {
         var t, c = ~(b2 - 1);
-        for (var i = 0; i < 16; i++) {
-          t = c & (p2[i] ^ q2[i]);
-          p2[i] ^= t;
-          q2[i] ^= t;
+        for (var i2 = 0; i2 < 16; i2++) {
+          t = c & (p[i2] ^ q[i2]);
+          p[i2] ^= t;
+          q[i2] ^= t;
         }
       }
       function pack25519(o, n) {
-        var i, j2, b2;
-        var m2 = gf(), t = gf();
-        for (i = 0; i < 16; i++) t[i] = n[i];
+        var i2, j, b2;
+        var m = gf(), t = gf();
+        for (i2 = 0; i2 < 16; i2++) t[i2] = n[i2];
         car25519(t);
         car25519(t);
         car25519(t);
-        for (j2 = 0; j2 < 2; j2++) {
-          m2[0] = t[0] - 65517;
-          for (i = 1; i < 15; i++) {
-            m2[i] = t[i] - 65535 - (m2[i - 1] >> 16 & 1);
-            m2[i - 1] &= 65535;
+        for (j = 0; j < 2; j++) {
+          m[0] = t[0] - 65517;
+          for (i2 = 1; i2 < 15; i2++) {
+            m[i2] = t[i2] - 65535 - (m[i2 - 1] >> 16 & 1);
+            m[i2 - 1] &= 65535;
           }
-          m2[15] = t[15] - 32767 - (m2[14] >> 16 & 1);
-          b2 = m2[15] >> 16 & 1;
-          m2[14] &= 65535;
-          sel25519(t, m2, 1 - b2);
+          m[15] = t[15] - 32767 - (m[14] >> 16 & 1);
+          b2 = m[15] >> 16 & 1;
+          m[14] &= 65535;
+          sel25519(t, m, 1 - b2);
         }
-        for (i = 0; i < 16; i++) {
-          o[2 * i] = t[i] & 255;
-          o[2 * i + 1] = t[i] >> 8;
+        for (i2 = 0; i2 < 16; i2++) {
+          o[2 * i2] = t[i2] & 255;
+          o[2 * i2 + 1] = t[i2] >> 8;
         }
       }
       function neq25519(a, b2) {
@@ -1384,15 +1384,15 @@ var require_nacl_fast = __commonJS({
         return d[0] & 1;
       }
       function unpack25519(o, n) {
-        var i;
-        for (i = 0; i < 16; i++) o[i] = n[2 * i] + (n[2 * i + 1] << 8);
+        var i2;
+        for (i2 = 0; i2 < 16; i2++) o[i2] = n[2 * i2] + (n[2 * i2 + 1] << 8);
         o[15] &= 32767;
       }
       function A2(o, a, b2) {
-        for (var i = 0; i < 16; i++) o[i] = a[i] + b2[i];
+        for (var i2 = 0; i2 < 16; i2++) o[i2] = a[i2] + b2[i2];
       }
-      function Z2(o, a, b2) {
-        for (var i = 0; i < 16; i++) o[i] = a[i] - b2[i];
+      function Z(o, a, b2) {
+        for (var i2 = 0; i2 < 16; i2++) o[i2] = a[i2] - b2[i2];
       }
       function M2(o, a, b2) {
         var v2, c, t0 = 0, t1 = 0, t2 = 0, t3 = 0, t4 = 0, t5 = 0, t6 = 0, t7 = 0, t8 = 0, t9 = 0, t10 = 0, t11 = 0, t12 = 0, t13 = 0, t14 = 0, t15 = 0, t16 = 0, t17 = 0, t18 = 0, t19 = 0, t20 = 0, t21 = 0, t22 = 0, t23 = 0, t24 = 0, t25 = 0, t26 = 0, t27 = 0, t28 = 0, t29 = 0, t30 = 0, b0 = b2[0], b1 = b2[1], b22 = b2[2], b3 = b2[3], b4 = b2[4], b5 = b2[5], b6 = b2[6], b7 = b2[7], b8 = b2[8], b9 = b2[9], b10 = b2[10], b11 = b2[11], b12 = b2[12], b13 = b2[13], b14 = b2[14], b15 = b2[15];
@@ -1803,102 +1803,102 @@ var require_nacl_fast = __commonJS({
       function S2(o, a) {
         M2(o, a, a);
       }
-      function inv25519(o, i) {
+      function inv25519(o, i2) {
         var c = gf();
         var a;
-        for (a = 0; a < 16; a++) c[a] = i[a];
+        for (a = 0; a < 16; a++) c[a] = i2[a];
         for (a = 253; a >= 0; a--) {
           S2(c, c);
-          if (a !== 2 && a !== 4) M2(c, c, i);
+          if (a !== 2 && a !== 4) M2(c, c, i2);
         }
         for (a = 0; a < 16; a++) o[a] = c[a];
       }
-      function pow2523(o, i) {
+      function pow2523(o, i2) {
         var c = gf();
         var a;
-        for (a = 0; a < 16; a++) c[a] = i[a];
+        for (a = 0; a < 16; a++) c[a] = i2[a];
         for (a = 250; a >= 0; a--) {
           S2(c, c);
-          if (a !== 1) M2(c, c, i);
+          if (a !== 1) M2(c, c, i2);
         }
         for (a = 0; a < 16; a++) o[a] = c[a];
       }
-      function crypto_scalarmult(q2, n, p2) {
+      function crypto_scalarmult(q, n, p) {
         var z3 = new Uint8Array(32);
-        var x = new Float64Array(80), r, i;
-        var a = gf(), b2 = gf(), c = gf(), d = gf(), e = gf(), f2 = gf();
-        for (i = 0; i < 31; i++) z3[i] = n[i];
+        var x2 = new Float64Array(80), r, i2;
+        var a = gf(), b2 = gf(), c = gf(), d = gf(), e = gf(), f = gf();
+        for (i2 = 0; i2 < 31; i2++) z3[i2] = n[i2];
         z3[31] = n[31] & 127 | 64;
         z3[0] &= 248;
-        unpack25519(x, p2);
-        for (i = 0; i < 16; i++) {
-          b2[i] = x[i];
-          d[i] = a[i] = c[i] = 0;
+        unpack25519(x2, p);
+        for (i2 = 0; i2 < 16; i2++) {
+          b2[i2] = x2[i2];
+          d[i2] = a[i2] = c[i2] = 0;
         }
         a[0] = d[0] = 1;
-        for (i = 254; i >= 0; --i) {
-          r = z3[i >>> 3] >>> (i & 7) & 1;
+        for (i2 = 254; i2 >= 0; --i2) {
+          r = z3[i2 >>> 3] >>> (i2 & 7) & 1;
           sel25519(a, b2, r);
           sel25519(c, d, r);
           A2(e, a, c);
-          Z2(a, a, c);
+          Z(a, a, c);
           A2(c, b2, d);
-          Z2(b2, b2, d);
+          Z(b2, b2, d);
           S2(d, e);
-          S2(f2, a);
+          S2(f, a);
           M2(a, c, a);
           M2(c, b2, e);
           A2(e, a, c);
-          Z2(a, a, c);
+          Z(a, a, c);
           S2(b2, a);
-          Z2(c, d, f2);
+          Z(c, d, f);
           M2(a, c, _121665);
           A2(a, a, d);
           M2(c, c, a);
-          M2(a, d, f2);
-          M2(d, b2, x);
+          M2(a, d, f);
+          M2(d, b2, x2);
           S2(b2, e);
           sel25519(a, b2, r);
           sel25519(c, d, r);
         }
-        for (i = 0; i < 16; i++) {
-          x[i + 16] = a[i];
-          x[i + 32] = c[i];
-          x[i + 48] = b2[i];
-          x[i + 64] = d[i];
+        for (i2 = 0; i2 < 16; i2++) {
+          x2[i2 + 16] = a[i2];
+          x2[i2 + 32] = c[i2];
+          x2[i2 + 48] = b2[i2];
+          x2[i2 + 64] = d[i2];
         }
-        var x32 = x.subarray(32);
-        var x16 = x.subarray(16);
+        var x32 = x2.subarray(32);
+        var x16 = x2.subarray(16);
         inv25519(x32, x32);
         M2(x16, x16, x32);
-        pack25519(q2, x16);
+        pack25519(q, x16);
         return 0;
       }
-      function crypto_scalarmult_base(q2, n) {
-        return crypto_scalarmult(q2, n, _9);
+      function crypto_scalarmult_base(q, n) {
+        return crypto_scalarmult(q, n, _9);
       }
-      function crypto_box_keypair(y, x) {
-        randombytes(x, 32);
-        return crypto_scalarmult_base(y, x);
+      function crypto_box_keypair(y2, x2) {
+        randombytes(x2, 32);
+        return crypto_scalarmult_base(y2, x2);
       }
-      function crypto_box_beforenm(k2, y, x) {
-        var s3 = new Uint8Array(32);
-        crypto_scalarmult(s3, x, y);
-        return crypto_core_hsalsa20(k2, _0, s3, sigma);
+      function crypto_box_beforenm(k2, y2, x2) {
+        var s = new Uint8Array(32);
+        crypto_scalarmult(s, x2, y2);
+        return crypto_core_hsalsa20(k2, _0, s, sigma);
       }
       var crypto_box_afternm = crypto_secretbox;
       var crypto_box_open_afternm = crypto_secretbox_open;
-      function crypto_box(c, m2, d, n, y, x) {
+      function crypto_box(c, m, d, n, y2, x2) {
         var k2 = new Uint8Array(32);
-        crypto_box_beforenm(k2, y, x);
-        return crypto_box_afternm(c, m2, d, n, k2);
+        crypto_box_beforenm(k2, y2, x2);
+        return crypto_box_afternm(c, m, d, n, k2);
       }
-      function crypto_box_open(m2, c, d, n, y, x) {
+      function crypto_box_open(m, c, d, n, y2, x2) {
         var k2 = new Uint8Array(32);
-        crypto_box_beforenm(k2, y, x);
-        return crypto_box_open_afternm(m2, c, d, n, k2);
+        crypto_box_beforenm(k2, y2, x2);
+        return crypto_box_open_afternm(m, c, d, n, k2);
       }
-      var K2 = [
+      var K = [
         1116352408,
         3609767458,
         1899447441,
@@ -2060,17 +2060,17 @@ var require_nacl_fast = __commonJS({
         1816402316,
         1246189591
       ];
-      function crypto_hashblocks_hl(hh, hl, m2, n) {
-        var wh = new Int32Array(16), wl = new Int32Array(16), bh0, bh1, bh2, bh3, bh4, bh5, bh6, bh7, bl0, bl1, bl2, bl3, bl4, bl5, bl6, bl7, th, tl, i, j2, h, l, a, b2, c, d;
+      function crypto_hashblocks_hl(hh, hl, m, n) {
+        var wh = new Int32Array(16), wl = new Int32Array(16), bh0, bh1, bh2, bh3, bh4, bh5, bh6, bh7, bl0, bl1, bl2, bl3, bl4, bl5, bl6, bl7, th, tl, i2, j, h, l, a, b2, c, d;
         var ah0 = hh[0], ah1 = hh[1], ah2 = hh[2], ah3 = hh[3], ah4 = hh[4], ah5 = hh[5], ah6 = hh[6], ah7 = hh[7], al0 = hl[0], al1 = hl[1], al2 = hl[2], al3 = hl[3], al4 = hl[4], al5 = hl[5], al6 = hl[6], al7 = hl[7];
         var pos = 0;
         while (n >= 128) {
-          for (i = 0; i < 16; i++) {
-            j2 = 8 * i + pos;
-            wh[i] = m2[j2 + 0] << 24 | m2[j2 + 1] << 16 | m2[j2 + 2] << 8 | m2[j2 + 3];
-            wl[i] = m2[j2 + 4] << 24 | m2[j2 + 5] << 16 | m2[j2 + 6] << 8 | m2[j2 + 7];
+          for (i2 = 0; i2 < 16; i2++) {
+            j = 8 * i2 + pos;
+            wh[i2] = m[j + 0] << 24 | m[j + 1] << 16 | m[j + 2] << 8 | m[j + 3];
+            wl[i2] = m[j + 4] << 24 | m[j + 5] << 16 | m[j + 6] << 8 | m[j + 7];
           }
-          for (i = 0; i < 80; i++) {
+          for (i2 = 0; i2 < 80; i2++) {
             bh0 = ah0;
             bh1 = ah1;
             bh2 = ah2;
@@ -2105,14 +2105,14 @@ var require_nacl_fast = __commonJS({
             b2 += l >>> 16;
             c += h & 65535;
             d += h >>> 16;
-            h = K2[i * 2];
-            l = K2[i * 2 + 1];
+            h = K[i2 * 2];
+            l = K[i2 * 2 + 1];
             a += l & 65535;
             b2 += l >>> 16;
             c += h & 65535;
             d += h >>> 16;
-            h = wh[i % 16];
-            l = wl[i % 16];
+            h = wh[i2 % 16];
+            l = wl[i2 % 16];
             a += l & 65535;
             b2 += l >>> 16;
             c += h & 65535;
@@ -2178,30 +2178,30 @@ var require_nacl_fast = __commonJS({
             al6 = bl5;
             al7 = bl6;
             al0 = bl7;
-            if (i % 16 === 15) {
-              for (j2 = 0; j2 < 16; j2++) {
-                h = wh[j2];
-                l = wl[j2];
+            if (i2 % 16 === 15) {
+              for (j = 0; j < 16; j++) {
+                h = wh[j];
+                l = wl[j];
                 a = l & 65535;
                 b2 = l >>> 16;
                 c = h & 65535;
                 d = h >>> 16;
-                h = wh[(j2 + 9) % 16];
-                l = wl[(j2 + 9) % 16];
+                h = wh[(j + 9) % 16];
+                l = wl[(j + 9) % 16];
                 a += l & 65535;
                 b2 += l >>> 16;
                 c += h & 65535;
                 d += h >>> 16;
-                th = wh[(j2 + 1) % 16];
-                tl = wl[(j2 + 1) % 16];
+                th = wh[(j + 1) % 16];
+                tl = wl[(j + 1) % 16];
                 h = (th >>> 1 | tl << 32 - 1) ^ (th >>> 8 | tl << 32 - 8) ^ th >>> 7;
                 l = (tl >>> 1 | th << 32 - 1) ^ (tl >>> 8 | th << 32 - 8) ^ (tl >>> 7 | th << 32 - 7);
                 a += l & 65535;
                 b2 += l >>> 16;
                 c += h & 65535;
                 d += h >>> 16;
-                th = wh[(j2 + 14) % 16];
-                tl = wl[(j2 + 14) % 16];
+                th = wh[(j + 14) % 16];
+                tl = wl[(j + 14) % 16];
                 h = (th >>> 19 | tl << 32 - 19) ^ (tl >>> 61 - 32 | th << 32 - (61 - 32)) ^ th >>> 6;
                 l = (tl >>> 19 | th << 32 - 19) ^ (th >>> 61 - 32 | tl << 32 - (61 - 32)) ^ (tl >>> 6 | th << 32 - 6);
                 a += l & 65535;
@@ -2211,8 +2211,8 @@ var require_nacl_fast = __commonJS({
                 b2 += a >>> 16;
                 c += b2 >>> 16;
                 d += c >>> 16;
-                wh[j2] = c & 65535 | d << 16;
-                wl[j2] = a & 65535 | b2 << 16;
+                wh[j] = c & 65535 | d << 16;
+                wl[j] = a & 65535 | b2 << 16;
               }
             }
           }
@@ -2357,8 +2357,8 @@ var require_nacl_fast = __commonJS({
         }
         return n;
       }
-      function crypto_hash(out, m2, n) {
-        var hh = new Int32Array(8), hl = new Int32Array(8), x = new Uint8Array(256), i, b2 = n;
+      function crypto_hash(out, m, n) {
+        var hh = new Int32Array(8), hl = new Int32Array(8), x2 = new Uint8Array(256), i2, b2 = n;
         hh[0] = 1779033703;
         hh[1] = 3144134277;
         hh[2] = 1013904242;
@@ -2375,154 +2375,154 @@ var require_nacl_fast = __commonJS({
         hl[5] = 725511199;
         hl[6] = 4215389547;
         hl[7] = 327033209;
-        crypto_hashblocks_hl(hh, hl, m2, n);
+        crypto_hashblocks_hl(hh, hl, m, n);
         n %= 128;
-        for (i = 0; i < n; i++) x[i] = m2[b2 - n + i];
-        x[n] = 128;
+        for (i2 = 0; i2 < n; i2++) x2[i2] = m[b2 - n + i2];
+        x2[n] = 128;
         n = 256 - 128 * (n < 112 ? 1 : 0);
-        x[n - 9] = 0;
-        ts64(x, n - 8, b2 / 536870912 | 0, b2 << 3);
-        crypto_hashblocks_hl(hh, hl, x, n);
-        for (i = 0; i < 8; i++) ts64(out, 8 * i, hh[i], hl[i]);
+        x2[n - 9] = 0;
+        ts64(x2, n - 8, b2 / 536870912 | 0, b2 << 3);
+        crypto_hashblocks_hl(hh, hl, x2, n);
+        for (i2 = 0; i2 < 8; i2++) ts64(out, 8 * i2, hh[i2], hl[i2]);
         return 0;
       }
-      function add(p2, q2) {
-        var a = gf(), b2 = gf(), c = gf(), d = gf(), e = gf(), f2 = gf(), g2 = gf(), h = gf(), t = gf();
-        Z2(a, p2[1], p2[0]);
-        Z2(t, q2[1], q2[0]);
+      function add(p, q) {
+        var a = gf(), b2 = gf(), c = gf(), d = gf(), e = gf(), f = gf(), g = gf(), h = gf(), t = gf();
+        Z(a, p[1], p[0]);
+        Z(t, q[1], q[0]);
         M2(a, a, t);
-        A2(b2, p2[0], p2[1]);
-        A2(t, q2[0], q2[1]);
+        A2(b2, p[0], p[1]);
+        A2(t, q[0], q[1]);
         M2(b2, b2, t);
-        M2(c, p2[3], q2[3]);
-        M2(c, c, D2);
-        M2(d, p2[2], q2[2]);
+        M2(c, p[3], q[3]);
+        M2(c, c, D22);
+        M2(d, p[2], q[2]);
         A2(d, d, d);
-        Z2(e, b2, a);
-        Z2(f2, d, c);
-        A2(g2, d, c);
+        Z(e, b2, a);
+        Z(f, d, c);
+        A2(g, d, c);
         A2(h, b2, a);
-        M2(p2[0], e, f2);
-        M2(p2[1], h, g2);
-        M2(p2[2], g2, f2);
-        M2(p2[3], e, h);
+        M2(p[0], e, f);
+        M2(p[1], h, g);
+        M2(p[2], g, f);
+        M2(p[3], e, h);
       }
-      function cswap(p2, q2, b2) {
-        var i;
-        for (i = 0; i < 4; i++) {
-          sel25519(p2[i], q2[i], b2);
+      function cswap(p, q, b2) {
+        var i2;
+        for (i2 = 0; i2 < 4; i2++) {
+          sel25519(p[i2], q[i2], b2);
         }
       }
-      function pack(r, p2) {
+      function pack(r, p) {
         var tx = gf(), ty = gf(), zi2 = gf();
-        inv25519(zi2, p2[2]);
-        M2(tx, p2[0], zi2);
-        M2(ty, p2[1], zi2);
+        inv25519(zi2, p[2]);
+        M2(tx, p[0], zi2);
+        M2(ty, p[1], zi2);
         pack25519(r, ty);
         r[31] ^= par25519(tx) << 7;
       }
-      function scalarmult(p2, q2, s3) {
-        var b2, i;
-        set25519(p2[0], gf0);
-        set25519(p2[1], gf1);
-        set25519(p2[2], gf1);
-        set25519(p2[3], gf0);
-        for (i = 255; i >= 0; --i) {
-          b2 = s3[i / 8 | 0] >> (i & 7) & 1;
-          cswap(p2, q2, b2);
-          add(q2, p2);
-          add(p2, p2);
-          cswap(p2, q2, b2);
+      function scalarmult(p, q, s) {
+        var b2, i2;
+        set25519(p[0], gf0);
+        set25519(p[1], gf1);
+        set25519(p[2], gf1);
+        set25519(p[3], gf0);
+        for (i2 = 255; i2 >= 0; --i2) {
+          b2 = s[i2 / 8 | 0] >> (i2 & 7) & 1;
+          cswap(p, q, b2);
+          add(q, p);
+          add(p, p);
+          cswap(p, q, b2);
         }
       }
-      function scalarbase(p2, s3) {
-        var q2 = [gf(), gf(), gf(), gf()];
-        set25519(q2[0], X2);
-        set25519(q2[1], Y2);
-        set25519(q2[2], gf1);
-        M2(q2[3], X2, Y2);
-        scalarmult(p2, q2, s3);
+      function scalarbase(p, s) {
+        var q = [gf(), gf(), gf(), gf()];
+        set25519(q[0], X);
+        set25519(q[1], Y2);
+        set25519(q[2], gf1);
+        M2(q[3], X, Y2);
+        scalarmult(p, q, s);
       }
       function crypto_sign_keypair(pk, sk, seeded) {
         var d = new Uint8Array(64);
-        var p2 = [gf(), gf(), gf(), gf()];
-        var i;
+        var p = [gf(), gf(), gf(), gf()];
+        var i2;
         if (!seeded) randombytes(sk, 32);
         crypto_hash(d, sk, 32);
         d[0] &= 248;
         d[31] &= 127;
         d[31] |= 64;
-        scalarbase(p2, d);
-        pack(pk, p2);
-        for (i = 0; i < 32; i++) sk[i + 32] = pk[i];
+        scalarbase(p, d);
+        pack(pk, p);
+        for (i2 = 0; i2 < 32; i2++) sk[i2 + 32] = pk[i2];
         return 0;
       }
-      var L2 = new Float64Array([237, 211, 245, 92, 26, 99, 18, 88, 214, 156, 247, 162, 222, 249, 222, 20, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 16]);
-      function modL(r, x) {
-        var carry, i, j2, k2;
-        for (i = 63; i >= 32; --i) {
+      var L = new Float64Array([237, 211, 245, 92, 26, 99, 18, 88, 214, 156, 247, 162, 222, 249, 222, 20, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 16]);
+      function modL(r, x2) {
+        var carry, i2, j, k2;
+        for (i2 = 63; i2 >= 32; --i2) {
           carry = 0;
-          for (j2 = i - 32, k2 = i - 12; j2 < k2; ++j2) {
-            x[j2] += carry - 16 * x[i] * L2[j2 - (i - 32)];
-            carry = x[j2] + 128 >> 8;
-            x[j2] -= carry * 256;
+          for (j = i2 - 32, k2 = i2 - 12; j < k2; ++j) {
+            x2[j] += carry - 16 * x2[i2] * L[j - (i2 - 32)];
+            carry = x2[j] + 128 >> 8;
+            x2[j] -= carry * 256;
           }
-          x[j2] += carry;
-          x[i] = 0;
+          x2[j] += carry;
+          x2[i2] = 0;
         }
         carry = 0;
-        for (j2 = 0; j2 < 32; j2++) {
-          x[j2] += carry - (x[31] >> 4) * L2[j2];
-          carry = x[j2] >> 8;
-          x[j2] &= 255;
+        for (j = 0; j < 32; j++) {
+          x2[j] += carry - (x2[31] >> 4) * L[j];
+          carry = x2[j] >> 8;
+          x2[j] &= 255;
         }
-        for (j2 = 0; j2 < 32; j2++) x[j2] -= carry * L2[j2];
-        for (i = 0; i < 32; i++) {
-          x[i + 1] += x[i] >> 8;
-          r[i] = x[i] & 255;
+        for (j = 0; j < 32; j++) x2[j] -= carry * L[j];
+        for (i2 = 0; i2 < 32; i2++) {
+          x2[i2 + 1] += x2[i2] >> 8;
+          r[i2] = x2[i2] & 255;
         }
       }
       function reduce(r) {
-        var x = new Float64Array(64), i;
-        for (i = 0; i < 64; i++) x[i] = r[i];
-        for (i = 0; i < 64; i++) r[i] = 0;
-        modL(r, x);
+        var x2 = new Float64Array(64), i2;
+        for (i2 = 0; i2 < 64; i2++) x2[i2] = r[i2];
+        for (i2 = 0; i2 < 64; i2++) r[i2] = 0;
+        modL(r, x2);
       }
-      function crypto_sign(sm, m2, n, sk) {
+      function crypto_sign(sm, m, n, sk) {
         var d = new Uint8Array(64), h = new Uint8Array(64), r = new Uint8Array(64);
-        var i, j2, x = new Float64Array(64);
-        var p2 = [gf(), gf(), gf(), gf()];
+        var i2, j, x2 = new Float64Array(64);
+        var p = [gf(), gf(), gf(), gf()];
         crypto_hash(d, sk, 32);
         d[0] &= 248;
         d[31] &= 127;
         d[31] |= 64;
         var smlen = n + 64;
-        for (i = 0; i < n; i++) sm[64 + i] = m2[i];
-        for (i = 0; i < 32; i++) sm[32 + i] = d[32 + i];
+        for (i2 = 0; i2 < n; i2++) sm[64 + i2] = m[i2];
+        for (i2 = 0; i2 < 32; i2++) sm[32 + i2] = d[32 + i2];
         crypto_hash(r, sm.subarray(32), n + 32);
         reduce(r);
-        scalarbase(p2, r);
-        pack(sm, p2);
-        for (i = 32; i < 64; i++) sm[i] = sk[i];
+        scalarbase(p, r);
+        pack(sm, p);
+        for (i2 = 32; i2 < 64; i2++) sm[i2] = sk[i2];
         crypto_hash(h, sm, n + 64);
         reduce(h);
-        for (i = 0; i < 64; i++) x[i] = 0;
-        for (i = 0; i < 32; i++) x[i] = r[i];
-        for (i = 0; i < 32; i++) {
-          for (j2 = 0; j2 < 32; j2++) {
-            x[i + j2] += h[i] * d[j2];
+        for (i2 = 0; i2 < 64; i2++) x2[i2] = 0;
+        for (i2 = 0; i2 < 32; i2++) x2[i2] = r[i2];
+        for (i2 = 0; i2 < 32; i2++) {
+          for (j = 0; j < 32; j++) {
+            x2[i2 + j] += h[i2] * d[j];
           }
         }
-        modL(sm.subarray(32), x);
+        modL(sm.subarray(32), x2);
         return smlen;
       }
-      function unpackneg(r, p2) {
+      function unpackneg(r, p) {
         var t = gf(), chk = gf(), num = gf(), den = gf(), den2 = gf(), den4 = gf(), den6 = gf();
         set25519(r[2], gf1);
-        unpack25519(r[1], p2);
+        unpack25519(r[1], p);
         S2(num, r[1]);
-        M2(den, num, D);
-        Z2(num, num, r[2]);
+        M2(den, num, D2);
+        Z(num, num, r[2]);
         A2(den, r[2], den);
         S2(den2, den);
         S2(den4, den2);
@@ -2540,31 +2540,31 @@ var require_nacl_fast = __commonJS({
         S2(chk, r[0]);
         M2(chk, chk, den);
         if (neq25519(chk, num)) return -1;
-        if (par25519(r[0]) === p2[31] >> 7) Z2(r[0], gf0, r[0]);
+        if (par25519(r[0]) === p[31] >> 7) Z(r[0], gf0, r[0]);
         M2(r[3], r[0], r[1]);
         return 0;
       }
-      function crypto_sign_open(m2, sm, n, pk) {
-        var i, mlen;
+      function crypto_sign_open(m, sm, n, pk) {
+        var i2, mlen;
         var t = new Uint8Array(32), h = new Uint8Array(64);
-        var p2 = [gf(), gf(), gf(), gf()], q2 = [gf(), gf(), gf(), gf()];
+        var p = [gf(), gf(), gf(), gf()], q = [gf(), gf(), gf(), gf()];
         mlen = -1;
         if (n < 64) return -1;
-        if (unpackneg(q2, pk)) return -1;
-        for (i = 0; i < n; i++) m2[i] = sm[i];
-        for (i = 0; i < 32; i++) m2[i + 32] = pk[i];
-        crypto_hash(h, m2, n);
+        if (unpackneg(q, pk)) return -1;
+        for (i2 = 0; i2 < n; i2++) m[i2] = sm[i2];
+        for (i2 = 0; i2 < 32; i2++) m[i2 + 32] = pk[i2];
+        crypto_hash(h, m, n);
         reduce(h);
-        scalarmult(p2, q2, h);
-        scalarbase(q2, sm.subarray(32));
-        add(p2, q2);
-        pack(t, p2);
+        scalarmult(p, q, h);
+        scalarbase(q, sm.subarray(32));
+        add(p, q);
+        pack(t, p);
         n -= 64;
         if (crypto_verify_32(sm, 0, t, 0)) {
-          for (i = 0; i < n; i++) m2[i] = 0;
+          for (i2 = 0; i2 < n; i2++) m[i2] = 0;
           return -1;
         }
-        for (i = 0; i < n; i++) m2[i] = sm[i + 64];
+        for (i2 = 0; i2 < n; i2++) m[i2] = sm[i2 + 64];
         mlen = n;
         return mlen;
       }
@@ -2619,14 +2619,14 @@ var require_nacl_fast = __commonJS({
         if (sk.length !== crypto_box_SECRETKEYBYTES) throw new Error("bad secret key size");
       }
       function checkArrayTypes() {
-        var t, i;
-        for (i = 0; i < arguments.length; i++) {
-          if ((t = Object.prototype.toString.call(arguments[i])) !== "[object Uint8Array]")
+        var t, i2;
+        for (i2 = 0; i2 < arguments.length; i2++) {
+          if ((t = Object.prototype.toString.call(arguments[i2])) !== "[object Uint8Array]")
             throw new TypeError("unexpected type " + t + ", use Uint8Array");
         }
       }
       function cleanup(arr) {
-        for (var i = 0; i < arr.length; i++) arr[i] = 0;
+        for (var i2 = 0; i2 < arr.length; i2++) arr[i2] = 0;
       }
       if (!nacl.util) {
         nacl.util = {};
@@ -2642,39 +2642,39 @@ var require_nacl_fast = __commonJS({
       nacl.secretbox = function(msg, nonce, key) {
         checkArrayTypes(msg, nonce, key);
         checkLengths(key, nonce);
-        var m2 = new Uint8Array(crypto_secretbox_ZEROBYTES + msg.length);
-        var c = new Uint8Array(m2.length);
-        for (var i = 0; i < msg.length; i++) m2[i + crypto_secretbox_ZEROBYTES] = msg[i];
-        crypto_secretbox(c, m2, m2.length, nonce, key);
+        var m = new Uint8Array(crypto_secretbox_ZEROBYTES + msg.length);
+        var c = new Uint8Array(m.length);
+        for (var i2 = 0; i2 < msg.length; i2++) m[i2 + crypto_secretbox_ZEROBYTES] = msg[i2];
+        crypto_secretbox(c, m, m.length, nonce, key);
         return c.subarray(crypto_secretbox_BOXZEROBYTES);
       };
       nacl.secretbox.open = function(box, nonce, key) {
         checkArrayTypes(box, nonce, key);
         checkLengths(key, nonce);
         var c = new Uint8Array(crypto_secretbox_BOXZEROBYTES + box.length);
-        var m2 = new Uint8Array(c.length);
-        for (var i = 0; i < box.length; i++) c[i + crypto_secretbox_BOXZEROBYTES] = box[i];
+        var m = new Uint8Array(c.length);
+        for (var i2 = 0; i2 < box.length; i2++) c[i2 + crypto_secretbox_BOXZEROBYTES] = box[i2];
         if (c.length < 32) return false;
-        if (crypto_secretbox_open(m2, c, c.length, nonce, key) !== 0) return false;
-        return m2.subarray(crypto_secretbox_ZEROBYTES);
+        if (crypto_secretbox_open(m, c, c.length, nonce, key) !== 0) return false;
+        return m.subarray(crypto_secretbox_ZEROBYTES);
       };
       nacl.secretbox.keyLength = crypto_secretbox_KEYBYTES;
       nacl.secretbox.nonceLength = crypto_secretbox_NONCEBYTES;
       nacl.secretbox.overheadLength = crypto_secretbox_BOXZEROBYTES;
-      nacl.scalarMult = function(n, p2) {
-        checkArrayTypes(n, p2);
+      nacl.scalarMult = function(n, p) {
+        checkArrayTypes(n, p);
         if (n.length !== crypto_scalarmult_SCALARBYTES) throw new Error("bad n size");
-        if (p2.length !== crypto_scalarmult_BYTES) throw new Error("bad p size");
-        var q2 = new Uint8Array(crypto_scalarmult_BYTES);
-        crypto_scalarmult(q2, n, p2);
-        return q2;
+        if (p.length !== crypto_scalarmult_BYTES) throw new Error("bad p size");
+        var q = new Uint8Array(crypto_scalarmult_BYTES);
+        crypto_scalarmult(q, n, p);
+        return q;
       };
       nacl.scalarMult.base = function(n) {
         checkArrayTypes(n);
         if (n.length !== crypto_scalarmult_SCALARBYTES) throw new Error("bad n size");
-        var q2 = new Uint8Array(crypto_scalarmult_BYTES);
-        crypto_scalarmult_base(q2, n);
-        return q2;
+        var q = new Uint8Array(crypto_scalarmult_BYTES);
+        crypto_scalarmult_base(q, n);
+        return q;
       };
       nacl.scalarMult.scalarLength = crypto_scalarmult_SCALARBYTES;
       nacl.scalarMult.groupElementLength = crypto_scalarmult_BYTES;
@@ -2731,14 +2731,14 @@ var require_nacl_fast = __commonJS({
         var tmp = new Uint8Array(signedMsg.length);
         var mlen = crypto_sign_open(tmp, signedMsg, signedMsg.length, publicKey);
         if (mlen < 0) return null;
-        var m2 = new Uint8Array(mlen);
-        for (var i = 0; i < m2.length; i++) m2[i] = tmp[i];
-        return m2;
+        var m = new Uint8Array(mlen);
+        for (var i2 = 0; i2 < m.length; i2++) m[i2] = tmp[i2];
+        return m;
       };
       nacl.sign.detached = function(msg, secretKey) {
         var signedMsg = nacl.sign(msg, secretKey);
         var sig = new Uint8Array(crypto_sign_BYTES);
-        for (var i = 0; i < sig.length; i++) sig[i] = signedMsg[i];
+        for (var i2 = 0; i2 < sig.length; i2++) sig[i2] = signedMsg[i2];
         return sig;
       };
       nacl.sign.detached.verify = function(msg, sig, publicKey) {
@@ -2748,11 +2748,11 @@ var require_nacl_fast = __commonJS({
         if (publicKey.length !== crypto_sign_PUBLICKEYBYTES)
           throw new Error("bad public key size");
         var sm = new Uint8Array(crypto_sign_BYTES + msg.length);
-        var m2 = new Uint8Array(crypto_sign_BYTES + msg.length);
-        var i;
-        for (i = 0; i < crypto_sign_BYTES; i++) sm[i] = sig[i];
-        for (i = 0; i < msg.length; i++) sm[i + crypto_sign_BYTES] = msg[i];
-        return crypto_sign_open(m2, sm, sm.length, publicKey) >= 0;
+        var m = new Uint8Array(crypto_sign_BYTES + msg.length);
+        var i2;
+        for (i2 = 0; i2 < crypto_sign_BYTES; i2++) sm[i2] = sig[i2];
+        for (i2 = 0; i2 < msg.length; i2++) sm[i2 + crypto_sign_BYTES] = msg[i2];
+        return crypto_sign_open(m, sm, sm.length, publicKey) >= 0;
       };
       nacl.sign.keyPair = function() {
         var pk = new Uint8Array(crypto_sign_PUBLICKEYBYTES);
@@ -2765,7 +2765,7 @@ var require_nacl_fast = __commonJS({
         if (secretKey.length !== crypto_sign_SECRETKEYBYTES)
           throw new Error("bad secret key size");
         var pk = new Uint8Array(crypto_sign_PUBLICKEYBYTES);
-        for (var i = 0; i < pk.length; i++) pk[i] = secretKey[32 + i];
+        for (var i2 = 0; i2 < pk.length; i2++) pk[i2] = secretKey[32 + i2];
         return { publicKey: pk, secretKey: new Uint8Array(secretKey) };
       };
       nacl.sign.keyPair.fromSeed = function(seed) {
@@ -2774,7 +2774,7 @@ var require_nacl_fast = __commonJS({
           throw new Error("bad seed size");
         var pk = new Uint8Array(crypto_sign_PUBLICKEYBYTES);
         var sk = new Uint8Array(crypto_sign_SECRETKEYBYTES);
-        for (var i = 0; i < 32; i++) sk[i] = seed[i];
+        for (var i2 = 0; i2 < 32; i2++) sk[i2] = seed[i2];
         crypto_sign_keypair(pk, sk, true);
         return { publicKey: pk, secretKey: sk };
       };
@@ -2789,33 +2789,33 @@ var require_nacl_fast = __commonJS({
         return h;
       };
       nacl.hash.hashLength = crypto_hash_BYTES;
-      nacl.verify = function(x, y) {
-        checkArrayTypes(x, y);
-        if (x.length === 0 || y.length === 0) return false;
-        if (x.length !== y.length) return false;
-        return vn2(x, 0, y, 0, x.length) === 0 ? true : false;
+      nacl.verify = function(x2, y2) {
+        checkArrayTypes(x2, y2);
+        if (x2.length === 0 || y2.length === 0) return false;
+        if (x2.length !== y2.length) return false;
+        return vn(x2, 0, y2, 0, x2.length) === 0 ? true : false;
       };
       nacl.setPRNG = function(fn) {
         randombytes = fn;
       };
       (function() {
-        var crypto = typeof self !== "undefined" ? self.crypto || self.msCrypto : null;
-        if (crypto && crypto.getRandomValues) {
+        var crypto2 = typeof self !== "undefined" ? self.crypto || self.msCrypto : null;
+        if (crypto2 && crypto2.getRandomValues) {
           var QUOTA = 65536;
-          nacl.setPRNG(function(x, n) {
-            var i, v2 = new Uint8Array(n);
-            for (i = 0; i < n; i += QUOTA) {
-              crypto.getRandomValues(v2.subarray(i, i + Math.min(n - i, QUOTA)));
+          nacl.setPRNG(function(x2, n) {
+            var i2, v2 = new Uint8Array(n);
+            for (i2 = 0; i2 < n; i2 += QUOTA) {
+              crypto2.getRandomValues(v2.subarray(i2, i2 + Math.min(n - i2, QUOTA)));
             }
-            for (i = 0; i < n; i++) x[i] = v2[i];
+            for (i2 = 0; i2 < n; i2++) x2[i2] = v2[i2];
             cleanup(v2);
           });
         } else if (typeof __require !== "undefined") {
-          crypto = __require("crypto");
-          if (crypto && crypto.randomBytes) {
-            nacl.setPRNG(function(x, n) {
-              var i, v2 = crypto.randomBytes(n);
-              for (i = 0; i < n; i++) x[i] = v2[i];
+          crypto2 = __require("crypto");
+          if (crypto2 && crypto2.randomBytes) {
+            nacl.setPRNG(function(x2, n) {
+              var i2, v2 = crypto2.randomBytes(n);
+              for (i2 = 0; i2 < n; i2++) x2[i2] = v2[i2];
               cleanup(v2);
             });
           }
@@ -3887,102 +3887,102 @@ var require_bcrypt_pbkdf = __commonJS({
         2306472731
       ]);
     };
-    function F2(S2, x8, i) {
-      return (S2[0][x8[i + 3]] + S2[1][x8[i + 2]] ^ S2[2][x8[i + 1]]) + S2[3][x8[i]];
+    function F(S2, x8, i2) {
+      return (S2[0][x8[i2 + 3]] + S2[1][x8[i2 + 2]] ^ S2[2][x8[i2 + 1]]) + S2[3][x8[i2]];
     }
-    Blowfish.prototype.encipher = function(x, x8) {
+    Blowfish.prototype.encipher = function(x2, x8) {
       if (x8 === void 0) {
-        x8 = new Uint8Array(x.buffer);
-        if (x.byteOffset !== 0)
-          x8 = x8.subarray(x.byteOffset);
+        x8 = new Uint8Array(x2.buffer);
+        if (x2.byteOffset !== 0)
+          x8 = x8.subarray(x2.byteOffset);
       }
-      x[0] ^= this.P[0];
-      for (var i = 1; i < 16; i += 2) {
-        x[1] ^= F2(this.S, x8, 0) ^ this.P[i];
-        x[0] ^= F2(this.S, x8, 4) ^ this.P[i + 1];
+      x2[0] ^= this.P[0];
+      for (var i2 = 1; i2 < 16; i2 += 2) {
+        x2[1] ^= F(this.S, x8, 0) ^ this.P[i2];
+        x2[0] ^= F(this.S, x8, 4) ^ this.P[i2 + 1];
       }
-      var t = x[0];
-      x[0] = x[1] ^ this.P[17];
-      x[1] = t;
+      var t = x2[0];
+      x2[0] = x2[1] ^ this.P[17];
+      x2[1] = t;
     };
-    Blowfish.prototype.decipher = function(x) {
-      var x8 = new Uint8Array(x.buffer);
-      if (x.byteOffset !== 0)
-        x8 = x8.subarray(x.byteOffset);
-      x[0] ^= this.P[17];
-      for (var i = 16; i > 0; i -= 2) {
-        x[1] ^= F2(this.S, x8, 0) ^ this.P[i];
-        x[0] ^= F2(this.S, x8, 4) ^ this.P[i - 1];
+    Blowfish.prototype.decipher = function(x2) {
+      var x8 = new Uint8Array(x2.buffer);
+      if (x2.byteOffset !== 0)
+        x8 = x8.subarray(x2.byteOffset);
+      x2[0] ^= this.P[17];
+      for (var i2 = 16; i2 > 0; i2 -= 2) {
+        x2[1] ^= F(this.S, x8, 0) ^ this.P[i2];
+        x2[0] ^= F(this.S, x8, 4) ^ this.P[i2 - 1];
       }
-      var t = x[0];
-      x[0] = x[1] ^ this.P[0];
-      x[1] = t;
+      var t = x2[0];
+      x2[0] = x2[1] ^ this.P[0];
+      x2[1] = t;
     };
     function stream2word(data, databytes) {
-      var i, temp = 0;
-      for (i = 0; i < 4; i++, BLF_J++) {
+      var i2, temp = 0;
+      for (i2 = 0; i2 < 4; i2++, BLF_J++) {
         if (BLF_J >= databytes) BLF_J = 0;
         temp = temp << 8 | data[BLF_J];
       }
       return temp;
     }
     Blowfish.prototype.expand0state = function(key, keybytes) {
-      var d = new Uint32Array(2), i, k2;
+      var d = new Uint32Array(2), i2, k2;
       var d8 = new Uint8Array(d.buffer);
-      for (i = 0, BLF_J = 0; i < 18; i++) {
-        this.P[i] ^= stream2word(key, keybytes);
+      for (i2 = 0, BLF_J = 0; i2 < 18; i2++) {
+        this.P[i2] ^= stream2word(key, keybytes);
       }
       BLF_J = 0;
-      for (i = 0; i < 18; i += 2) {
+      for (i2 = 0; i2 < 18; i2 += 2) {
         this.encipher(d, d8);
-        this.P[i] = d[0];
-        this.P[i + 1] = d[1];
+        this.P[i2] = d[0];
+        this.P[i2 + 1] = d[1];
       }
-      for (i = 0; i < 4; i++) {
+      for (i2 = 0; i2 < 4; i2++) {
         for (k2 = 0; k2 < 256; k2 += 2) {
           this.encipher(d, d8);
-          this.S[i][k2] = d[0];
-          this.S[i][k2 + 1] = d[1];
+          this.S[i2][k2] = d[0];
+          this.S[i2][k2 + 1] = d[1];
         }
       }
     };
     Blowfish.prototype.expandstate = function(data, databytes, key, keybytes) {
-      var d = new Uint32Array(2), i, k2;
-      for (i = 0, BLF_J = 0; i < 18; i++) {
-        this.P[i] ^= stream2word(key, keybytes);
+      var d = new Uint32Array(2), i2, k2;
+      for (i2 = 0, BLF_J = 0; i2 < 18; i2++) {
+        this.P[i2] ^= stream2word(key, keybytes);
       }
-      for (i = 0, BLF_J = 0; i < 18; i += 2) {
+      for (i2 = 0, BLF_J = 0; i2 < 18; i2 += 2) {
         d[0] ^= stream2word(data, databytes);
         d[1] ^= stream2word(data, databytes);
         this.encipher(d);
-        this.P[i] = d[0];
-        this.P[i + 1] = d[1];
+        this.P[i2] = d[0];
+        this.P[i2 + 1] = d[1];
       }
-      for (i = 0; i < 4; i++) {
+      for (i2 = 0; i2 < 4; i2++) {
         for (k2 = 0; k2 < 256; k2 += 2) {
           d[0] ^= stream2word(data, databytes);
           d[1] ^= stream2word(data, databytes);
           this.encipher(d);
-          this.S[i][k2] = d[0];
-          this.S[i][k2 + 1] = d[1];
+          this.S[i2][k2] = d[0];
+          this.S[i2][k2 + 1] = d[1];
         }
       }
       BLF_J = 0;
     };
     Blowfish.prototype.enc = function(data, blocks) {
-      for (var i = 0; i < blocks; i++) {
-        this.encipher(data.subarray(i * 2));
+      for (var i2 = 0; i2 < blocks; i2++) {
+        this.encipher(data.subarray(i2 * 2));
       }
     };
     Blowfish.prototype.dec = function(data, blocks) {
-      for (var i = 0; i < blocks; i++) {
-        this.decipher(data.subarray(i * 2));
+      for (var i2 = 0; i2 < blocks; i2++) {
+        this.decipher(data.subarray(i2 * 2));
       }
     };
     var BCRYPT_BLOCKS = 8;
     var BCRYPT_HASHSIZE = 32;
     function bcrypt_hash(sha2pass, sha2salt, out) {
-      var state = new Blowfish(), cdata = new Uint32Array(BCRYPT_BLOCKS), i, ciphertext = new Uint8Array([
+      var state = new Blowfish(), cdata = new Uint32Array(BCRYPT_BLOCKS), i2, ciphertext = new Uint8Array([
         79,
         120,
         121,
@@ -4017,31 +4017,31 @@ var require_bcrypt_pbkdf = __commonJS({
         101
       ]);
       state.expandstate(sha2salt, 64, sha2pass, 64);
-      for (i = 0; i < 64; i++) {
+      for (i2 = 0; i2 < 64; i2++) {
         state.expand0state(sha2salt, 64);
         state.expand0state(sha2pass, 64);
       }
-      for (i = 0; i < BCRYPT_BLOCKS; i++)
-        cdata[i] = stream2word(ciphertext, ciphertext.byteLength);
-      for (i = 0; i < 64; i++)
+      for (i2 = 0; i2 < BCRYPT_BLOCKS; i2++)
+        cdata[i2] = stream2word(ciphertext, ciphertext.byteLength);
+      for (i2 = 0; i2 < 64; i2++)
         state.enc(cdata, cdata.byteLength / 8);
-      for (i = 0; i < BCRYPT_BLOCKS; i++) {
-        out[4 * i + 3] = cdata[i] >>> 24;
-        out[4 * i + 2] = cdata[i] >>> 16;
-        out[4 * i + 1] = cdata[i] >>> 8;
-        out[4 * i + 0] = cdata[i];
+      for (i2 = 0; i2 < BCRYPT_BLOCKS; i2++) {
+        out[4 * i2 + 3] = cdata[i2] >>> 24;
+        out[4 * i2 + 2] = cdata[i2] >>> 16;
+        out[4 * i2 + 1] = cdata[i2] >>> 8;
+        out[4 * i2 + 0] = cdata[i2];
       }
     }
     function bcrypt_pbkdf(pass, passlen, salt, saltlen, key, keylen, rounds) {
-      var sha2pass = new Uint8Array(64), sha2salt = new Uint8Array(64), out = new Uint8Array(BCRYPT_HASHSIZE), tmpout = new Uint8Array(BCRYPT_HASHSIZE), countsalt = new Uint8Array(saltlen + 4), i, j2, amt, stride, dest, count, origkeylen = keylen;
+      var sha2pass = new Uint8Array(64), sha2salt = new Uint8Array(64), out = new Uint8Array(BCRYPT_HASHSIZE), tmpout = new Uint8Array(BCRYPT_HASHSIZE), countsalt = new Uint8Array(saltlen + 4), i2, j, amt, stride, dest, count, origkeylen = keylen;
       if (rounds < 1)
         return -1;
       if (passlen === 0 || saltlen === 0 || keylen === 0 || keylen > out.byteLength * out.byteLength || saltlen > 1 << 20)
         return -1;
       stride = Math.floor((keylen + out.byteLength - 1) / out.byteLength);
       amt = Math.floor((keylen + stride - 1) / stride);
-      for (i = 0; i < saltlen; i++)
-        countsalt[i] = salt[i];
+      for (i2 = 0; i2 < saltlen; i2++)
+        countsalt[i2] = salt[i2];
       crypto_hash_sha512(sha2pass, pass, passlen);
       for (count = 1; keylen > 0; count++) {
         countsalt[saltlen + 0] = count >>> 24;
@@ -4050,22 +4050,22 @@ var require_bcrypt_pbkdf = __commonJS({
         countsalt[saltlen + 3] = count;
         crypto_hash_sha512(sha2salt, countsalt, saltlen + 4);
         bcrypt_hash(sha2pass, sha2salt, tmpout);
-        for (i = out.byteLength; i--; )
-          out[i] = tmpout[i];
-        for (i = 1; i < rounds; i++) {
+        for (i2 = out.byteLength; i2--; )
+          out[i2] = tmpout[i2];
+        for (i2 = 1; i2 < rounds; i2++) {
           crypto_hash_sha512(sha2salt, tmpout, tmpout.byteLength);
           bcrypt_hash(sha2pass, sha2salt, tmpout);
-          for (j2 = 0; j2 < out.byteLength; j2++)
-            out[j2] ^= tmpout[j2];
+          for (j = 0; j < out.byteLength; j++)
+            out[j] ^= tmpout[j];
         }
         amt = Math.min(amt, keylen);
-        for (i = 0; i < amt; i++) {
-          dest = i * stride + (count - 1);
+        for (i2 = 0; i2 < amt; i2++) {
+          dest = i2 * stride + (count - 1);
           if (dest >= origkeylen)
             break;
-          key[dest] = out[i];
+          key[dest] = out[i2];
         }
-        keylen -= i;
+        keylen -= i2;
       }
       return 0;
     }
@@ -4082,7 +4082,7 @@ var require_bcrypt_pbkdf = __commonJS({
 var require_constants = __commonJS({
   "node_modules/ssh2/lib/protocol/constants.js"(exports, module) {
     "use strict";
-    var crypto = __require("crypto");
+    var crypto2 = __require("crypto");
     var cpuInfo;
     try {
       cpuInfo = __require("cpu-features")();
@@ -4090,21 +4090,21 @@ var require_constants = __commonJS({
     }
     var { bindingAvailable, CIPHER_INFO, MAC_INFO } = require_crypto();
     var eddsaSupported = (() => {
-      if (typeof crypto.sign === "function" && typeof crypto.verify === "function") {
+      if (typeof crypto2.sign === "function" && typeof crypto2.verify === "function") {
         const key = "-----BEGIN PRIVATE KEY-----\r\nMC4CAQAwBQYDK2VwBCIEIHKj+sVa9WcD/q2DJUJaf43Kptc8xYuUQA4bOFj9vC8T\r\n-----END PRIVATE KEY-----";
         const data = Buffer.from("a");
         let sig;
         let verified;
         try {
-          sig = crypto.sign(null, data, key);
-          verified = crypto.verify(null, data, key, sig);
+          sig = crypto2.sign(null, data, key);
+          verified = crypto2.verify(null, data, key, sig);
         } catch {
         }
         return Buffer.isBuffer(sig) && sig.length === 64 && verified === true;
       }
       return false;
     })();
-    var curve25519Supported = typeof crypto.diffieHellman === "function" && typeof crypto.generateKeyPairSync === "function" && typeof crypto.createPublicKey === "function";
+    var curve25519Supported = typeof crypto2.diffieHellman === "function" && typeof crypto2.generateKeyPairSync === "function" && typeof crypto2.createPublicKey === "function";
     var DEFAULT_KEX = [
       // https://tools.ietf.org/html/rfc5656#section-10.1
       "ecdh-sha2-nistp256",
@@ -4147,7 +4147,7 @@ var require_constants = __commonJS({
       "ssh-dss"
     ]);
     var canUseCipher = (() => {
-      const ciphers = crypto.getCiphers();
+      const ciphers = crypto2.getCiphers();
       return (name) => ciphers.includes(CIPHER_INFO[name].sslName);
     })();
     var DEFAULT_CIPHER = [
@@ -4185,7 +4185,7 @@ var require_constants = __commonJS({
       "arcfour"
     ].filter(canUseCipher));
     var canUseMAC = (() => {
-      const hashes = crypto.getHashes();
+      const hashes = crypto2.getHashes();
       return (name) => hashes.includes(MAC_INFO[name].sslName);
     })();
     var DEFAULT_MAC = [
@@ -4677,7 +4677,7 @@ var require_utils = __commonJS({
             const asnWriter = new Ber.Writer();
             asnWriter.startSequence();
             let r = sig.slice(0, 20);
-            let s3 = sig.slice(20);
+            let s = sig.slice(20);
             if (r[0] & 128) {
               const rNew = Buffer.allocUnsafe(21);
               rNew[0] = 0;
@@ -4686,16 +4686,16 @@ var require_utils = __commonJS({
             } else if (r[0] === 0 && !(r[1] & 128)) {
               r = r.slice(1);
             }
-            if (s3[0] & 128) {
+            if (s[0] & 128) {
               const sNew = Buffer.allocUnsafe(21);
               sNew[0] = 0;
-              s3.copy(sNew, 1);
-              s3 = sNew;
-            } else if (s3[0] === 0 && !(s3[1] & 128)) {
-              s3 = s3.slice(1);
+              s.copy(sNew, 1);
+              s = sNew;
+            } else if (s[0] === 0 && !(s[1] & 128)) {
+              s = s.slice(1);
             }
             asnWriter.writeBuffer(r, Ber.Integer);
-            asnWriter.writeBuffer(s3, Ber.Integer);
+            asnWriter.writeBuffer(s, Ber.Integer);
             asnWriter.endSequence();
             return asnWriter.buffer;
           }
@@ -4704,14 +4704,14 @@ var require_utils = __commonJS({
           case "ecdsa-sha2-nistp521": {
             utilBufferParser.init(sig, 0);
             const r = utilBufferParser.readString();
-            const s3 = utilBufferParser.readString();
+            const s = utilBufferParser.readString();
             utilBufferParser.clear();
-            if (r === void 0 || s3 === void 0)
+            if (r === void 0 || s === void 0)
               return;
             const asnWriter = new Ber.Writer();
             asnWriter.startSequence();
             asnWriter.writeBuffer(r, Ber.Integer);
-            asnWriter.writeBuffer(s3, Ber.Integer);
+            asnWriter.writeBuffer(s, Ber.Integer);
             asnWriter.endSequence();
             return asnWriter.buffer;
           }
@@ -4727,7 +4727,7 @@ var require_utils = __commonJS({
             const asnReader = new Ber.Reader(signature);
             asnReader.readSequence();
             let r = asnReader.readString(Ber.Integer, true);
-            let s3 = asnReader.readString(Ber.Integer, true);
+            let s = asnReader.readString(Ber.Integer, true);
             let rOffset = 0;
             let sOffset = 0;
             if (r.length < 20) {
@@ -4736,19 +4736,19 @@ var require_utils = __commonJS({
               r = rNew;
               r[0] = 0;
             }
-            if (s3.length < 20) {
+            if (s.length < 20) {
               const sNew = Buffer.allocUnsafe(20);
-              sNew.set(s3, 1);
-              s3 = sNew;
-              s3[0] = 0;
+              sNew.set(s, 1);
+              s = sNew;
+              s[0] = 0;
             }
             if (r.length > 20 && r[0] === 0)
               rOffset = 1;
-            if (s3.length > 20 && s3[0] === 0)
+            if (s.length > 20 && s[0] === 0)
               sOffset = 1;
-            const newSig = Buffer.allocUnsafe(r.length - rOffset + (s3.length - sOffset));
+            const newSig = Buffer.allocUnsafe(r.length - rOffset + (s.length - sOffset));
             bufferCopy(r, newSig, rOffset, r.length, 0);
-            bufferCopy(s3, newSig, sOffset, s3.length, r.length - rOffset);
+            bufferCopy(s, newSig, sOffset, s.length, r.length - rOffset);
             return newSig;
           }
           case "ecdsa-sha2-nistp256":
@@ -4759,14 +4759,14 @@ var require_utils = __commonJS({
             const asnReader = new Ber.Reader(signature);
             asnReader.readSequence();
             const r = asnReader.readString(Ber.Integer, true);
-            const s3 = asnReader.readString(Ber.Integer, true);
-            if (r === null || s3 === null)
+            const s = asnReader.readString(Ber.Integer, true);
+            if (r === null || s === null)
               return;
-            const newSig = Buffer.allocUnsafe(4 + r.length + 4 + s3.length);
+            const newSig = Buffer.allocUnsafe(4 + r.length + 4 + s.length);
             writeUInt32BE(newSig, r.length, 0);
             newSig.set(r, 4);
-            writeUInt32BE(newSig, s3.length, 4 + r.length);
-            newSig.set(s3, 4 + 4 + r.length);
+            writeUInt32BE(newSig, s.length, 4 + r.length);
+            newSig.set(s, 4 + 4 + r.length);
             return newSig;
           }
         }
@@ -4797,46 +4797,46 @@ var require_poly1305 = __commonJS({
         createPoly13052 = createPoly13052 || {};
         var b2;
         b2 || (b2 = typeof createPoly13052 !== "undefined" ? createPoly13052 : {});
-        var q2, r;
+        var q, r;
         b2.ready = new Promise(function(a, c) {
-          q2 = a;
+          q = a;
           r = c;
         });
-        var u2 = {}, w2;
-        for (w2 in b2) b2.hasOwnProperty(w2) && (u2[w2] = b2[w2]);
-        var x = "object" === typeof window, y = "function" === typeof importScripts, z3 = "object" === typeof process && "object" === typeof process.versions && "string" === typeof process.versions.node, B2 = "", C2, D, E, F2, G2;
-        if (z3) B2 = y ? __require("path").dirname(B2) + "/" : __dirname + "/", C2 = function(a, c) {
-          var d = H2(a);
+        var u = {}, w;
+        for (w in b2) b2.hasOwnProperty(w) && (u[w] = b2[w]);
+        var x2 = "object" === typeof window, y2 = "function" === typeof importScripts, z3 = "object" === typeof process && "object" === typeof process.versions && "string" === typeof process.versions.node, B2 = "", C, D2, E, F, G;
+        if (z3) B2 = y2 ? __require("path").dirname(B2) + "/" : __dirname + "/", C = function(a, c) {
+          var d = H(a);
           if (d) return c ? d : d.toString();
-          F2 || (F2 = __require("fs"));
-          G2 || (G2 = __require("path"));
-          a = G2.normalize(a);
-          return F2.readFileSync(a, c ? null : "utf8");
+          F || (F = __require("fs"));
+          G || (G = __require("path"));
+          a = G.normalize(a);
+          return F.readFileSync(a, c ? null : "utf8");
         }, E = function(a) {
-          a = C2(a, true);
+          a = C(a, true);
           a.buffer || (a = new Uint8Array(a));
           assert2(a.buffer);
           return a;
-        }, D = function(a, c, d) {
-          var e = H2(a);
+        }, D2 = function(a, c, d) {
+          var e = H(a);
           e && c(e);
-          F2 || (F2 = __require("fs"));
-          G2 || (G2 = __require("path"));
-          a = G2.normalize(a);
-          F2.readFile(a, function(f2, l) {
-            f2 ? d(f2) : c(l.buffer);
+          F || (F = __require("fs"));
+          G || (G = __require("path"));
+          a = G.normalize(a);
+          F.readFile(a, function(f, l) {
+            f ? d(f) : c(l.buffer);
           });
         }, 1 < process.argv.length && process.argv[1].replace(/\\/g, "/"), process.argv.slice(2), b2.inspect = function() {
           return "[Emscripten Module object]";
         };
-        else if (x || y) y ? B2 = self.location.href : "undefined" !== typeof document && document.currentScript && (B2 = document.currentScript.src), _scriptDir && (B2 = _scriptDir), 0 !== B2.indexOf("blob:") ? B2 = B2.substr(0, B2.lastIndexOf("/") + 1) : B2 = "", C2 = function(a) {
+        else if (x2 || y2) y2 ? B2 = self.location.href : "undefined" !== typeof document && document.currentScript && (B2 = document.currentScript.src), _scriptDir && (B2 = _scriptDir), 0 !== B2.indexOf("blob:") ? B2 = B2.substr(0, B2.lastIndexOf("/") + 1) : B2 = "", C = function(a) {
           try {
             var c = new XMLHttpRequest();
             c.open("GET", a, false);
             c.send(null);
             return c.responseText;
-          } catch (f2) {
-            if (a = H2(a)) {
+          } catch (f) {
+            if (a = H(a)) {
               c = [];
               for (var d = 0; d < a.length; d++) {
                 var e = a[d];
@@ -4845,9 +4845,9 @@ var require_poly1305 = __commonJS({
               }
               return c.join("");
             }
-            throw f2;
+            throw f;
           }
-        }, y && (E = function(a) {
+        }, y2 && (E = function(a) {
           try {
             var c = new XMLHttpRequest();
             c.open("GET", a, false);
@@ -4855,18 +4855,18 @@ var require_poly1305 = __commonJS({
             c.send(null);
             return new Uint8Array(c.response);
           } catch (d) {
-            if (a = H2(a)) return a;
+            if (a = H(a)) return a;
             throw d;
           }
-        }), D = function(a, c, d) {
+        }), D2 = function(a, c, d) {
           var e = new XMLHttpRequest();
           e.open("GET", a, true);
           e.responseType = "arraybuffer";
           e.onload = function() {
             if (200 == e.status || 0 == e.status && e.response) c(e.response);
             else {
-              var f2 = H2(a);
-              f2 ? c(f2.buffer) : d();
+              var f = H(a);
+              f ? c(f.buffer) : d();
             }
           };
           e.onerror = d;
@@ -4874,15 +4874,15 @@ var require_poly1305 = __commonJS({
         };
         b2.print || console.log.bind(console);
         var I2 = b2.printErr || console.warn.bind(console);
-        for (w2 in u2) u2.hasOwnProperty(w2) && (b2[w2] = u2[w2]);
-        u2 = null;
-        var J2;
-        b2.wasmBinary && (J2 = b2.wasmBinary);
+        for (w in u) u.hasOwnProperty(w) && (b2[w] = u[w]);
+        u = null;
+        var J;
+        b2.wasmBinary && (J = b2.wasmBinary);
         var noExitRuntime = b2.noExitRuntime || true;
-        "object" !== typeof WebAssembly && K2("no native wasm support detected");
-        var L2, M2 = false;
+        "object" !== typeof WebAssembly && K("no native wasm support detected");
+        var L, M2 = false;
         function assert2(a, c) {
-          a || K2("Assertion failed: " + c);
+          a || K("Assertion failed: " + c);
         }
         function N2(a) {
           var c = b2["_" + a];
@@ -4890,85 +4890,85 @@ var require_poly1305 = __commonJS({
           return c;
         }
         function ca(a, c, d, e) {
-          var f2 = { string: function(g2) {
-            var p2 = 0;
-            if (null !== g2 && void 0 !== g2 && 0 !== g2) {
-              var n = (g2.length << 2) + 1;
-              p2 = O2(n);
-              var k2 = p2, h = P2;
+          var f = { string: function(g) {
+            var p = 0;
+            if (null !== g && void 0 !== g && 0 !== g) {
+              var n = (g.length << 2) + 1;
+              p = O(n);
+              var k2 = p, h = P2;
               if (0 < n) {
                 n = k2 + n - 1;
-                for (var v2 = 0; v2 < g2.length; ++v2) {
-                  var m2 = g2.charCodeAt(v2);
-                  if (55296 <= m2 && 57343 >= m2) {
-                    var oa = g2.charCodeAt(++v2);
-                    m2 = 65536 + ((m2 & 1023) << 10) | oa & 1023;
+                for (var v2 = 0; v2 < g.length; ++v2) {
+                  var m = g.charCodeAt(v2);
+                  if (55296 <= m && 57343 >= m) {
+                    var oa = g.charCodeAt(++v2);
+                    m = 65536 + ((m & 1023) << 10) | oa & 1023;
                   }
-                  if (127 >= m2) {
+                  if (127 >= m) {
                     if (k2 >= n) break;
-                    h[k2++] = m2;
+                    h[k2++] = m;
                   } else {
-                    if (2047 >= m2) {
+                    if (2047 >= m) {
                       if (k2 + 1 >= n) break;
-                      h[k2++] = 192 | m2 >> 6;
+                      h[k2++] = 192 | m >> 6;
                     } else {
-                      if (65535 >= m2) {
+                      if (65535 >= m) {
                         if (k2 + 2 >= n) break;
-                        h[k2++] = 224 | m2 >> 12;
+                        h[k2++] = 224 | m >> 12;
                       } else {
                         if (k2 + 3 >= n) break;
-                        h[k2++] = 240 | m2 >> 18;
-                        h[k2++] = 128 | m2 >> 12 & 63;
+                        h[k2++] = 240 | m >> 18;
+                        h[k2++] = 128 | m >> 12 & 63;
                       }
-                      h[k2++] = 128 | m2 >> 6 & 63;
+                      h[k2++] = 128 | m >> 6 & 63;
                     }
-                    h[k2++] = 128 | m2 & 63;
+                    h[k2++] = 128 | m & 63;
                   }
                 }
                 h[k2] = 0;
               }
             }
-            return p2;
-          }, array: function(g2) {
-            var p2 = O2(g2.length);
-            Q2.set(g2, p2);
-            return p2;
+            return p;
+          }, array: function(g) {
+            var p = O(g.length);
+            Q2.set(g, p);
+            return p;
           } }, l = N2(a), A2 = [];
           a = 0;
           if (e) for (var t = 0; t < e.length; t++) {
-            var aa = f2[d[t]];
+            var aa = f[d[t]];
             aa ? (0 === a && (a = da()), A2[t] = aa(e[t])) : A2[t] = e[t];
           }
           d = l.apply(null, A2);
-          d = (function(g2) {
-            if ("string" === c) if (g2) {
-              for (var p2 = P2, n = g2 + NaN, k2 = g2; p2[k2] && !(k2 >= n); ) ++k2;
-              if (16 < k2 - g2 && p2.subarray && ea) g2 = ea.decode(p2.subarray(g2, k2));
+          d = (function(g) {
+            if ("string" === c) if (g) {
+              for (var p = P2, n = g + NaN, k2 = g; p[k2] && !(k2 >= n); ) ++k2;
+              if (16 < k2 - g && p.subarray && ea) g = ea.decode(p.subarray(g, k2));
               else {
-                for (n = ""; g2 < k2; ) {
-                  var h = p2[g2++];
+                for (n = ""; g < k2; ) {
+                  var h = p[g++];
                   if (h & 128) {
-                    var v2 = p2[g2++] & 63;
+                    var v2 = p[g++] & 63;
                     if (192 == (h & 224)) n += String.fromCharCode((h & 31) << 6 | v2);
                     else {
-                      var m2 = p2[g2++] & 63;
-                      h = 224 == (h & 240) ? (h & 15) << 12 | v2 << 6 | m2 : (h & 7) << 18 | v2 << 12 | m2 << 6 | p2[g2++] & 63;
+                      var m = p[g++] & 63;
+                      h = 224 == (h & 240) ? (h & 15) << 12 | v2 << 6 | m : (h & 7) << 18 | v2 << 12 | m << 6 | p[g++] & 63;
                       65536 > h ? n += String.fromCharCode(h) : (h -= 65536, n += String.fromCharCode(55296 | h >> 10, 56320 | h & 1023));
                     }
                   } else n += String.fromCharCode(h);
                 }
-                g2 = n;
+                g = n;
               }
-            } else g2 = "";
-            else g2 = "boolean" === c ? !!g2 : g2;
-            return g2;
+            } else g = "";
+            else g = "boolean" === c ? !!g : g;
+            return g;
           })(d);
           0 !== a && fa(a);
           return d;
         }
         var ea = "undefined" !== typeof TextDecoder ? new TextDecoder("utf8") : void 0, ha, Q2, P2;
         function ia() {
-          var a = L2.buffer;
+          var a = L.buffer;
           ha = a;
           b2.HEAP8 = Q2 = new Int8Array(a);
           b2.HEAP16 = new Int16Array(a);
@@ -4984,10 +4984,10 @@ var require_poly1305 = __commonJS({
           var a = b2.preRun.shift();
           ja.unshift(a);
         }
-        var S2 = 0, T = null, U2 = null;
+        var S2 = 0, T2 = null, U2 = null;
         b2.preloadedImages = {};
         b2.preloadedAudios = {};
-        function K2(a) {
+        function K(a) {
           if (b2.onAbort) b2.onAbort(a);
           I2(a);
           M2 = true;
@@ -5004,25 +5004,25 @@ var require_poly1305 = __commonJS({
         function pa() {
           var a = W2;
           try {
-            if (a == W2 && J2) return new Uint8Array(J2);
-            var c = H2(a);
+            if (a == W2 && J) return new Uint8Array(J);
+            var c = H(a);
             if (c) return c;
             if (E) return E(a);
             throw "both async and sync fetching of the wasm failed";
           } catch (d) {
-            K2(d);
+            K(d);
           }
         }
         function qa() {
-          if (!J2 && (x || y)) {
+          if (!J && (x2 || y2)) {
             if ("function" === typeof fetch && !W2.startsWith("file://")) return fetch(W2, { credentials: "same-origin" }).then(function(a) {
               if (!a.ok) throw "failed to load wasm binary file at '" + W2 + "'";
               return a.arrayBuffer();
             }).catch(function() {
               return pa();
             });
-            if (D) return new Promise(function(a, c) {
-              D(W2, function(d) {
+            if (D2) return new Promise(function(a, c) {
+              D2(W2, function(d) {
                 a(new Uint8Array(d));
               }, c);
             });
@@ -5031,7 +5031,7 @@ var require_poly1305 = __commonJS({
             return pa();
           });
         }
-        function X2(a) {
+        function X(a) {
           for (; 0 < a.length; ) {
             var c = a.shift();
             if ("function" == typeof c) c(b2);
@@ -5046,19 +5046,19 @@ var require_poly1305 = __commonJS({
           a = a.replace(/[^A-Za-z0-9\+\/=]/g, "");
           do {
             var e = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/=".indexOf(a.charAt(d++));
-            var f2 = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/=".indexOf(a.charAt(d++));
+            var f = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/=".indexOf(a.charAt(d++));
             var l = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/=".indexOf(a.charAt(d++));
             var A2 = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/=".indexOf(a.charAt(d++));
-            e = e << 2 | f2 >> 4;
-            f2 = (f2 & 15) << 4 | l >> 2;
+            e = e << 2 | f >> 4;
+            f = (f & 15) << 4 | l >> 2;
             var t = (l & 3) << 6 | A2;
             c += String.fromCharCode(e);
-            64 !== l && (c += String.fromCharCode(f2));
+            64 !== l && (c += String.fromCharCode(f));
             64 !== A2 && (c += String.fromCharCode(t));
           } while (d < a.length);
           return c;
         };
-        function H2(a) {
+        function H(a) {
           if (a.startsWith(V2)) {
             a = a.slice(V2.length);
             if ("boolean" === typeof z3 && z3) {
@@ -5068,7 +5068,7 @@ var require_poly1305 = __commonJS({
               var d = ra(a), e = new Uint8Array(d.length);
               for (a = 0; a < d.length; ++a) e[a] = d.charCodeAt(a);
               c = e;
-            } catch (f2) {
+            } catch (f) {
               throw Error("Converting base64 string to bytes failed.");
             }
             return c;
@@ -5085,38 +5085,38 @@ var require_poly1305 = __commonJS({
             0 < e % 65536 && (e += 65536 - e % 65536);
             a: {
               try {
-                L2.grow(Math.min(2147483648, e) - ha.byteLength + 65535 >>> 16);
+                L.grow(Math.min(2147483648, e) - ha.byteLength + 65535 >>> 16);
                 ia();
-                var f2 = 1;
+                var f = 1;
                 break a;
               } catch (l) {
               }
-              f2 = void 0;
+              f = void 0;
             }
-            if (f2) return true;
+            if (f) return true;
           }
           return false;
         } };
         (function() {
-          function a(f2) {
-            b2.asm = f2.exports;
-            L2 = b2.asm.b;
+          function a(f) {
+            b2.asm = f.exports;
+            L = b2.asm.b;
             ia();
             R2 = b2.asm.j;
             ka.unshift(b2.asm.c);
             S2--;
             b2.monitorRunDependencies && b2.monitorRunDependencies(S2);
-            0 == S2 && (null !== T && (clearInterval(T), T = null), U2 && (f2 = U2, U2 = null, f2()));
+            0 == S2 && (null !== T2 && (clearInterval(T2), T2 = null), U2 && (f = U2, U2 = null, f()));
           }
-          function c(f2) {
-            a(f2.instance);
+          function c(f) {
+            a(f.instance);
           }
-          function d(f2) {
+          function d(f) {
             return qa().then(function(l) {
               return WebAssembly.instantiate(l, e);
-            }).then(f2, function(l) {
+            }).then(f, function(l) {
               I2("failed to asynchronously prepare wasm: " + l);
-              K2(l);
+              K(l);
             });
           }
           var e = { a: sa };
@@ -5127,12 +5127,12 @@ var require_poly1305 = __commonJS({
               e,
               a
             );
-          } catch (f2) {
-            return I2("Module.instantiateWasm callback failed with error: " + f2), false;
+          } catch (f) {
+            return I2("Module.instantiateWasm callback failed with error: " + f), false;
           }
           (function() {
-            return J2 || "function" !== typeof WebAssembly.instantiateStreaming || W2.startsWith(V2) || W2.startsWith("file://") || "function" !== typeof fetch ? d(c) : fetch(W2, { credentials: "same-origin" }).then(function(f2) {
-              return WebAssembly.instantiateStreaming(f2, e).then(c, function(l) {
+            return J || "function" !== typeof WebAssembly.instantiateStreaming || W2.startsWith(V2) || W2.startsWith("file://") || "function" !== typeof fetch ? d(c) : fetch(W2, { credentials: "same-origin" }).then(function(f) {
+              return WebAssembly.instantiateStreaming(f, e).then(c, function(l) {
                 I2("wasm streaming compile failed: " + l);
                 I2("falling back to ArrayBuffer instantiation");
                 return d(c);
@@ -5151,8 +5151,8 @@ var require_poly1305 = __commonJS({
           return (da = b2.stackSave = b2.asm.e).apply(null, arguments);
         }, fa = b2.stackRestore = function() {
           return (fa = b2.stackRestore = b2.asm.f).apply(null, arguments);
-        }, O2 = b2.stackAlloc = function() {
-          return (O2 = b2.stackAlloc = b2.asm.g).apply(null, arguments);
+        }, O = b2.stackAlloc = function() {
+          return (O = b2.stackAlloc = b2.asm.g).apply(null, arguments);
         };
         b2._malloc = function() {
           return (b2._malloc = b2.asm.h).apply(null, arguments);
@@ -5162,34 +5162,34 @@ var require_poly1305 = __commonJS({
         };
         b2.cwrap = function(a, c, d, e) {
           d = d || [];
-          var f2 = d.every(function(l) {
+          var f = d.every(function(l) {
             return "number" === l;
           });
-          return "string" !== c && f2 && !e ? N2(a) : function() {
+          return "string" !== c && f && !e ? N2(a) : function() {
             return ca(a, c, d, arguments);
           };
         };
         var Y2;
         U2 = function ta() {
-          Y2 || Z2();
+          Y2 || Z();
           Y2 || (U2 = ta);
         };
-        function Z2() {
+        function Z() {
           function a() {
             if (!Y2 && (Y2 = true, b2.calledRun = true, !M2)) {
-              X2(ka);
-              q2(b2);
+              X(ka);
+              q(b2);
               if (b2.onRuntimeInitialized) b2.onRuntimeInitialized();
               if (b2.postRun) for ("function" == typeof b2.postRun && (b2.postRun = [b2.postRun]); b2.postRun.length; ) {
                 var c = b2.postRun.shift();
                 la.unshift(c);
               }
-              X2(la);
+              X(la);
             }
           }
           if (!(0 < S2)) {
             if (b2.preRun) for ("function" == typeof b2.preRun && (b2.preRun = [b2.preRun]); b2.preRun.length; ) ma();
-            X2(ja);
+            X(ja);
             0 < S2 || (b2.setStatus ? (b2.setStatus("Running..."), setTimeout(function() {
               setTimeout(function() {
                 b2.setStatus("");
@@ -5198,9 +5198,9 @@ var require_poly1305 = __commonJS({
             }, 1)) : a());
           }
         }
-        b2.run = Z2;
+        b2.run = Z;
         if (b2.preInit) for ("function" == typeof b2.preInit && (b2.preInit = [b2.preInit]); 0 < b2.preInit.length; ) b2.preInit.pop()();
-        Z2();
+        Z();
         return createPoly13052.ready;
       });
     })();
@@ -5669,26 +5669,26 @@ var require_crypto = __commonJS({
       }
       free() {
       }
-      decrypt(data, p2, dataLen) {
-        while (p2 < dataLen) {
+      decrypt(data, p, dataLen) {
+        while (p < dataLen) {
           if (this._lenBytes < 4) {
-            let nb = Math.min(4 - this._lenBytes, dataLen - p2);
+            let nb = Math.min(4 - this._lenBytes, dataLen - p);
             this._lenBytes += nb;
             while (nb--)
-              this._len = (this._len << 8) + data[p2++];
+              this._len = (this._len << 8) + data[p++];
             if (this._lenBytes < 4)
               return;
             if (this._len > MAX_PACKET_SIZE || this._len < 8 || (4 + this._len & 7) !== 0) {
               throw new Error("Bad packet length");
             }
-            if (p2 >= dataLen)
+            if (p >= dataLen)
               return;
           }
           if (this._packetPos < this._len) {
-            const nb = Math.min(this._len - this._packetPos, dataLen - p2);
+            const nb = Math.min(this._len - this._packetPos, dataLen - p);
             let chunk;
-            if (p2 !== 0 || nb !== dataLen)
-              chunk = new Uint8Array(data.buffer, data.byteOffset + p2, nb);
+            if (p !== 0 || nb !== dataLen)
+              chunk = new Uint8Array(data.buffer, data.byteOffset + p, nb);
             else
               chunk = data;
             if (nb === this._len) {
@@ -5698,7 +5698,7 @@ var require_crypto = __commonJS({
                 this._packet = Buffer.allocUnsafe(this._len);
               this._packet.set(chunk, this._packetPos);
             }
-            p2 += nb;
+            p += nb;
             this._packetPos += nb;
             if (this._packetPos < this._len)
               return;
@@ -5716,7 +5716,7 @@ var require_crypto = __commonJS({
           {
             const ret = this._onPayload(payload);
             if (ret !== void 0)
-              return ret === false ? p2 : ret;
+              return ret === false ? p : ret;
           }
         }
       }
@@ -5739,12 +5739,12 @@ var require_crypto = __commonJS({
       }
       free() {
       }
-      decrypt(data, p2, dataLen) {
-        while (p2 < dataLen) {
+      decrypt(data, p, dataLen) {
+        while (p < dataLen) {
           if (this._lenPos < 4) {
-            let nb = Math.min(4 - this._lenPos, dataLen - p2);
+            let nb = Math.min(4 - this._lenPos, dataLen - p);
             while (nb--)
-              this._lenBuf[this._lenPos++] = data[p2++];
+              this._lenBuf[this._lenPos++] = data[p++];
             if (this._lenPos < 4)
               return;
             POLY1305_OUT_COMPUTE[0] = 0;
@@ -5756,12 +5756,12 @@ var require_crypto = __commonJS({
             }
           }
           if (this._pktLen < this._len) {
-            if (p2 >= dataLen)
+            if (p >= dataLen)
               return;
-            const nb = Math.min(this._len - this._pktLen, dataLen - p2);
+            const nb = Math.min(this._len - this._pktLen, dataLen - p);
             let encrypted;
-            if (p2 !== 0 || nb !== dataLen)
-              encrypted = new Uint8Array(data.buffer, data.byteOffset + p2, nb);
+            if (p !== 0 || nb !== dataLen)
+              encrypted = new Uint8Array(data.buffer, data.byteOffset + p, nb);
             else
               encrypted = data;
             if (nb === this._len) {
@@ -5771,22 +5771,22 @@ var require_crypto = __commonJS({
                 this._packet = Buffer.allocUnsafe(this._len);
               this._packet.set(encrypted, this._pktLen);
             }
-            p2 += nb;
+            p += nb;
             this._pktLen += nb;
-            if (this._pktLen < this._len || p2 >= dataLen)
+            if (this._pktLen < this._len || p >= dataLen)
               return;
           }
           {
-            const nb = Math.min(16 - this._macPos, dataLen - p2);
-            if (p2 !== 0 || nb !== dataLen) {
+            const nb = Math.min(16 - this._macPos, dataLen - p);
+            if (p !== 0 || nb !== dataLen) {
               this._mac.set(
-                new Uint8Array(data.buffer, data.byteOffset + p2, nb),
+                new Uint8Array(data.buffer, data.byteOffset + p, nb),
                 this._macPos
               );
             } else {
               this._mac.set(data, this._macPos);
             }
-            p2 += nb;
+            p += nb;
             this._macPos += nb;
             if (this._macPos < 16)
               return;
@@ -5828,7 +5828,7 @@ var require_crypto = __commonJS({
           {
             const ret = this._onPayload(payload);
             if (ret !== void 0)
-              return ret === false ? p2 : ret;
+              return ret === false ? p : ret;
           }
         }
       }
@@ -5850,26 +5850,26 @@ var require_crypto = __commonJS({
       free() {
         this._instance.free();
       }
-      decrypt(data, p2, dataLen) {
-        while (p2 < dataLen) {
+      decrypt(data, p, dataLen) {
+        while (p < dataLen) {
           if (this._lenPos < 4) {
-            let nb = Math.min(4 - this._lenPos, dataLen - p2);
+            let nb = Math.min(4 - this._lenPos, dataLen - p);
             while (nb--)
-              this._lenBuf[this._lenPos++] = data[p2++];
+              this._lenBuf[this._lenPos++] = data[p++];
             if (this._lenPos < 4)
               return;
             this._len = this._instance.decryptLen(this._lenBuf, this.inSeqno);
             if (this._len > MAX_PACKET_SIZE || this._len < 8 || (this._len & 7) !== 0) {
               throw new Error("Bad packet length");
             }
-            if (p2 >= dataLen)
+            if (p >= dataLen)
               return;
           }
           if (this._pktLen < this._len) {
-            const nb = Math.min(this._len - this._pktLen, dataLen - p2);
+            const nb = Math.min(this._len - this._pktLen, dataLen - p);
             let encrypted;
-            if (p2 !== 0 || nb !== dataLen)
-              encrypted = new Uint8Array(data.buffer, data.byteOffset + p2, nb);
+            if (p !== 0 || nb !== dataLen)
+              encrypted = new Uint8Array(data.buffer, data.byteOffset + p, nb);
             else
               encrypted = data;
             if (nb === this._len) {
@@ -5879,22 +5879,22 @@ var require_crypto = __commonJS({
                 this._packet = Buffer.allocUnsafe(this._len);
               this._packet.set(encrypted, this._pktLen);
             }
-            p2 += nb;
+            p += nb;
             this._pktLen += nb;
-            if (this._pktLen < this._len || p2 >= dataLen)
+            if (this._pktLen < this._len || p >= dataLen)
               return;
           }
           {
-            const nb = Math.min(16 - this._macPos, dataLen - p2);
-            if (p2 !== 0 || nb !== dataLen) {
+            const nb = Math.min(16 - this._macPos, dataLen - p);
+            if (p !== 0 || nb !== dataLen) {
               this._mac.set(
-                new Uint8Array(data.buffer, data.byteOffset + p2, nb),
+                new Uint8Array(data.buffer, data.byteOffset + p, nb),
                 this._macPos
               );
             } else {
               this._mac.set(data, this._macPos);
             }
-            p2 += nb;
+            p += nb;
             this._macPos += nb;
             if (this._macPos < 16)
               return;
@@ -5914,7 +5914,7 @@ var require_crypto = __commonJS({
           {
             const ret = this._onPayload(payload);
             if (ret !== void 0)
-              return ret === false ? p2 : ret;
+              return ret === false ? p : ret;
           }
         }
       }
@@ -5938,13 +5938,13 @@ var require_crypto = __commonJS({
       }
       free() {
       }
-      decrypt(data, p2, dataLen) {
-        while (p2 < dataLen) {
+      decrypt(data, p, dataLen) {
+        while (p < dataLen) {
           if (this._lenBytes < 4) {
-            let nb = Math.min(4 - this._lenBytes, dataLen - p2);
+            let nb = Math.min(4 - this._lenBytes, dataLen - p);
             this._lenBytes += nb;
             while (nb--)
-              this._len = (this._len << 8) + data[p2++];
+              this._len = (this._len << 8) + data[p++];
             if (this._lenBytes < 4)
               return;
             if (this._len + 20 > MAX_PACKET_SIZE || this._len < 16 || (this._len & 15) !== 0) {
@@ -5959,13 +5959,13 @@ var require_crypto = __commonJS({
             this._decipherInstance.setAAD(intToBytes(this._len));
           }
           if (this._pktLen < this._len) {
-            if (p2 >= dataLen)
+            if (p >= dataLen)
               return;
-            const nb = Math.min(this._len - this._pktLen, dataLen - p2);
+            const nb = Math.min(this._len - this._pktLen, dataLen - p);
             let decrypted;
-            if (p2 !== 0 || nb !== dataLen) {
+            if (p !== 0 || nb !== dataLen) {
               decrypted = this._decipherInstance.update(
-                new Uint8Array(data.buffer, data.byteOffset + p2, nb)
+                new Uint8Array(data.buffer, data.byteOffset + p, nb)
               );
             } else {
               decrypted = this._decipherInstance.update(data);
@@ -5980,22 +5980,22 @@ var require_crypto = __commonJS({
               }
               this._packetPos += decrypted.length;
             }
-            p2 += nb;
+            p += nb;
             this._pktLen += nb;
-            if (this._pktLen < this._len || p2 >= dataLen)
+            if (this._pktLen < this._len || p >= dataLen)
               return;
           }
           {
-            const nb = Math.min(16 - this._tagPos, dataLen - p2);
-            if (p2 !== 0 || nb !== dataLen) {
+            const nb = Math.min(16 - this._tagPos, dataLen - p);
+            if (p !== 0 || nb !== dataLen) {
               this._tag.set(
-                new Uint8Array(data.buffer, data.byteOffset + p2, nb),
+                new Uint8Array(data.buffer, data.byteOffset + p, nb),
                 this._tagPos
               );
             } else {
               this._tag.set(data, this._tagPos);
             }
-            p2 += nb;
+            p += nb;
             this._tagPos += nb;
             if (this._tagPos < 16)
               return;
@@ -6026,7 +6026,7 @@ var require_crypto = __commonJS({
           {
             const ret = this._onPayload(payload);
             if (ret !== void 0)
-              return ret === false ? p2 : ret;
+              return ret === false ? p : ret;
           }
         }
       }
@@ -6050,13 +6050,13 @@ var require_crypto = __commonJS({
       }
       free() {
       }
-      decrypt(data, p2, dataLen) {
-        while (p2 < dataLen) {
+      decrypt(data, p, dataLen) {
+        while (p < dataLen) {
           if (this._lenBytes < 4) {
-            let nb = Math.min(4 - this._lenBytes, dataLen - p2);
+            let nb = Math.min(4 - this._lenBytes, dataLen - p);
             this._lenBytes += nb;
             while (nb--)
-              this._len = (this._len << 8) + data[p2++];
+              this._len = (this._len << 8) + data[p++];
             if (this._lenBytes < 4)
               return;
             if (this._len + 20 > MAX_PACKET_SIZE || this._len < 16 || (this._len & 15) !== 0) {
@@ -6064,12 +6064,12 @@ var require_crypto = __commonJS({
             }
           }
           if (this._pktLen < this._len) {
-            if (p2 >= dataLen)
+            if (p >= dataLen)
               return;
-            const nb = Math.min(this._len - this._pktLen, dataLen - p2);
+            const nb = Math.min(this._len - this._pktLen, dataLen - p);
             let encrypted;
-            if (p2 !== 0 || nb !== dataLen)
-              encrypted = new Uint8Array(data.buffer, data.byteOffset + p2, nb);
+            if (p !== 0 || nb !== dataLen)
+              encrypted = new Uint8Array(data.buffer, data.byteOffset + p, nb);
             else
               encrypted = data;
             if (nb === this._len) {
@@ -6079,22 +6079,22 @@ var require_crypto = __commonJS({
                 this._packet = Buffer.allocUnsafe(this._len);
               this._packet.set(encrypted, this._pktLen);
             }
-            p2 += nb;
+            p += nb;
             this._pktLen += nb;
-            if (this._pktLen < this._len || p2 >= dataLen)
+            if (this._pktLen < this._len || p >= dataLen)
               return;
           }
           {
-            const nb = Math.min(16 - this._tagPos, dataLen - p2);
-            if (p2 !== 0 || nb !== dataLen) {
+            const nb = Math.min(16 - this._tagPos, dataLen - p);
+            if (p !== 0 || nb !== dataLen) {
               this._tag.set(
-                new Uint8Array(data.buffer, data.byteOffset + p2, nb),
+                new Uint8Array(data.buffer, data.byteOffset + p, nb),
                 this._tagPos
               );
             } else {
               this._tag.set(data, this._tagPos);
             }
-            p2 += nb;
+            p += nb;
             this._tagPos += nb;
             if (this._tagPos < 16)
               return;
@@ -6114,7 +6114,7 @@ var require_crypto = __commonJS({
           {
             const ret = this._onPayload(payload);
             if (ret !== void 0)
-              return ret === false ? p2 : ret;
+              return ret === false ? p : ret;
           }
         }
       }
@@ -6158,19 +6158,19 @@ var require_crypto = __commonJS({
       }
       free() {
       }
-      decrypt(data, p2, dataLen) {
-        while (p2 < dataLen) {
+      decrypt(data, p, dataLen) {
+        while (p < dataLen) {
           if (this._blockPos < this._block.length) {
-            const nb = Math.min(this._block.length - this._blockPos, dataLen - p2);
-            if (p2 !== 0 || nb !== dataLen || nb < data.length) {
+            const nb = Math.min(this._block.length - this._blockPos, dataLen - p);
+            if (p !== 0 || nb !== dataLen || nb < data.length) {
               this._block.set(
-                new Uint8Array(data.buffer, data.byteOffset + p2, nb),
+                new Uint8Array(data.buffer, data.byteOffset + p, nb),
                 this._blockPos
               );
             } else {
               this._block.set(data, this._blockPos);
             }
-            p2 += nb;
+            p += nb;
             this._blockPos += nb;
             if (this._blockPos < this._block.length)
               return;
@@ -6209,14 +6209,14 @@ var require_crypto = __commonJS({
                 0
               );
             }
-            if (p2 >= dataLen)
+            if (p >= dataLen)
               return;
           }
           if (this._pktLen < this._len) {
-            const nb = Math.min(this._len - this._pktLen, dataLen - p2);
+            const nb = Math.min(this._len - this._pktLen, dataLen - p);
             let encrypted;
-            if (p2 !== 0 || nb !== dataLen)
-              encrypted = new Uint8Array(data.buffer, data.byteOffset + p2, nb);
+            if (p !== 0 || nb !== dataLen)
+              encrypted = new Uint8Array(data.buffer, data.byteOffset + p, nb);
             else
               encrypted = data;
             if (this._macETM)
@@ -6232,22 +6232,22 @@ var require_crypto = __commonJS({
               }
               this._packetPos += decrypted.length;
             }
-            p2 += nb;
+            p += nb;
             this._pktLen += nb;
-            if (this._pktLen < this._len || p2 >= dataLen)
+            if (this._pktLen < this._len || p >= dataLen)
               return;
           }
           {
-            const nb = Math.min(this._macActualLen - this._macPos, dataLen - p2);
-            if (p2 !== 0 || nb !== dataLen) {
+            const nb = Math.min(this._macActualLen - this._macPos, dataLen - p);
+            if (p !== 0 || nb !== dataLen) {
               this._mac.set(
-                new Uint8Array(data.buffer, data.byteOffset + p2, nb),
+                new Uint8Array(data.buffer, data.byteOffset + p, nb),
                 this._macPos
               );
             } else {
               this._mac.set(data, this._macPos);
             }
-            p2 += nb;
+            p += nb;
             this._macPos += nb;
             if (this._macPos < this._macActualLen)
               return;
@@ -6280,7 +6280,7 @@ var require_crypto = __commonJS({
           {
             const ret = this._onPayload(payload);
             if (ret !== void 0)
-              return ret === false ? p2 : ret;
+              return ret === false ? p : ret;
           }
         }
       }
@@ -6314,19 +6314,19 @@ var require_crypto = __commonJS({
       free() {
         this._instance.free();
       }
-      decrypt(data, p2, dataLen) {
-        while (p2 < dataLen) {
+      decrypt(data, p, dataLen) {
+        while (p < dataLen) {
           if (this._blockPos < this._block.length) {
-            const nb = Math.min(this._block.length - this._blockPos, dataLen - p2);
-            if (p2 !== 0 || nb !== dataLen || nb < data.length) {
+            const nb = Math.min(this._block.length - this._blockPos, dataLen - p);
+            if (p !== 0 || nb !== dataLen || nb < data.length) {
               this._block.set(
-                new Uint8Array(data.buffer, data.byteOffset + p2, nb),
+                new Uint8Array(data.buffer, data.byteOffset + p, nb),
                 this._blockPos
               );
             } else {
               this._block.set(data, this._blockPos);
             }
-            p2 += nb;
+            p += nb;
             this._blockPos += nb;
             if (this._blockPos < this._block.length)
               return;
@@ -6355,14 +6355,14 @@ var require_crypto = __commonJS({
                 );
               }
             }
-            if (p2 >= dataLen)
+            if (p >= dataLen)
               return;
           }
           if (this._pktLen < this._len) {
-            const nb = Math.min(this._len - this._pktLen, dataLen - p2);
+            const nb = Math.min(this._len - this._pktLen, dataLen - p);
             let encrypted;
-            if (p2 !== 0 || nb !== dataLen)
-              encrypted = new Uint8Array(data.buffer, data.byteOffset + p2, nb);
+            if (p !== 0 || nb !== dataLen)
+              encrypted = new Uint8Array(data.buffer, data.byteOffset + p, nb);
             else
               encrypted = data;
             if (nb === this._len) {
@@ -6372,22 +6372,22 @@ var require_crypto = __commonJS({
                 this._packet = Buffer.allocUnsafe(this._len);
               this._packet.set(encrypted, this._pktLen);
             }
-            p2 += nb;
+            p += nb;
             this._pktLen += nb;
-            if (this._pktLen < this._len || p2 >= dataLen)
+            if (this._pktLen < this._len || p >= dataLen)
               return;
           }
           {
-            const nb = Math.min(this._macActualLen - this._macPos, dataLen - p2);
-            if (p2 !== 0 || nb !== dataLen) {
+            const nb = Math.min(this._macActualLen - this._macPos, dataLen - p);
+            if (p !== 0 || nb !== dataLen) {
               this._mac.set(
-                new Uint8Array(data.buffer, data.byteOffset + p2, nb),
+                new Uint8Array(data.buffer, data.byteOffset + p, nb),
                 this._macPos
               );
             } else {
               this._mac.set(data, this._macPos);
             }
-            p2 += nb;
+            p += nb;
             this._macPos += nb;
             if (this._macPos < this._macActualLen)
               return;
@@ -6413,7 +6413,7 @@ var require_crypto = __commonJS({
           {
             const ret = this._onPayload(payload);
             if (ret !== void 0)
-              return ret === false ? p2 : ret;
+              return ret === false ? p : ret;
           }
         }
       }
@@ -6574,11 +6574,11 @@ var require_keyParser = __commonJS({
     var CIPHER_INFO_OPENSSL = /* @__PURE__ */ Object.create(null);
     {
       const keys = Object.keys(CIPHER_INFO);
-      for (let i = 0; i < keys.length; ++i) {
-        const cipherName = CIPHER_INFO[keys[i]].sslName;
+      for (let i2 = 0; i2 < keys.length; ++i2) {
+        const cipherName = CIPHER_INFO[keys[i2]].sslName;
         if (!cipherName || CIPHER_INFO_OPENSSL[cipherName])
           continue;
-        CIPHER_INFO_OPENSSL[cipherName] = CIPHER_INFO[keys[i]];
+        CIPHER_INFO_OPENSSL[cipherName] = CIPHER_INFO[keys[i2]];
       }
     }
     var binaryKeyParser = makeBufferParser();
@@ -6599,7 +6599,7 @@ ${formatted}-----END ${type} KEY-----`;
     function skipFields(buf, nfields) {
       const bufLen = buf.length;
       let pos = buf._pos || 0;
-      for (let i = 0; i < nfields; ++i) {
+      for (let i2 = 0; i2 < nfields; ++i2) {
         const left = bufLen - pos;
         if (pos >= bufLen || left < 4)
           return false;
@@ -6632,23 +6632,23 @@ ${formatted}-----END ${type} KEY-----`;
       const publicKey = Buffer.allocUnsafe(4 + 7 + 4 + e.length + 4 + n.length);
       writeUInt32BE(publicKey, 7, 0);
       publicKey.utf8Write("ssh-rsa", 4, 7);
-      let i = 4 + 7;
-      writeUInt32BE(publicKey, e.length, i);
-      publicKey.set(e, i += 4);
-      writeUInt32BE(publicKey, n.length, i += e.length);
-      publicKey.set(n, i + 4);
+      let i2 = 4 + 7;
+      writeUInt32BE(publicKey, e.length, i2);
+      publicKey.set(e, i2 += 4);
+      writeUInt32BE(publicKey, n.length, i2 += e.length);
+      publicKey.set(n, i2 + 4);
       return publicKey;
     }
     var genOpenSSLRSAPriv = /* @__PURE__ */ (() => {
-      function genRSAASN1Buf(n, e, d, p2, q2, dmp1, dmq1, iqmp) {
+      function genRSAASN1Buf(n, e, d, p, q, dmp1, dmq1, iqmp) {
         const asnWriter = new Ber.Writer();
         asnWriter.startSequence();
         asnWriter.writeInt(0, Ber.Integer);
         asnWriter.writeBuffer(n, Ber.Integer);
         asnWriter.writeBuffer(e, Ber.Integer);
         asnWriter.writeBuffer(d, Ber.Integer);
-        asnWriter.writeBuffer(p2, Ber.Integer);
-        asnWriter.writeBuffer(q2, Ber.Integer);
+        asnWriter.writeBuffer(p, Ber.Integer);
+        asnWriter.writeBuffer(q, Ber.Integer);
         asnWriter.writeBuffer(dmp1, Ber.Integer);
         asnWriter.writeBuffer(dmq1, Ber.Integer);
         asnWriter.writeBuffer(iqmp, Ber.Integer);
@@ -6658,8 +6658,8 @@ ${formatted}-----END ${type} KEY-----`;
       function bigIntFromBuffer(buf) {
         return BigInt(`0x${buf.hexSlice(0, buf.length)}`);
       }
-      function bigIntToBuffer(bn2) {
-        let hex3 = bn2.toString(16);
+      function bigIntToBuffer(bn) {
+        let hex3 = bn.toString(16);
         if ((hex3.length & 1) !== 0) {
           hex3 = `0${hex3}`;
         } else {
@@ -6670,60 +6670,60 @@ ${formatted}-----END ${type} KEY-----`;
         }
         return Buffer.from(hex3, "hex");
       }
-      return function genOpenSSLRSAPriv2(n, e, d, iqmp, p2, q2) {
+      return function genOpenSSLRSAPriv2(n, e, d, iqmp, p, q) {
         const bn_d = bigIntFromBuffer(d);
-        const dmp1 = bigIntToBuffer(bn_d % (bigIntFromBuffer(p2) - 1n));
-        const dmq1 = bigIntToBuffer(bn_d % (bigIntFromBuffer(q2) - 1n));
+        const dmp1 = bigIntToBuffer(bn_d % (bigIntFromBuffer(p) - 1n));
+        const dmq1 = bigIntToBuffer(bn_d % (bigIntFromBuffer(q) - 1n));
         return makePEM(
           "RSA PRIVATE",
-          genRSAASN1Buf(n, e, d, p2, q2, dmp1, dmq1, iqmp)
+          genRSAASN1Buf(n, e, d, p, q, dmp1, dmq1, iqmp)
         );
       };
     })();
-    function genOpenSSLDSAPub(p2, q2, g2, y) {
+    function genOpenSSLDSAPub(p, q, g, y2) {
       const asnWriter = new Ber.Writer();
       asnWriter.startSequence();
       asnWriter.startSequence();
       asnWriter.writeOID("1.2.840.10040.4.1");
       asnWriter.startSequence();
-      asnWriter.writeBuffer(p2, Ber.Integer);
-      asnWriter.writeBuffer(q2, Ber.Integer);
-      asnWriter.writeBuffer(g2, Ber.Integer);
+      asnWriter.writeBuffer(p, Ber.Integer);
+      asnWriter.writeBuffer(q, Ber.Integer);
+      asnWriter.writeBuffer(g, Ber.Integer);
       asnWriter.endSequence();
       asnWriter.endSequence();
       asnWriter.startSequence(Ber.BitString);
       asnWriter.writeByte(0);
-      asnWriter.writeBuffer(y, Ber.Integer);
+      asnWriter.writeBuffer(y2, Ber.Integer);
       asnWriter.endSequence();
       asnWriter.endSequence();
       return makePEM("PUBLIC", asnWriter.buffer);
     }
-    function genOpenSSHDSAPub(p2, q2, g2, y) {
+    function genOpenSSHDSAPub(p, q, g, y2) {
       const publicKey = Buffer.allocUnsafe(
-        4 + 7 + 4 + p2.length + 4 + q2.length + 4 + g2.length + 4 + y.length
+        4 + 7 + 4 + p.length + 4 + q.length + 4 + g.length + 4 + y2.length
       );
       writeUInt32BE(publicKey, 7, 0);
       publicKey.utf8Write("ssh-dss", 4, 7);
-      let i = 4 + 7;
-      writeUInt32BE(publicKey, p2.length, i);
-      publicKey.set(p2, i += 4);
-      writeUInt32BE(publicKey, q2.length, i += p2.length);
-      publicKey.set(q2, i += 4);
-      writeUInt32BE(publicKey, g2.length, i += q2.length);
-      publicKey.set(g2, i += 4);
-      writeUInt32BE(publicKey, y.length, i += g2.length);
-      publicKey.set(y, i + 4);
+      let i2 = 4 + 7;
+      writeUInt32BE(publicKey, p.length, i2);
+      publicKey.set(p, i2 += 4);
+      writeUInt32BE(publicKey, q.length, i2 += p.length);
+      publicKey.set(q, i2 += 4);
+      writeUInt32BE(publicKey, g.length, i2 += q.length);
+      publicKey.set(g, i2 += 4);
+      writeUInt32BE(publicKey, y2.length, i2 += g.length);
+      publicKey.set(y2, i2 + 4);
       return publicKey;
     }
-    function genOpenSSLDSAPriv(p2, q2, g2, y, x) {
+    function genOpenSSLDSAPriv(p, q, g, y2, x2) {
       const asnWriter = new Ber.Writer();
       asnWriter.startSequence();
       asnWriter.writeInt(0, Ber.Integer);
-      asnWriter.writeBuffer(p2, Ber.Integer);
-      asnWriter.writeBuffer(q2, Ber.Integer);
-      asnWriter.writeBuffer(g2, Ber.Integer);
-      asnWriter.writeBuffer(y, Ber.Integer);
-      asnWriter.writeBuffer(x, Ber.Integer);
+      asnWriter.writeBuffer(p, Ber.Integer);
+      asnWriter.writeBuffer(q, Ber.Integer);
+      asnWriter.writeBuffer(g, Ber.Integer);
+      asnWriter.writeBuffer(y2, Ber.Integer);
+      asnWriter.writeBuffer(x2, Ber.Integer);
       asnWriter.endSequence();
       return makePEM("DSA PRIVATE", asnWriter.buffer);
     }
@@ -6933,9 +6933,9 @@ ${formatted}-----END ${type} KEY-----`;
           return new Error("OpenSSH key integrity check failed");
         }
         data._pos = 8;
-        let i;
+        let i2;
         let oid;
-        for (i = 0; i < nkeys; ++i) {
+        for (i2 = 0; i2 < nkeys; ++i2) {
           let algo;
           let privPEM;
           let pubPEM;
@@ -6957,37 +6957,37 @@ ${formatted}-----END ${type} KEY-----`;
               const iqmp = readString(data, data._pos);
               if (iqmp === void 0)
                 return new Error("Malformed OpenSSH private key");
-              const p2 = readString(data, data._pos);
-              if (p2 === void 0)
+              const p = readString(data, data._pos);
+              if (p === void 0)
                 return new Error("Malformed OpenSSH private key");
-              const q2 = readString(data, data._pos);
-              if (q2 === void 0)
+              const q = readString(data, data._pos);
+              if (q === void 0)
                 return new Error("Malformed OpenSSH private key");
               pubPEM = genOpenSSLRSAPub(n, e);
               pubSSH = genOpenSSHRSAPub(n, e);
-              privPEM = genOpenSSLRSAPriv(n, e, d, iqmp, p2, q2);
+              privPEM = genOpenSSLRSAPriv(n, e, d, iqmp, p, q);
               algo = "sha1";
               break;
             }
             case "ssh-dss": {
-              const p2 = readString(data, data._pos);
-              if (p2 === void 0)
+              const p = readString(data, data._pos);
+              if (p === void 0)
                 return new Error("Malformed OpenSSH private key");
-              const q2 = readString(data, data._pos);
-              if (q2 === void 0)
+              const q = readString(data, data._pos);
+              if (q === void 0)
                 return new Error("Malformed OpenSSH private key");
-              const g2 = readString(data, data._pos);
-              if (g2 === void 0)
+              const g = readString(data, data._pos);
+              if (g === void 0)
                 return new Error("Malformed OpenSSH private key");
-              const y = readString(data, data._pos);
-              if (y === void 0)
+              const y2 = readString(data, data._pos);
+              if (y2 === void 0)
                 return new Error("Malformed OpenSSH private key");
-              const x = readString(data, data._pos);
-              if (x === void 0)
+              const x2 = readString(data, data._pos);
+              if (x2 === void 0)
                 return new Error("Malformed OpenSSH private key");
-              pubPEM = genOpenSSLDSAPub(p2, q2, g2, y);
-              pubSSH = genOpenSSHDSAPub(p2, q2, g2, y);
-              privPEM = genOpenSSLDSAPriv(p2, q2, g2, y, x);
+              pubPEM = genOpenSSLDSAPub(p, q, g, y2);
+              pubSSH = genOpenSSHDSAPub(p, q, g, y2);
+              privPEM = genOpenSSLDSAPriv(p, q, g, y2, x2);
               algo = "sha1";
               break;
             }
@@ -7053,19 +7053,19 @@ ${formatted}-----END ${type} KEY-----`;
           );
         }
         let cnt = 0;
-        for (i = data._pos; i < data.length; ++i) {
-          if (data[i] !== ++cnt % 255)
+        for (i2 = data._pos; i2 < data.length; ++i2) {
+          if (data[i2] !== ++cnt % 255)
             return new Error("Malformed OpenSSH private key");
         }
         return keys;
       };
       const regexp = /^-----BEGIN OPENSSH PRIVATE KEY-----(?:\r\n|\n)([\s\S]+)(?:\r\n|\n)-----END OPENSSH PRIVATE KEY-----$/;
       OpenSSH_Private.parse = (str, passphrase) => {
-        const m2 = regexp.exec(str);
-        if (m2 === null)
+        const m = regexp.exec(str);
+        if (m === null)
           return null;
         let ret;
-        const data = Buffer.from(m2[1], "base64");
+        const data = Buffer.from(m[1], "base64");
         if (data.length < 31)
           return new Error("Malformed OpenSSH private key");
         const magic = data.utf8Slice(0, 15);
@@ -7134,7 +7134,7 @@ ${formatted}-----END ${type} KEY-----`;
         const keyCount = readUInt32BE(data, data._pos);
         data._pos += 4;
         if (keyCount > 0) {
-          for (let i = 0; i < keyCount; ++i) {
+          for (let i2 = 0; i2 < keyCount; ++i2) {
             const pubData = readString(data, data._pos);
             if (pubData === void 0)
               return new Error("Malformed OpenSSH private key");
@@ -7197,16 +7197,16 @@ ${formatted}-----END ${type} KEY-----`;
     {
       const regexp = /^-----BEGIN (RSA|DSA|EC) PRIVATE KEY-----(?:\r\n|\n)((?:[^:]+:\s*[\S].*(?:\r\n|\n))*)([\s\S]+)(?:\r\n|\n)-----END (RSA|DSA|EC) PRIVATE KEY-----$/;
       OpenSSH_Old_Private.parse = (str, passphrase) => {
-        const m2 = regexp.exec(str);
-        if (m2 === null)
+        const m = regexp.exec(str);
+        if (m === null)
           return null;
-        let privBlob = Buffer.from(m2[3], "base64");
-        let headers = m2[2];
+        let privBlob = Buffer.from(m[3], "base64");
+        let headers = m[2];
         let decrypted = false;
         if (headers !== void 0) {
           headers = headers.split(/\r\n|\n/g);
-          for (let i = 0; i < headers.length; ++i) {
-            const header = headers[i];
+          for (let i2 = 0; i2 < headers.length; ++i2) {
+            const header = headers[i2];
             let sepIdx = header.indexOf(":");
             if (header.slice(0, sepIdx) === "DEK-Info") {
               const val = header.slice(sepIdx + 2);
@@ -7266,7 +7266,7 @@ ${formatted}-----END ${type} KEY-----`;
         let errMsg = "Malformed OpenSSH private key";
         if (decrypted)
           errMsg += ". Bad passphrase?";
-        switch (m2[1]) {
+        switch (m[1]) {
           case "RSA":
             type = "ssh-rsa";
             privPEM = makePEM("RSA PRIVATE", privBlob);
@@ -7294,20 +7294,20 @@ ${formatted}-----END ${type} KEY-----`;
               reader = new Ber.Reader(privBlob);
               reader.readSequence();
               reader.readInt();
-              const p2 = reader.readString(Ber.Integer, true);
-              if (p2 === null)
+              const p = reader.readString(Ber.Integer, true);
+              if (p === null)
                 return new Error(errMsg);
-              const q2 = reader.readString(Ber.Integer, true);
-              if (q2 === null)
+              const q = reader.readString(Ber.Integer, true);
+              if (q === null)
                 return new Error(errMsg);
-              const g2 = reader.readString(Ber.Integer, true);
-              if (g2 === null)
+              const g = reader.readString(Ber.Integer, true);
+              if (g === null)
                 return new Error(errMsg);
-              const y = reader.readString(Ber.Integer, true);
-              if (y === null)
+              const y2 = reader.readString(Ber.Integer, true);
+              if (y2 === null)
                 return new Error(errMsg);
-              pubPEM = genOpenSSLDSAPub(p2, q2, g2, y);
-              pubSSH = genOpenSSHDSAPub(p2, q2, g2, y);
+              pubPEM = genOpenSSLDSAPub(p, q, g, y2);
+              pubSSH = genOpenSSHDSAPub(p, q, g, y2);
             } catch {
               return new Error(errMsg);
             }
@@ -7389,17 +7389,17 @@ ${formatted}-----END ${type} KEY-----`;
       const PPK_PP2 = Buffer.from([0, 0, 0, 1]);
       const regexp = /^PuTTY-User-Key-File-2: (ssh-(?:rsa|dss))\r?\nEncryption: (aes256-cbc|none)\r?\nComment: ([^\r\n]*)\r?\nPublic-Lines: \d+\r?\n([\s\S]+?)\r?\nPrivate-Lines: \d+\r?\n([\s\S]+?)\r?\nPrivate-MAC: ([^\r\n]+)/;
       PPK_Private.parse = (str, passphrase) => {
-        const m2 = regexp.exec(str);
-        if (m2 === null)
+        const m = regexp.exec(str);
+        if (m === null)
           return null;
-        const cipherName = m2[2];
+        const cipherName = m[2];
         const encrypted = cipherName !== "none";
         if (encrypted && !passphrase) {
           return new Error(
             "Encrypted PPK private key detected, but no passphrase given"
           );
         }
-        let privBlob = Buffer.from(m2[5], "base64");
+        let privBlob = Buffer.from(m[5], "base64");
         if (encrypted) {
           const encInfo = CIPHER_INFO[cipherName];
           let cipherKey = combineBuffers(
@@ -7419,27 +7419,27 @@ ${formatted}-----END ${type} KEY-----`;
             return ex;
           }
         }
-        const type = m2[1];
-        const comment = m2[3];
-        const pubBlob = Buffer.from(m2[4], "base64");
-        const mac3 = m2[6];
+        const type = m[1];
+        const comment = m[3];
+        const pubBlob = Buffer.from(m[4], "base64");
+        const mac3 = m[6];
         const typeLen = type.length;
         const cipherNameLen = cipherName.length;
         const commentLen = Buffer.byteLength(comment);
         const pubLen = pubBlob.length;
         const privLen = privBlob.length;
         const macData = Buffer.allocUnsafe(4 + typeLen + 4 + cipherNameLen + 4 + commentLen + 4 + pubLen + 4 + privLen);
-        let p2 = 0;
-        writeUInt32BE(macData, typeLen, p2);
-        macData.utf8Write(type, p2 += 4, typeLen);
-        writeUInt32BE(macData, cipherNameLen, p2 += typeLen);
-        macData.utf8Write(cipherName, p2 += 4, cipherNameLen);
-        writeUInt32BE(macData, commentLen, p2 += cipherNameLen);
-        macData.utf8Write(comment, p2 += 4, commentLen);
-        writeUInt32BE(macData, pubLen, p2 += commentLen);
-        macData.set(pubBlob, p2 += 4);
-        writeUInt32BE(macData, privLen, p2 += pubLen);
-        macData.set(privBlob, p2 + 4);
+        let p = 0;
+        writeUInt32BE(macData, typeLen, p);
+        macData.utf8Write(type, p += 4, typeLen);
+        writeUInt32BE(macData, cipherNameLen, p += typeLen);
+        macData.utf8Write(cipherName, p += 4, cipherNameLen);
+        writeUInt32BE(macData, commentLen, p += cipherNameLen);
+        macData.utf8Write(comment, p += 4, commentLen);
+        writeUInt32BE(macData, pubLen, p += commentLen);
+        macData.set(pubBlob, p += 4);
+        writeUInt32BE(macData, privLen, p += pubLen);
+        macData.set(privBlob, p + 4);
         if (!passphrase)
           passphrase = EMPTY_PASSPHRASE;
         const calcMAC = createHmac(
@@ -7470,39 +7470,39 @@ ${formatted}-----END ${type} KEY-----`;
             const d = readString(privBlob, 0);
             if (d === void 0)
               return new Error("Malformed PPK private key");
-            const p3 = readString(privBlob, privBlob._pos);
-            if (p3 === void 0)
+            const p2 = readString(privBlob, privBlob._pos);
+            if (p2 === void 0)
               return new Error("Malformed PPK private key");
-            const q2 = readString(privBlob, privBlob._pos);
-            if (q2 === void 0)
+            const q = readString(privBlob, privBlob._pos);
+            if (q === void 0)
               return new Error("Malformed PPK private key");
             const iqmp = readString(privBlob, privBlob._pos);
             if (iqmp === void 0)
               return new Error("Malformed PPK private key");
             pubPEM = genOpenSSLRSAPub(n, e);
             pubSSH = genOpenSSHRSAPub(n, e);
-            privPEM = genOpenSSLRSAPriv(n, e, d, iqmp, p3, q2);
+            privPEM = genOpenSSLRSAPriv(n, e, d, iqmp, p2, q);
             break;
           }
           case "ssh-dss": {
-            const p3 = readString(pubBlob, pubBlob._pos);
-            if (p3 === void 0)
+            const p2 = readString(pubBlob, pubBlob._pos);
+            if (p2 === void 0)
               return new Error("Malformed PPK public key");
-            const q2 = readString(pubBlob, pubBlob._pos);
-            if (q2 === void 0)
+            const q = readString(pubBlob, pubBlob._pos);
+            if (q === void 0)
               return new Error("Malformed PPK public key");
-            const g2 = readString(pubBlob, pubBlob._pos);
-            if (g2 === void 0)
+            const g = readString(pubBlob, pubBlob._pos);
+            if (g === void 0)
               return new Error("Malformed PPK public key");
-            const y = readString(pubBlob, pubBlob._pos);
-            if (y === void 0)
+            const y2 = readString(pubBlob, pubBlob._pos);
+            if (y2 === void 0)
               return new Error("Malformed PPK public key");
-            const x = readString(privBlob, 0);
-            if (x === void 0)
+            const x2 = readString(privBlob, 0);
+            if (x2 === void 0)
               return new Error("Malformed PPK private key");
-            pubPEM = genOpenSSLDSAPub(p3, q2, g2, y);
-            pubSSH = genOpenSSHDSAPub(p3, q2, g2, y);
-            privPEM = genOpenSSLDSAPriv(p3, q2, g2, y, x);
+            pubPEM = genOpenSSLDSAPub(p2, q, g, y2);
+            pubSSH = genOpenSSHDSAPub(p2, q, g, y2);
+            privPEM = genOpenSSLDSAPriv(p2, q, g, y2, x2);
             break;
           }
         }
@@ -7534,13 +7534,13 @@ ${formatted}-----END ${type} KEY-----`;
       else
         regexp = /^(((?:ssh-(?:rsa|dss))|ecdsa-sha2-nistp(?:256|384|521))(?:-cert-v0[01]@openssh.com)?) ([A-Z0-9a-z/+=]+)(?:$|\s+([\S].*)?)$/;
       OpenSSH_Public.parse = (str) => {
-        const m2 = regexp.exec(str);
-        if (m2 === null)
+        const m = regexp.exec(str);
+        if (m === null)
           return null;
-        const fullType = m2[1];
-        const baseType = m2[2];
-        const data = Buffer.from(m2[3], "base64");
-        const comment = m2[4] || "";
+        const fullType = m[1];
+        const baseType = m[2];
+        const data = Buffer.from(m[3], "base64");
+        const comment = m[4] || "";
         const type = readString(data, data._pos, true);
         if (type === void 0 || type.indexOf(baseType) !== 0)
           return new Error("Malformed OpenSSH public key");
@@ -7563,15 +7563,15 @@ ${formatted}-----END ${type} KEY-----`;
       const RE_HEADER = /^([\x21-\x39\x3B-\x7E]{1,64}): ((?:[^\\]*\\\r?\n)*[^\r\n]+)\r?\n/gm;
       const RE_HEADER_ENDS = /\\\r?\n/g;
       RFC4716_Public.parse = (str) => {
-        let m2 = regexp.exec(str);
-        if (m2 === null)
+        let m = regexp.exec(str);
+        if (m === null)
           return null;
-        const body = m2[1];
+        const body = m[1];
         let dataStart = 0;
         let comment = "";
-        while (m2 = RE_HEADER.exec(body)) {
-          const headerName = m2[1];
-          const headerValue = m2[2].replace(RE_HEADER_ENDS, "");
+        while (m = RE_HEADER.exec(body)) {
+          const headerName = m[1];
+          const headerValue = m[2].replace(RE_HEADER_ENDS, "");
           if (headerValue.length > 1024) {
             RE_HEADER.lastIndex = 0;
             return new Error("Malformed RFC4716 public key");
@@ -7606,20 +7606,20 @@ ${formatted}-----END ${type} KEY-----`;
             break;
           }
           case "ssh-dss": {
-            const p2 = readString(data, data._pos);
-            if (p2 === void 0)
+            const p = readString(data, data._pos);
+            if (p === void 0)
               return new Error("Malformed RFC4716 public key");
-            const q2 = readString(data, data._pos);
-            if (q2 === void 0)
+            const q = readString(data, data._pos);
+            if (q === void 0)
               return new Error("Malformed RFC4716 public key");
-            const g2 = readString(data, data._pos);
-            if (g2 === void 0)
+            const g = readString(data, data._pos);
+            if (g === void 0)
               return new Error("Malformed RFC4716 public key");
-            const y = readString(data, data._pos);
-            if (y === void 0)
+            const y2 = readString(data, data._pos);
+            if (y2 === void 0)
               return new Error("Malformed RFC4716 public key");
-            pubPEM = genOpenSSLDSAPub(p2, q2, g2, y);
-            pubSSH = genOpenSSHDSAPub(p2, q2, g2, y);
+            pubPEM = genOpenSSLDSAPub(p, q, g, y2);
+            pubSSH = genOpenSSHDSAPub(p, q, g, y2);
             break;
           }
           default:
@@ -7649,20 +7649,20 @@ ${formatted}-----END ${type} KEY-----`;
           break;
         }
         case "ssh-dss": {
-          const p2 = readString(data, data._pos || 0);
-          if (p2 === void 0)
+          const p = readString(data, data._pos || 0);
+          if (p === void 0)
             return new Error("Malformed OpenSSH public key");
-          const q2 = readString(data, data._pos);
-          if (q2 === void 0)
+          const q = readString(data, data._pos);
+          if (q === void 0)
             return new Error("Malformed OpenSSH public key");
-          const g2 = readString(data, data._pos);
-          if (g2 === void 0)
+          const g = readString(data, data._pos);
+          if (g === void 0)
             return new Error("Malformed OpenSSH public key");
-          const y = readString(data, data._pos);
-          if (y === void 0)
+          const y2 = readString(data, data._pos);
+          if (y2 === void 0)
             return new Error("Malformed OpenSSH public key");
-          pubPEM = genOpenSSLDSAPub(p2, q2, g2, y);
-          pubSSH = genOpenSSHDSAPub(p2, q2, g2, y);
+          pubPEM = genOpenSSLDSAPub(p, q, g, y2);
+          pubSSH = genOpenSSHDSAPub(p, q, g, y2);
           algo = "sha1";
           break;
         }
@@ -8018,8 +8018,8 @@ var require_agent = __commonJS({
               });
               return;
             }
-            const m2 = RE_CYGWIN_SOCK.exec(data.toString("ascii"));
-            if (!m2)
+            const m = RE_CYGWIN_SOCK.exec(data.toString("ascii"));
+            if (!m)
               return cb(new Error("Malformed cygwin unix socket file"));
             let state;
             let bc = 0;
@@ -8027,13 +8027,13 @@ var require_agent = __commonJS({
             const inBuf = [];
             let sock;
             let credsBuf = Buffer.alloc(12);
-            const port = parseInt(m2[1], 10);
-            const secret = m2[2].replace(/-/g, "");
+            const port = parseInt(m[1], 10);
+            const secret = m[2].replace(/-/g, "");
             const secretBuf = Buffer.allocUnsafe(16);
-            for (let i = 0, j2 = 0; j2 < 32; ++i, j2 += 2)
-              secretBuf[i] = parseInt(secret.substring(j2, j2 + 2), 16);
-            for (let i = 0; i < 16; i += 4)
-              writeUInt32LE(secretBuf, readUInt32BE(secretBuf, i), i);
+            for (let i2 = 0, j = 0; j < 32; ++i2, j += 2)
+              secretBuf[i2] = parseInt(secret.substring(j, j + 2), 16);
+            for (let i2 = 0; i2 < 16; i2 += 4)
+              writeUInt32LE(secretBuf, readUInt32BE(secretBuf, i2), i2);
             tryConnect();
             function _onconnect() {
               bc = 0;
@@ -8206,16 +8206,16 @@ var require_agent = __commonJS({
             this[SYM_BUFFER] = concat(this[SYM_BUFFER], data);
           let buffer = this[SYM_BUFFER];
           let bufferLen = buffer.length;
-          let p2 = 0;
-          while (p2 < bufferLen) {
+          let p = 0;
+          while (p < bufferLen) {
             if (bufferLen < 5)
               break;
             if (this[SYM_MSGLEN] === -1)
-              this[SYM_MSGLEN] = readUInt32BE(buffer, p2);
+              this[SYM_MSGLEN] = readUInt32BE(buffer, p);
             if (bufferLen < 4 + this[SYM_MSGLEN])
               break;
-            const msgType = buffer[p2 += 4];
-            ++p2;
+            const msgType = buffer[p += 4];
+            ++p;
             if (this[SYM_MODE] === ROLE_CLIENT) {
               if (this[SYM_REQS].length === 0)
                 return cb(new Error("Received unexpected message from server"));
@@ -8227,14 +8227,14 @@ var require_agent = __commonJS({
                 case SSH_AGENT_IDENTITIES_ANSWER: {
                   if (req.type !== SSH_AGENTC_REQUEST_IDENTITIES)
                     return cb(new Error("Agent responded with wrong message type"));
-                  binaryParser.init(buffer, p2);
+                  binaryParser.init(buffer, p);
                   const numKeys2 = binaryParser.readUInt32BE();
                   if (numKeys2 === void 0) {
                     binaryParser.clear();
                     return cb(new Error("Malformed agent response"));
                   }
                   const keys = [];
-                  for (let i = 0; i < numKeys2; ++i) {
+                  for (let i2 = 0; i2 < numKeys2; ++i2) {
                     let pubKey = binaryParser.readString();
                     if (pubKey === void 0) {
                       binaryParser.clear();
@@ -8251,7 +8251,7 @@ var require_agent = __commonJS({
                     pubKey.comment = pubKey.comment || comment;
                     keys.push(pubKey);
                   }
-                  p2 = binaryParser.pos();
+                  p = binaryParser.pos();
                   binaryParser.clear();
                   req.cb(null, keys);
                   break;
@@ -8259,9 +8259,9 @@ var require_agent = __commonJS({
                 case SSH_AGENT_SIGN_RESPONSE: {
                   if (req.type !== SSH_AGENTC_SIGN_REQUEST)
                     return cb(new Error("Agent responded with wrong message type"));
-                  binaryParser.init(buffer, p2);
+                  binaryParser.init(buffer, p);
                   let signature = binaryParser.readString();
-                  p2 = binaryParser.pos();
+                  p = binaryParser.pos();
                   binaryParser.clear();
                   if (signature === void 0)
                     return cb(new Error("Malformed agent response"));
@@ -8288,11 +8288,11 @@ var require_agent = __commonJS({
                   break;
                 }
                 case SSH_AGENTC_SIGN_REQUEST: {
-                  binaryParser.init(buffer, p2);
+                  binaryParser.init(buffer, p);
                   let pubKey = binaryParser.readString();
                   const data2 = binaryParser.readString();
                   const flagsVal = binaryParser.readUInt32BE();
-                  p2 = binaryParser.pos();
+                  p = binaryParser.pos();
                   binaryParser.clear();
                   if (flagsVal === void 0) {
                     const req2 = new AgentInboundRequest(msgType);
@@ -8333,13 +8333,13 @@ var require_agent = __commonJS({
               }
             }
             this[SYM_MSGLEN] = -1;
-            if (p2 === bufferLen) {
+            if (p === bufferLen) {
               this[SYM_BUFFER] = null;
               break;
             } else {
-              this[SYM_BUFFER] = buffer = buffer.slice(p2);
+              this[SYM_BUFFER] = buffer = buffer.slice(p);
               bufferLen = buffer.length;
-              p2 = 0;
+              p = 0;
             }
           }
           cb();
@@ -8380,15 +8380,15 @@ var require_agent = __commonJS({
           const type = SSH_AGENTC_SIGN_REQUEST;
           const keyLen = pubKey.length;
           const dataLen = data.length;
-          let p2 = 0;
+          let p = 0;
           const buf = Buffer.allocUnsafe(4 + 1 + 4 + keyLen + 4 + dataLen + 4);
-          writeUInt32BE(buf, buf.length - 4, p2);
-          buf[p2 += 4] = type;
-          writeUInt32BE(buf, keyLen, ++p2);
-          pubKey.copy(buf, p2 += 4);
-          writeUInt32BE(buf, dataLen, p2 += keyLen);
-          data.copy(buf, p2 += 4);
-          writeUInt32BE(buf, flags, p2 += dataLen);
+          writeUInt32BE(buf, buf.length - 4, p);
+          buf[p += 4] = type;
+          writeUInt32BE(buf, keyLen, ++p);
+          pubKey.copy(buf, p += 4);
+          writeUInt32BE(buf, dataLen, p += keyLen);
+          data.copy(buf, p += 4);
+          writeUInt32BE(buf, flags, p += dataLen);
           if (typeof cb !== "function")
             cb = noop;
           this[SYM_REQS].push({ type, cb });
@@ -8398,10 +8398,10 @@ var require_agent = __commonJS({
           if (this[SYM_MODE] !== ROLE_CLIENT)
             throw new Error("Client-only method called with server role");
           const type = SSH_AGENTC_REQUEST_IDENTITIES;
-          let p2 = 0;
+          let p = 0;
           const buf = Buffer.allocUnsafe(4 + 1);
-          writeUInt32BE(buf, buf.length - 4, p2);
-          buf[p2 += 4] = type;
+          writeUInt32BE(buf, buf.length - 4, p);
+          buf[p += 4] = type;
           if (typeof cb !== "function")
             cb = noop;
           this[SYM_REQS].push({ type, cb });
@@ -8415,10 +8415,10 @@ var require_agent = __commonJS({
             throw new Error("Wrong request argument");
           if (req.hasResponded())
             return true;
-          let p2 = 0;
+          let p = 0;
           const buf = Buffer.allocUnsafe(4 + 1);
-          writeUInt32BE(buf, buf.length - 4, p2);
-          buf[p2 += 4] = SSH_AGENT_FAILURE;
+          writeUInt32BE(buf, buf.length - 4, p);
+          buf[p += 4] = SSH_AGENT_FAILURE;
           return respond(this, req, buf);
         }
         getIdentitiesReply(req, keys) {
@@ -8434,8 +8434,8 @@ var require_agent = __commonJS({
             throw new Error("Keys argument must be an array");
           let totalKeysLen = 4;
           const newKeys = [];
-          for (let i = 0; i < keys.length; ++i) {
-            const entry = keys[i];
+          for (let i2 = 0; i2 < keys.length; ++i2) {
+            const entry = keys[i2];
             if (typeof entry !== "object" || entry === null)
               throw new Error(`Invalid key entry: ${entry}`);
             let pubKey;
@@ -8462,21 +8462,21 @@ var require_agent = __commonJS({
             totalKeysLen += 4 + comment.length;
             newKeys.push({ pubKey, comment });
           }
-          let p2 = 0;
+          let p = 0;
           const buf = Buffer.allocUnsafe(4 + 1 + totalKeysLen);
-          writeUInt32BE(buf, buf.length - 4, p2);
-          buf[p2 += 4] = SSH_AGENT_IDENTITIES_ANSWER;
-          writeUInt32BE(buf, newKeys.length, ++p2);
-          p2 += 4;
-          for (let i = 0; i < newKeys.length; ++i) {
-            const { pubKey, comment } = newKeys[i];
-            writeUInt32BE(buf, pubKey.length, p2);
-            pubKey.copy(buf, p2 += 4);
-            writeUInt32BE(buf, comment.length, p2 += pubKey.length);
-            p2 += 4;
+          writeUInt32BE(buf, buf.length - 4, p);
+          buf[p += 4] = SSH_AGENT_IDENTITIES_ANSWER;
+          writeUInt32BE(buf, newKeys.length, ++p);
+          p += 4;
+          for (let i2 = 0; i2 < newKeys.length; ++i2) {
+            const { pubKey, comment } = newKeys[i2];
+            writeUInt32BE(buf, pubKey.length, p);
+            pubKey.copy(buf, p += 4);
+            writeUInt32BE(buf, comment.length, p += pubKey.length);
+            p += 4;
             if (comment.length) {
-              comment.copy(buf, p2);
-              p2 += comment.length;
+              comment.copy(buf, p);
+              p += comment.length;
             }
           }
           return respond(this, req, buf);
@@ -8494,19 +8494,19 @@ var require_agent = __commonJS({
             throw new Error("Signature argument must be a Buffer");
           if (signature.length === 0)
             throw new Error("Signature argument must be non-empty");
-          let p2 = 0;
+          let p = 0;
           const sigFormat = req.getContext();
           const sigFormatLen = Buffer.byteLength(sigFormat);
           const buf = Buffer.allocUnsafe(
             4 + 1 + 4 + 4 + sigFormatLen + 4 + signature.length
           );
-          writeUInt32BE(buf, buf.length - 4, p2);
-          buf[p2 += 4] = SSH_AGENT_SIGN_RESPONSE;
-          writeUInt32BE(buf, 4 + sigFormatLen + 4 + signature.length, ++p2);
-          writeUInt32BE(buf, sigFormatLen, p2 += 4);
-          buf.utf8Write(sigFormat, p2 += 4, sigFormatLen);
-          writeUInt32BE(buf, signature.length, p2 += sigFormatLen);
-          signature.copy(buf, p2 += 4);
+          writeUInt32BE(buf, buf.length - 4, p);
+          buf[p += 4] = SSH_AGENT_SIGN_RESPONSE;
+          writeUInt32BE(buf, 4 + sigFormatLen + 4 + signature.length, ++p);
+          writeUInt32BE(buf, sigFormatLen, p += 4);
+          buf.utf8Write(sigFormat, p += 4, sigFormatLen);
+          writeUInt32BE(buf, signature.length, p += sigFormatLen);
+          signature.copy(buf, p += 4);
           return respond(this, req, buf);
         }
       };
@@ -8747,10 +8747,10 @@ var require_zlib = __commonJS({
         if (buffers.push === void 0)
           return buffers;
         const output2 = Buffer.allocUnsafe(nread);
-        for (let i = 0, p2 = 0; i < buffers.length; ++i) {
-          const buf = buffers[i];
-          output2.set(buf, p2);
-          p2 += buf.length;
+        for (let i2 = 0, p = 0; i2 < buffers.length; ++i2) {
+          const buf = buffers[i2];
+          output2.set(buf, p);
+          p += buf.length;
         }
         return output2;
       }
@@ -8776,10 +8776,10 @@ var require_zlib = __commonJS({
           if (output2.push === void 0) {
             packet.set(output2, 5);
           } else {
-            for (let i = 0, p2 = 5; i < output2.length; ++i) {
-              const chunk = output2[i];
-              packet.set(chunk, p2);
-              p2 += chunk.length;
+            for (let i2 = 0, p = 5; i2 < output2.length; ++i2) {
+              const chunk = output2[i2];
+              packet.set(chunk, p);
+              p += chunk.length;
             }
           }
           return packet;
@@ -8938,7 +8938,7 @@ var require_handlers_misc = __commonJS({
         let exts;
         if (numExts !== void 0) {
           exts = [];
-          for (let i = 0; i < numExts; ++i) {
+          for (let i2 = 0; i2 < numExts; ++i2) {
             const name = bufferParser.readString(true);
             const data = bufferParser.readString();
             if (data !== void 0) {
@@ -9193,15 +9193,15 @@ var require_handlers_misc = __commonJS({
             let prompts;
             if (numPrompts !== void 0) {
               prompts = new Array(numPrompts);
-              let i;
-              for (i = 0; i < numPrompts; ++i) {
+              let i2;
+              for (i2 = 0; i2 < numPrompts; ++i2) {
                 const prompt = bufferParser.readString(true);
                 const echo = bufferParser.readBool();
                 if (echo === void 0)
                   break;
-                prompts[i] = { prompt, echo };
+                prompts[i2] = { prompt, echo };
               }
-              if (i !== numPrompts)
+              if (i2 !== numPrompts)
                 prompts = void 0;
             }
             bufferParser.clear();
@@ -9236,14 +9236,14 @@ var require_handlers_misc = __commonJS({
         let responses;
         if (numResponses !== void 0) {
           responses = new Array(numResponses);
-          let i;
-          for (i = 0; i < numResponses; ++i) {
+          let i2;
+          for (i2 = 0; i2 < numResponses; ++i2) {
             const response = bufferParser.readString(true);
             if (response === void 0)
               break;
-            responses[i] = response;
+            responses[i2] = response;
           }
-          if (i !== numResponses)
+          if (i2 !== numResponses)
             responses = void 0;
         }
         bufferParser.clear();
@@ -9816,13 +9816,13 @@ var require_kex = __commonJS({
         const entry = self2._offer.lists.kex;
         let kex = entry.array;
         let found = false;
-        for (let i = 0; i < kex.length; ++i) {
-          if (kex[i].includes("group-exchange")) {
+        for (let i2 = 0; i2 < kex.length; ++i2) {
+          if (kex[i2].includes("group-exchange")) {
             if (!found) {
               found = true;
               kex = kex.slice();
             }
-            kex.splice(i--, 1);
+            kex.splice(i2--, 1);
           }
         }
         if (found) {
@@ -9852,9 +9852,9 @@ var require_kex = __commonJS({
       self2._kexinit = payload;
       self2._packetRW.write.allocStart = 0;
       {
-        const p2 = self2._packetRW.write.allocStartKEX;
+        const p = self2._packetRW.write.allocStartKEX;
         const packet = self2._packetRW.write.alloc(payload.length, true);
-        packet.set(payload, p2);
+        packet.set(payload, p);
         self2._cipher.encrypt(self2._packetRW.write.finalize(packet, true));
       }
     }
@@ -9893,19 +9893,19 @@ var require_kex = __commonJS({
       let localKex = local.lists.kex.array;
       if (self2._compatFlags & COMPAT.BAD_DHGEX) {
         let found = false;
-        for (let i2 = 0; i2 < localKex.length; ++i2) {
-          if (localKex[i2].indexOf("group-exchange") !== -1) {
+        for (let i3 = 0; i3 < localKex.length; ++i3) {
+          if (localKex[i3].indexOf("group-exchange") !== -1) {
             if (!found) {
               found = true;
               localKex = localKex.slice();
             }
-            localKex.splice(i2--, 1);
+            localKex.splice(i3--, 1);
           }
         }
       }
       let clientList;
       let serverList;
-      let i;
+      let i2;
       const debug = self2._debug;
       debug && debug("Inbound: Handshake in progress");
       debug && debug(`Handshake: (local) KEX method: ${localKex}`);
@@ -9940,8 +9940,8 @@ var require_kex = __commonJS({
           }
         }
       }
-      for (i = 0; i < clientList.length && serverList.indexOf(clientList[i]) === -1; ++i) ;
-      if (i === clientList.length) {
+      for (i2 = 0; i2 < clientList.length && serverList.indexOf(clientList[i2]) === -1; ++i2) ;
+      if (i2 === clientList.length) {
         debug && debug("Handshake: no matching key exchange algorithm");
         return doFatalError(
           self2,
@@ -9950,9 +9950,9 @@ var require_kex = __commonJS({
           DISCONNECT_REASON.KEY_EXCHANGE_FAILED
         );
       }
-      init.kex = clientList[i];
-      debug && debug(`Handshake: KEX algorithm: ${clientList[i]}`);
-      if (firstFollows && (!remote.kex.length || clientList[i] !== remote.kex[0])) {
+      init.kex = clientList[i2];
+      debug && debug(`Handshake: KEX algorithm: ${clientList[i2]}`);
+      if (firstFollows && (!remote.kex.length || clientList[i2] !== remote.kex[0])) {
         self2._skipNextInboundPacket = true;
       }
       const localSrvHostKey = local.lists.serverHostKey.array;
@@ -9967,8 +9967,8 @@ var require_kex = __commonJS({
         serverList = remote.serverHostKey;
         clientList = localSrvHostKey;
       }
-      for (i = 0; i < clientList.length && serverList.indexOf(clientList[i]) === -1; ++i) ;
-      if (i === clientList.length) {
+      for (i2 = 0; i2 < clientList.length && serverList.indexOf(clientList[i2]) === -1; ++i2) ;
+      if (i2 === clientList.length) {
         debug && debug("Handshake: No matching host key format");
         return doFatalError(
           self2,
@@ -9977,8 +9977,8 @@ var require_kex = __commonJS({
           DISCONNECT_REASON.KEY_EXCHANGE_FAILED
         );
       }
-      init.serverHostKey = clientList[i];
-      debug && debug(`Handshake: Host key format: ${clientList[i]}`);
+      init.serverHostKey = clientList[i2];
+      debug && debug(`Handshake: Host key format: ${clientList[i2]}`);
       const localCSCipher = local.lists.cs.cipher.array;
       debug && debug(`Handshake: (local) C->S cipher: ${localCSCipher}`);
       debug && debug(`Handshake: (remote) C->S cipher: ${remote.cs.cipher}`);
@@ -9989,8 +9989,8 @@ var require_kex = __commonJS({
         serverList = remote.cs.cipher;
         clientList = localCSCipher;
       }
-      for (i = 0; i < clientList.length && serverList.indexOf(clientList[i]) === -1; ++i) ;
-      if (i === clientList.length) {
+      for (i2 = 0; i2 < clientList.length && serverList.indexOf(clientList[i2]) === -1; ++i2) ;
+      if (i2 === clientList.length) {
         debug && debug("Handshake: No matching C->S cipher");
         return doFatalError(
           self2,
@@ -9999,8 +9999,8 @@ var require_kex = __commonJS({
           DISCONNECT_REASON.KEY_EXCHANGE_FAILED
         );
       }
-      init.cs.cipher = clientList[i];
-      debug && debug(`Handshake: C->S Cipher: ${clientList[i]}`);
+      init.cs.cipher = clientList[i2];
+      debug && debug(`Handshake: C->S Cipher: ${clientList[i2]}`);
       const localSCCipher = local.lists.sc.cipher.array;
       debug && debug(`Handshake: (local) S->C cipher: ${localSCCipher}`);
       debug && debug(`Handshake: (remote) S->C cipher: ${remote.sc.cipher}`);
@@ -10011,8 +10011,8 @@ var require_kex = __commonJS({
         serverList = remote.sc.cipher;
         clientList = localSCCipher;
       }
-      for (i = 0; i < clientList.length && serverList.indexOf(clientList[i]) === -1; ++i) ;
-      if (i === clientList.length) {
+      for (i2 = 0; i2 < clientList.length && serverList.indexOf(clientList[i2]) === -1; ++i2) ;
+      if (i2 === clientList.length) {
         debug && debug("Handshake: No matching S->C cipher");
         return doFatalError(
           self2,
@@ -10021,8 +10021,8 @@ var require_kex = __commonJS({
           DISCONNECT_REASON.KEY_EXCHANGE_FAILED
         );
       }
-      init.sc.cipher = clientList[i];
-      debug && debug(`Handshake: S->C cipher: ${clientList[i]}`);
+      init.sc.cipher = clientList[i2];
+      debug && debug(`Handshake: S->C cipher: ${clientList[i2]}`);
       const localCSMAC = local.lists.cs.mac.array;
       debug && debug(`Handshake: (local) C->S MAC: ${localCSMAC}`);
       debug && debug(`Handshake: (remote) C->S MAC: ${remote.cs.mac}`);
@@ -10037,8 +10037,8 @@ var require_kex = __commonJS({
           serverList = remote.cs.mac;
           clientList = localCSMAC;
         }
-        for (i = 0; i < clientList.length && serverList.indexOf(clientList[i]) === -1; ++i) ;
-        if (i === clientList.length) {
+        for (i2 = 0; i2 < clientList.length && serverList.indexOf(clientList[i2]) === -1; ++i2) ;
+        if (i2 === clientList.length) {
           debug && debug("Handshake: No matching C->S MAC");
           return doFatalError(
             self2,
@@ -10047,8 +10047,8 @@ var require_kex = __commonJS({
             DISCONNECT_REASON.KEY_EXCHANGE_FAILED
           );
         }
-        init.cs.mac = clientList[i];
-        debug && debug(`Handshake: C->S MAC: ${clientList[i]}`);
+        init.cs.mac = clientList[i2];
+        debug && debug(`Handshake: C->S MAC: ${clientList[i2]}`);
       }
       const localSCMAC = local.lists.sc.mac.array;
       debug && debug(`Handshake: (local) S->C MAC: ${localSCMAC}`);
@@ -10064,8 +10064,8 @@ var require_kex = __commonJS({
           serverList = remote.sc.mac;
           clientList = localSCMAC;
         }
-        for (i = 0; i < clientList.length && serverList.indexOf(clientList[i]) === -1; ++i) ;
-        if (i === clientList.length) {
+        for (i2 = 0; i2 < clientList.length && serverList.indexOf(clientList[i2]) === -1; ++i2) ;
+        if (i2 === clientList.length) {
           debug && debug("Handshake: No matching S->C MAC");
           return doFatalError(
             self2,
@@ -10074,8 +10074,8 @@ var require_kex = __commonJS({
             DISCONNECT_REASON.KEY_EXCHANGE_FAILED
           );
         }
-        init.sc.mac = clientList[i];
-        debug && debug(`Handshake: S->C MAC: ${clientList[i]}`);
+        init.sc.mac = clientList[i2];
+        debug && debug(`Handshake: S->C MAC: ${clientList[i2]}`);
       }
       const localCSCompress = local.lists.cs.compress.array;
       debug && debug(`Handshake: (local) C->S compression: ${localCSCompress}`);
@@ -10087,8 +10087,8 @@ var require_kex = __commonJS({
         serverList = remote.cs.compress;
         clientList = localCSCompress;
       }
-      for (i = 0; i < clientList.length && serverList.indexOf(clientList[i]) === -1; ++i) ;
-      if (i === clientList.length) {
+      for (i2 = 0; i2 < clientList.length && serverList.indexOf(clientList[i2]) === -1; ++i2) ;
+      if (i2 === clientList.length) {
         debug && debug("Handshake: No matching C->S compression");
         return doFatalError(
           self2,
@@ -10097,8 +10097,8 @@ var require_kex = __commonJS({
           DISCONNECT_REASON.KEY_EXCHANGE_FAILED
         );
       }
-      init.cs.compress = clientList[i];
-      debug && debug(`Handshake: C->S compression: ${clientList[i]}`);
+      init.cs.compress = clientList[i2];
+      debug && debug(`Handshake: C->S compression: ${clientList[i2]}`);
       const localSCCompress = local.lists.sc.compress.array;
       debug && debug(`Handshake: (local) S->C compression: ${localSCCompress}`);
       debug && debug(`Handshake: (remote) S->C compression: ${remote.sc.compress}`);
@@ -10109,8 +10109,8 @@ var require_kex = __commonJS({
         serverList = remote.sc.compress;
         clientList = localSCCompress;
       }
-      for (i = 0; i < clientList.length && serverList.indexOf(clientList[i]) === -1; ++i) ;
-      if (i === clientList.length) {
+      for (i2 = 0; i2 < clientList.length && serverList.indexOf(clientList[i2]) === -1; ++i2) ;
+      if (i2 === clientList.length) {
         debug && debug("Handshake: No matching S->C compression");
         return doFatalError(
           self2,
@@ -10119,8 +10119,8 @@ var require_kex = __commonJS({
           DISCONNECT_REASON.KEY_EXCHANGE_FAILED
         );
       }
-      init.sc.compress = clientList[i];
-      debug && debug(`Handshake: S->C compression: ${clientList[i]}`);
+      init.sc.compress = clientList[i2];
+      debug && debug(`Handshake: S->C compression: ${clientList[i2]}`);
       init.cs.lang = "";
       init.sc.lang = "";
       if (self2._kex) {
@@ -10332,25 +10332,25 @@ var require_kex = __commonJS({
             const sigType = this.negotiated.serverHostKey;
             const sigTypeLen = Buffer.byteLength(sigType);
             const sigLen = 4 + sigTypeLen + 4 + signature.length;
-            let p2 = this._protocol._packetRW.write.allocStartKEX;
+            let p = this._protocol._packetRW.write.allocStartKEX;
             const packet = this._protocol._packetRW.write.alloc(
               1 + 4 + serverPublicHostKey.length + 4 + serverPublicKey.length + 4 + sigLen,
               true
             );
-            packet[p2] = MESSAGE.KEXDH_REPLY;
-            writeUInt32BE(packet, serverPublicHostKey.length, ++p2);
-            packet.set(serverPublicHostKey, p2 += 4);
+            packet[p] = MESSAGE.KEXDH_REPLY;
+            writeUInt32BE(packet, serverPublicHostKey.length, ++p);
+            packet.set(serverPublicHostKey, p += 4);
             writeUInt32BE(
               packet,
               serverPublicKey.length,
-              p2 += serverPublicHostKey.length
+              p += serverPublicHostKey.length
             );
-            packet.set(serverPublicKey, p2 += 4);
-            writeUInt32BE(packet, sigLen, p2 += serverPublicKey.length);
-            writeUInt32BE(packet, sigTypeLen, p2 += 4);
-            packet.utf8Write(sigType, p2 += 4, sigTypeLen);
-            writeUInt32BE(packet, signature.length, p2 += sigTypeLen);
-            packet.set(signature, p2 += 4);
+            packet.set(serverPublicKey, p += 4);
+            writeUInt32BE(packet, sigLen, p += serverPublicKey.length);
+            writeUInt32BE(packet, sigTypeLen, p += 4);
+            packet.utf8Write(sigType, p += 4, sigTypeLen);
+            writeUInt32BE(packet, signature.length, p += sigTypeLen);
+            packet.set(signature, p += 4);
             if (this._protocol._debug) {
               let type;
               switch (this.type) {
@@ -10560,14 +10560,14 @@ var require_kex = __commonJS({
               this._protocol._debug(`Outbound: Sending ${type}`);
             }
             const pubKey = this.getPublicKey();
-            let p2 = this._protocol._packetRW.write.allocStartKEX;
+            let p = this._protocol._packetRW.write.allocStartKEX;
             const packet = this._protocol._packetRW.write.alloc(
               1 + 4 + pubKey.length,
               true
             );
-            packet[p2] = MESSAGE.KEXDH_INIT;
-            writeUInt32BE(packet, pubKey.length, ++p2);
-            packet.set(pubKey, p2 += 4);
+            packet[p] = MESSAGE.KEXDH_INIT;
+            writeUInt32BE(packet, pubKey.length, ++p);
+            packet.set(pubKey, p += 4);
             this._protocol._cipher.encrypt(
               this._protocol._packetRW.write.finalize(packet, true)
             );
@@ -10880,15 +10880,15 @@ var require_kex = __commonJS({
           this._protocol._debug && this._protocol._debug(
             "Outbound: Sending KEXDH_GEX_REQUEST"
           );
-          let p2 = this._protocol._packetRW.write.allocStartKEX;
+          let p = this._protocol._packetRW.write.allocStartKEX;
           const packet = this._protocol._packetRW.write.alloc(
             1 + 4 + 4 + 4,
             true
           );
-          packet[p2] = MESSAGE.KEXDH_GEX_REQUEST;
-          writeUInt32BE(packet, this._minBits, ++p2);
-          writeUInt32BE(packet, this._prefBits, p2 += 4);
-          writeUInt32BE(packet, this._maxBits, p2 += 4);
+          packet[p] = MESSAGE.KEXDH_GEX_REQUEST;
+          writeUInt32BE(packet, this._minBits, ++p);
+          writeUInt32BE(packet, this._prefBits, p += 4);
+          writeUInt32BE(packet, this._maxBits, p += 4);
           this._protocol._cipher.encrypt(
             this._protocol._packetRW.write.finalize(packet, true)
           );
@@ -10965,11 +10965,11 @@ var require_kex = __commonJS({
               this._protocol._debug && this._protocol._debug(
                 "Outbound: Sending KEXDH_GEX_INIT"
               );
-              let p2 = this._protocol._packetRW.write.allocStartKEX;
+              let p = this._protocol._packetRW.write.allocStartKEX;
               const packet = this._protocol._packetRW.write.alloc(1 + 4 + pubkey.length, true);
-              packet[p2] = MESSAGE.KEXDH_GEX_INIT;
-              writeUInt32BE(packet, pubkey.length, ++p2);
-              packet.set(pubkey, p2 += 4);
+              packet[p] = MESSAGE.KEXDH_GEX_INIT;
+              writeUInt32BE(packet, pubkey.length, ++p);
+              packet.set(pubkey, p += 4);
               this._protocol._cipher.encrypt(
                 this._protocol._packetRW.write.finalize(packet, true)
               );
@@ -11026,11 +11026,11 @@ var require_kex = __commonJS({
               "Outbound: Sending KEXDH_INIT"
             );
             const pubKey = this.getPublicKey();
-            let p2 = this._protocol._packetRW.write.allocStartKEX;
+            let p = this._protocol._packetRW.write.allocStartKEX;
             const packet = this._protocol._packetRW.write.alloc(1 + 4 + pubKey.length, true);
-            packet[p2] = MESSAGE.KEXDH_INIT;
-            writeUInt32BE(packet, pubKey.length, ++p2);
-            packet.set(pubKey, p2 += 4);
+            packet[p] = MESSAGE.KEXDH_INIT;
+            writeUInt32BE(packet, pubKey.length, ++p);
+            packet.set(pubKey, p += 4);
             this._protocol._cipher.encrypt(
               this._protocol._packetRW.write.finalize(packet, true)
             );
@@ -11291,9 +11291,9 @@ var require_kex = __commonJS({
         kex._protocol._debug && kex._protocol._debug(
           "Outbound: Sending NEWKEYS"
         );
-        const p2 = kex._protocol._packetRW.write.allocStartKEX;
+        const p = kex._protocol._packetRW.write.allocStartKEX;
         const packet = kex._protocol._packetRW.write.alloc(1, true);
-        packet[p2] = MESSAGE.NEWKEYS;
+        packet[p] = MESSAGE.NEWKEYS;
         kex._protocol._cipher.encrypt(
           kex._protocol._packetRW.write.finalize(packet, true)
         );
@@ -11524,8 +11524,8 @@ var require_Protocol = __commonJS({
             this._debug && this._debug(
               `Draining outbound queue (${oldQueue.length}) ...`
             );
-            for (let i = 0; i < oldQueue.length; ++i) {
-              const data = oldQueue[i];
+            for (let i2 = 0; i2 < oldQueue.length; ++i2) {
+              const data = oldQueue[i2];
               let finalized = this._packetRW.write.finalize(data);
               if (finalized === data) {
                 const packet = this._cipher.allocPacket(data.length);
@@ -11651,9 +11651,9 @@ var require_Protocol = __commonJS({
       cleanup() {
         this._destruct && this._destruct();
       }
-      parse(chunk, i, len) {
-        while (i < len)
-          i = this._parse(chunk, i, len);
+      parse(chunk, i2, len) {
+        while (i2 < len)
+          i2 = this._parse(chunk, i2, len);
       }
       // Protocol message API
       // ===========================================================================
@@ -11663,21 +11663,21 @@ var require_Protocol = __commonJS({
       // ------
       disconnect(reason) {
         const pktLen = 1 + 4 + 4 + 4;
-        let p2 = this._packetRW.write.allocStartKEX;
+        let p = this._packetRW.write.allocStartKEX;
         const packet = this._packetRW.write.alloc(pktLen, true);
-        const end = p2 + pktLen;
+        const end = p + pktLen;
         if (!VALID_DISCONNECT_REASONS.has(reason))
           reason = DISCONNECT_REASON.PROTOCOL_ERROR;
-        packet[p2] = MESSAGE.DISCONNECT;
-        writeUInt32BE(packet, reason, ++p2);
-        packet.fill(0, p2 += 4, end);
+        packet[p] = MESSAGE.DISCONNECT;
+        writeUInt32BE(packet, reason, ++p);
+        packet.fill(0, p += 4, end);
         this._debug && this._debug(`Outbound: Sending DISCONNECT (${reason})`);
         sendPacket(this, this._packetRW.write.finalize(packet, true), true);
       }
       ping() {
-        const p2 = this._packetRW.write.allocStart;
+        const p = this._packetRW.write.allocStart;
         const packet = this._packetRW.write.alloc(PING_PAYLOAD.length);
-        packet.set(PING_PAYLOAD, p2);
+        packet.set(PING_PAYLOAD, p);
         this._debug && this._debug(
           "Outbound: Sending ping (GLOBAL_REQUEST: keepalive@openssh.com)"
         );
@@ -11695,64 +11695,64 @@ var require_Protocol = __commonJS({
       // 'ssh-connection' service-specific
       // ---------------------------------
       requestSuccess(data) {
-        let p2 = this._packetRW.write.allocStart;
+        let p = this._packetRW.write.allocStart;
         let packet;
         if (Buffer.isBuffer(data)) {
           packet = this._packetRW.write.alloc(1 + data.length);
-          packet[p2] = MESSAGE.REQUEST_SUCCESS;
-          packet.set(data, ++p2);
+          packet[p] = MESSAGE.REQUEST_SUCCESS;
+          packet.set(data, ++p);
         } else {
           packet = this._packetRW.write.alloc(1);
-          packet[p2] = MESSAGE.REQUEST_SUCCESS;
+          packet[p] = MESSAGE.REQUEST_SUCCESS;
         }
         this._debug && this._debug("Outbound: Sending REQUEST_SUCCESS");
         sendPacket(this, this._packetRW.write.finalize(packet));
       }
       requestFailure() {
-        const p2 = this._packetRW.write.allocStart;
+        const p = this._packetRW.write.allocStart;
         const packet = this._packetRW.write.alloc(1);
-        packet[p2] = MESSAGE.REQUEST_FAILURE;
+        packet[p] = MESSAGE.REQUEST_FAILURE;
         this._debug && this._debug("Outbound: Sending REQUEST_FAILURE");
         sendPacket(this, this._packetRW.write.finalize(packet));
       }
       channelSuccess(chan) {
-        let p2 = this._packetRW.write.allocStart;
+        let p = this._packetRW.write.allocStart;
         const packet = this._packetRW.write.alloc(1 + 4);
-        packet[p2] = MESSAGE.CHANNEL_SUCCESS;
-        writeUInt32BE(packet, chan, ++p2);
+        packet[p] = MESSAGE.CHANNEL_SUCCESS;
+        writeUInt32BE(packet, chan, ++p);
         this._debug && this._debug(`Outbound: Sending CHANNEL_SUCCESS (r:${chan})`);
         sendPacket(this, this._packetRW.write.finalize(packet));
       }
       channelFailure(chan) {
-        let p2 = this._packetRW.write.allocStart;
+        let p = this._packetRW.write.allocStart;
         const packet = this._packetRW.write.alloc(1 + 4);
-        packet[p2] = MESSAGE.CHANNEL_FAILURE;
-        writeUInt32BE(packet, chan, ++p2);
+        packet[p] = MESSAGE.CHANNEL_FAILURE;
+        writeUInt32BE(packet, chan, ++p);
         this._debug && this._debug(`Outbound: Sending CHANNEL_FAILURE (r:${chan})`);
         sendPacket(this, this._packetRW.write.finalize(packet));
       }
       channelEOF(chan) {
-        let p2 = this._packetRW.write.allocStart;
+        let p = this._packetRW.write.allocStart;
         const packet = this._packetRW.write.alloc(1 + 4);
-        packet[p2] = MESSAGE.CHANNEL_EOF;
-        writeUInt32BE(packet, chan, ++p2);
+        packet[p] = MESSAGE.CHANNEL_EOF;
+        writeUInt32BE(packet, chan, ++p);
         this._debug && this._debug(`Outbound: Sending CHANNEL_EOF (r:${chan})`);
         sendPacket(this, this._packetRW.write.finalize(packet));
       }
       channelClose(chan) {
-        let p2 = this._packetRW.write.allocStart;
+        let p = this._packetRW.write.allocStart;
         const packet = this._packetRW.write.alloc(1 + 4);
-        packet[p2] = MESSAGE.CHANNEL_CLOSE;
-        writeUInt32BE(packet, chan, ++p2);
+        packet[p] = MESSAGE.CHANNEL_CLOSE;
+        writeUInt32BE(packet, chan, ++p);
         this._debug && this._debug(`Outbound: Sending CHANNEL_CLOSE (r:${chan})`);
         sendPacket(this, this._packetRW.write.finalize(packet));
       }
       channelWindowAdjust(chan, amount) {
-        let p2 = this._packetRW.write.allocStart;
+        let p = this._packetRW.write.allocStart;
         const packet = this._packetRW.write.alloc(1 + 4 + 4);
-        packet[p2] = MESSAGE.CHANNEL_WINDOW_ADJUST;
-        writeUInt32BE(packet, chan, ++p2);
-        writeUInt32BE(packet, amount, p2 += 4);
+        packet[p] = MESSAGE.CHANNEL_WINDOW_ADJUST;
+        writeUInt32BE(packet, chan, ++p);
+        writeUInt32BE(packet, amount, p += 4);
         this._debug && this._debug(
           `Outbound: Sending CHANNEL_WINDOW_ADJUST (r:${chan}, ${amount})`
         );
@@ -11761,15 +11761,15 @@ var require_Protocol = __commonJS({
       channelData(chan, data) {
         const isBuffer = Buffer.isBuffer(data);
         const dataLen = isBuffer ? data.length : Buffer.byteLength(data);
-        let p2 = this._packetRW.write.allocStart;
+        let p = this._packetRW.write.allocStart;
         const packet = this._packetRW.write.alloc(1 + 4 + 4 + dataLen);
-        packet[p2] = MESSAGE.CHANNEL_DATA;
-        writeUInt32BE(packet, chan, ++p2);
-        writeUInt32BE(packet, dataLen, p2 += 4);
+        packet[p] = MESSAGE.CHANNEL_DATA;
+        writeUInt32BE(packet, chan, ++p);
+        writeUInt32BE(packet, dataLen, p += 4);
         if (isBuffer)
-          packet.set(data, p2 += 4);
+          packet.set(data, p += 4);
         else
-          packet.utf8Write(data, p2 += 4, dataLen);
+          packet.utf8Write(data, p += 4, dataLen);
         this._debug && this._debug(
           `Outbound: Sending CHANNEL_DATA (r:${chan}, ${dataLen})`
         );
@@ -11778,27 +11778,27 @@ var require_Protocol = __commonJS({
       channelExtData(chan, data, type) {
         const isBuffer = Buffer.isBuffer(data);
         const dataLen = isBuffer ? data.length : Buffer.byteLength(data);
-        let p2 = this._packetRW.write.allocStart;
+        let p = this._packetRW.write.allocStart;
         const packet = this._packetRW.write.alloc(1 + 4 + 4 + 4 + dataLen);
-        packet[p2] = MESSAGE.CHANNEL_EXTENDED_DATA;
-        writeUInt32BE(packet, chan, ++p2);
-        writeUInt32BE(packet, type, p2 += 4);
-        writeUInt32BE(packet, dataLen, p2 += 4);
+        packet[p] = MESSAGE.CHANNEL_EXTENDED_DATA;
+        writeUInt32BE(packet, chan, ++p);
+        writeUInt32BE(packet, type, p += 4);
+        writeUInt32BE(packet, dataLen, p += 4);
         if (isBuffer)
-          packet.set(data, p2 += 4);
+          packet.set(data, p += 4);
         else
-          packet.utf8Write(data, p2 += 4, dataLen);
+          packet.utf8Write(data, p += 4, dataLen);
         this._debug && this._debug(`Outbound: Sending CHANNEL_EXTENDED_DATA (r:${chan})`);
         sendPacket(this, this._packetRW.write.finalize(packet));
       }
       channelOpenConfirm(remote, local, initWindow, maxPacket) {
-        let p2 = this._packetRW.write.allocStart;
+        let p = this._packetRW.write.allocStart;
         const packet = this._packetRW.write.alloc(1 + 4 + 4 + 4 + 4);
-        packet[p2] = MESSAGE.CHANNEL_OPEN_CONFIRMATION;
-        writeUInt32BE(packet, remote, ++p2);
-        writeUInt32BE(packet, local, p2 += 4);
-        writeUInt32BE(packet, initWindow, p2 += 4);
-        writeUInt32BE(packet, maxPacket, p2 += 4);
+        packet[p] = MESSAGE.CHANNEL_OPEN_CONFIRMATION;
+        writeUInt32BE(packet, remote, ++p);
+        writeUInt32BE(packet, local, p += 4);
+        writeUInt32BE(packet, initWindow, p += 4);
+        writeUInt32BE(packet, maxPacket, p += 4);
         this._debug && this._debug(
           `Outbound: Sending CHANNEL_OPEN_CONFIRMATION (r:${remote}, l:${local})`
         );
@@ -11808,18 +11808,18 @@ var require_Protocol = __commonJS({
         if (typeof desc !== "string")
           desc = "";
         const descLen = Buffer.byteLength(desc);
-        let p2 = this._packetRW.write.allocStart;
+        let p = this._packetRW.write.allocStart;
         const packet = this._packetRW.write.alloc(1 + 4 + 4 + 4 + descLen + 4);
-        packet[p2] = MESSAGE.CHANNEL_OPEN_FAILURE;
-        writeUInt32BE(packet, remote, ++p2);
-        writeUInt32BE(packet, reason, p2 += 4);
-        writeUInt32BE(packet, descLen, p2 += 4);
-        p2 += 4;
+        packet[p] = MESSAGE.CHANNEL_OPEN_FAILURE;
+        writeUInt32BE(packet, remote, ++p);
+        writeUInt32BE(packet, reason, p += 4);
+        writeUInt32BE(packet, descLen, p += 4);
+        p += 4;
         if (descLen) {
-          packet.utf8Write(desc, p2, descLen);
-          p2 += descLen;
+          packet.utf8Write(desc, p, descLen);
+          p += descLen;
         }
-        writeUInt32BE(packet, 0, p2);
+        writeUInt32BE(packet, 0, p);
         this._debug && this._debug(`Outbound: Sending CHANNEL_OPEN_FAILURE (r:${remote})`);
         sendPacket(this, this._packetRW.write.finalize(packet));
       }
@@ -11832,11 +11832,11 @@ var require_Protocol = __commonJS({
         if (this._server)
           throw new Error("Client-only method called in server mode");
         const nameLen = Buffer.byteLength(name);
-        let p2 = this._packetRW.write.allocStart;
+        let p = this._packetRW.write.allocStart;
         const packet = this._packetRW.write.alloc(1 + 4 + nameLen);
-        packet[p2] = MESSAGE.SERVICE_REQUEST;
-        writeUInt32BE(packet, nameLen, ++p2);
-        packet.utf8Write(name, p2 += 4, nameLen);
+        packet[p] = MESSAGE.SERVICE_REQUEST;
+        writeUInt32BE(packet, nameLen, ++p);
+        packet.utf8Write(name, p += 4, nameLen);
         this._debug && this._debug(`Outbound: Sending SERVICE_REQUEST (${name})`);
         sendPacket(this, this._packetRW.write.finalize(packet));
       }
@@ -11848,29 +11848,29 @@ var require_Protocol = __commonJS({
         const userLen = Buffer.byteLength(username);
         const passLen = Buffer.byteLength(password);
         const newPassLen = newPassword ? Buffer.byteLength(newPassword) : 0;
-        let p2 = this._packetRW.write.allocStart;
+        let p = this._packetRW.write.allocStart;
         const packet = this._packetRW.write.alloc(
           1 + 4 + userLen + 4 + 14 + 4 + 8 + 1 + 4 + passLen + (newPassword ? 4 + newPassLen : 0)
         );
-        packet[p2] = MESSAGE.USERAUTH_REQUEST;
-        writeUInt32BE(packet, userLen, ++p2);
-        packet.utf8Write(username, p2 += 4, userLen);
-        writeUInt32BE(packet, 14, p2 += userLen);
-        packet.utf8Write("ssh-connection", p2 += 4, 14);
-        writeUInt32BE(packet, 8, p2 += 14);
-        packet.utf8Write("password", p2 += 4, 8);
-        packet[p2 += 8] = newPassword ? 1 : 0;
-        writeUInt32BE(packet, passLen, ++p2);
+        packet[p] = MESSAGE.USERAUTH_REQUEST;
+        writeUInt32BE(packet, userLen, ++p);
+        packet.utf8Write(username, p += 4, userLen);
+        writeUInt32BE(packet, 14, p += userLen);
+        packet.utf8Write("ssh-connection", p += 4, 14);
+        writeUInt32BE(packet, 8, p += 14);
+        packet.utf8Write("password", p += 4, 8);
+        packet[p += 8] = newPassword ? 1 : 0;
+        writeUInt32BE(packet, passLen, ++p);
         if (Buffer.isBuffer(password))
-          bufferCopy(password, packet, 0, passLen, p2 += 4);
+          bufferCopy(password, packet, 0, passLen, p += 4);
         else
-          packet.utf8Write(password, p2 += 4, passLen);
+          packet.utf8Write(password, p += 4, passLen);
         if (newPassword) {
-          writeUInt32BE(packet, newPassLen, p2 += passLen);
+          writeUInt32BE(packet, newPassLen, p += passLen);
           if (Buffer.isBuffer(newPassword))
-            bufferCopy(newPassword, packet, 0, newPassLen, p2 += 4);
+            bufferCopy(newPassword, packet, 0, newPassLen, p += 4);
           else
-            packet.utf8Write(newPassword, p2 += 4, newPassLen);
+            packet.utf8Write(newPassword, p += 4, newPassLen);
           this._debug && this._debug(
             "Outbound: Sending USERAUTH_REQUEST (changed password)"
           );
@@ -11903,29 +11903,29 @@ var require_Protocol = __commonJS({
         const sesLen = sessionID.length;
         const payloadLen = (cbSign ? 4 + sesLen : 0) + 1 + 4 + userLen + 4 + 14 + 4 + 9 + 1 + 4 + algoLen + 4 + pubKeyLen;
         let packet;
-        let p2;
+        let p;
         if (cbSign) {
           packet = Buffer.allocUnsafe(payloadLen);
-          p2 = 0;
-          writeUInt32BE(packet, sesLen, p2);
-          packet.set(sessionID, p2 += 4);
-          p2 += sesLen;
+          p = 0;
+          writeUInt32BE(packet, sesLen, p);
+          packet.set(sessionID, p += 4);
+          p += sesLen;
         } else {
           packet = this._packetRW.write.alloc(payloadLen);
-          p2 = this._packetRW.write.allocStart;
+          p = this._packetRW.write.allocStart;
         }
-        packet[p2] = MESSAGE.USERAUTH_REQUEST;
-        writeUInt32BE(packet, userLen, ++p2);
-        packet.utf8Write(username, p2 += 4, userLen);
-        writeUInt32BE(packet, 14, p2 += userLen);
-        packet.utf8Write("ssh-connection", p2 += 4, 14);
-        writeUInt32BE(packet, 9, p2 += 14);
-        packet.utf8Write("publickey", p2 += 4, 9);
-        packet[p2 += 9] = cbSign ? 1 : 0;
-        writeUInt32BE(packet, algoLen, ++p2);
-        packet.utf8Write(keyAlgo, p2 += 4, algoLen);
-        writeUInt32BE(packet, pubKeyLen, p2 += algoLen);
-        packet.set(pubKey, p2 += 4);
+        packet[p] = MESSAGE.USERAUTH_REQUEST;
+        writeUInt32BE(packet, userLen, ++p);
+        packet.utf8Write(username, p += 4, userLen);
+        writeUInt32BE(packet, 14, p += userLen);
+        packet.utf8Write("ssh-connection", p += 4, 14);
+        writeUInt32BE(packet, 9, p += 14);
+        packet.utf8Write("publickey", p += 4, 9);
+        packet[p += 9] = cbSign ? 1 : 0;
+        writeUInt32BE(packet, algoLen, ++p);
+        packet.utf8Write(keyAlgo, p += 4, algoLen);
+        writeUInt32BE(packet, pubKeyLen, p += algoLen);
+        packet.set(pubKey, p += 4);
         if (!cbSign) {
           this._authsQueue.push("publickey");
           this._debug && this._debug(
@@ -11939,27 +11939,27 @@ var require_Protocol = __commonJS({
           if (signature === false)
             throw new Error("Error while converting handshake signature");
           const sigLen = signature.length;
-          p2 = this._packetRW.write.allocStart;
+          p = this._packetRW.write.allocStart;
           packet = this._packetRW.write.alloc(
             1 + 4 + userLen + 4 + 14 + 4 + 9 + 1 + 4 + algoLen + 4 + pubKeyLen + 4 + 4 + algoLen + 4 + sigLen
           );
-          packet[p2] = MESSAGE.USERAUTH_REQUEST;
-          writeUInt32BE(packet, userLen, ++p2);
-          packet.utf8Write(username, p2 += 4, userLen);
-          writeUInt32BE(packet, 14, p2 += userLen);
-          packet.utf8Write("ssh-connection", p2 += 4, 14);
-          writeUInt32BE(packet, 9, p2 += 14);
-          packet.utf8Write("publickey", p2 += 4, 9);
-          packet[p2 += 9] = 1;
-          writeUInt32BE(packet, algoLen, ++p2);
-          packet.utf8Write(keyAlgo, p2 += 4, algoLen);
-          writeUInt32BE(packet, pubKeyLen, p2 += algoLen);
-          packet.set(pubKey, p2 += 4);
-          writeUInt32BE(packet, 4 + algoLen + 4 + sigLen, p2 += pubKeyLen);
-          writeUInt32BE(packet, algoLen, p2 += 4);
-          packet.utf8Write(keyAlgo, p2 += 4, algoLen);
-          writeUInt32BE(packet, sigLen, p2 += algoLen);
-          packet.set(signature, p2 += 4);
+          packet[p] = MESSAGE.USERAUTH_REQUEST;
+          writeUInt32BE(packet, userLen, ++p);
+          packet.utf8Write(username, p += 4, userLen);
+          writeUInt32BE(packet, 14, p += userLen);
+          packet.utf8Write("ssh-connection", p += 4, 14);
+          writeUInt32BE(packet, 9, p += 14);
+          packet.utf8Write("publickey", p += 4, 9);
+          packet[p += 9] = 1;
+          writeUInt32BE(packet, algoLen, ++p);
+          packet.utf8Write(keyAlgo, p += 4, algoLen);
+          writeUInt32BE(packet, pubKeyLen, p += algoLen);
+          packet.set(pubKey, p += 4);
+          writeUInt32BE(packet, 4 + algoLen + 4 + sigLen, p += pubKeyLen);
+          writeUInt32BE(packet, algoLen, p += 4);
+          packet.utf8Write(keyAlgo, p += 4, algoLen);
+          writeUInt32BE(packet, sigLen, p += algoLen);
+          packet.set(signature, p += 4);
           this._authsQueue.push("publickey");
           this._debug && this._debug(
             "Outbound: Sending USERAUTH_REQUEST (publickey)"
@@ -11991,40 +11991,40 @@ var require_Protocol = __commonJS({
         const data = Buffer.allocUnsafe(
           4 + sesLen + 1 + 4 + userLen + 4 + 14 + 4 + 9 + 4 + algoLen + 4 + pubKeyLen + 4 + hostnameLen + 4 + userlocalLen
         );
-        let p2 = 0;
-        writeUInt32BE(data, sesLen, p2);
-        data.set(sessionID, p2 += 4);
-        data[p2 += sesLen] = MESSAGE.USERAUTH_REQUEST;
-        writeUInt32BE(data, userLen, ++p2);
-        data.utf8Write(username, p2 += 4, userLen);
-        writeUInt32BE(data, 14, p2 += userLen);
-        data.utf8Write("ssh-connection", p2 += 4, 14);
-        writeUInt32BE(data, 9, p2 += 14);
-        data.utf8Write("hostbased", p2 += 4, 9);
-        writeUInt32BE(data, algoLen, p2 += 9);
-        data.utf8Write(keyAlgo, p2 += 4, algoLen);
-        writeUInt32BE(data, pubKeyLen, p2 += algoLen);
-        data.set(pubKey, p2 += 4);
-        writeUInt32BE(data, hostnameLen, p2 += pubKeyLen);
-        data.utf8Write(hostname3, p2 += 4, hostnameLen);
-        writeUInt32BE(data, userlocalLen, p2 += hostnameLen);
-        data.utf8Write(userlocal, p2 += 4, userlocalLen);
+        let p = 0;
+        writeUInt32BE(data, sesLen, p);
+        data.set(sessionID, p += 4);
+        data[p += sesLen] = MESSAGE.USERAUTH_REQUEST;
+        writeUInt32BE(data, userLen, ++p);
+        data.utf8Write(username, p += 4, userLen);
+        writeUInt32BE(data, 14, p += userLen);
+        data.utf8Write("ssh-connection", p += 4, 14);
+        writeUInt32BE(data, 9, p += 14);
+        data.utf8Write("hostbased", p += 4, 9);
+        writeUInt32BE(data, algoLen, p += 9);
+        data.utf8Write(keyAlgo, p += 4, algoLen);
+        writeUInt32BE(data, pubKeyLen, p += algoLen);
+        data.set(pubKey, p += 4);
+        writeUInt32BE(data, hostnameLen, p += pubKeyLen);
+        data.utf8Write(hostname3, p += 4, hostnameLen);
+        writeUInt32BE(data, userlocalLen, p += hostnameLen);
+        data.utf8Write(userlocal, p += 4, userlocalLen);
         cbSign(data, (signature) => {
           signature = convertSignature(signature, keyType);
           if (!signature)
             throw new Error("Error while converting handshake signature");
           const sigLen = signature.length;
           const reqDataLen = data.length - sesLen - 4;
-          p2 = this._packetRW.write.allocStart;
+          p = this._packetRW.write.allocStart;
           const packet = this._packetRW.write.alloc(
             reqDataLen + 4 + 4 + algoLen + 4 + sigLen
           );
-          bufferCopy(data, packet, 4 + sesLen, data.length, p2);
-          writeUInt32BE(packet, 4 + algoLen + 4 + sigLen, p2 += reqDataLen);
-          writeUInt32BE(packet, algoLen, p2 += 4);
-          packet.utf8Write(keyAlgo, p2 += 4, algoLen);
-          writeUInt32BE(packet, sigLen, p2 += algoLen);
-          packet.set(signature, p2 += 4);
+          bufferCopy(data, packet, 4 + sesLen, data.length, p);
+          writeUInt32BE(packet, 4 + algoLen + 4 + sigLen, p += reqDataLen);
+          writeUInt32BE(packet, algoLen, p += 4);
+          packet.utf8Write(keyAlgo, p += 4, algoLen);
+          writeUInt32BE(packet, sigLen, p += algoLen);
+          packet.set(signature, p += 4);
           this._authsQueue.push("hostbased");
           this._debug && this._debug(
             "Outbound: Sending USERAUTH_REQUEST (hostbased)"
@@ -12036,19 +12036,19 @@ var require_Protocol = __commonJS({
         if (this._server)
           throw new Error("Client-only method called in server mode");
         const userLen = Buffer.byteLength(username);
-        let p2 = this._packetRW.write.allocStart;
+        let p = this._packetRW.write.allocStart;
         const packet = this._packetRW.write.alloc(
           1 + 4 + userLen + 4 + 14 + 4 + 20 + 4 + 4
         );
-        packet[p2] = MESSAGE.USERAUTH_REQUEST;
-        writeUInt32BE(packet, userLen, ++p2);
-        packet.utf8Write(username, p2 += 4, userLen);
-        writeUInt32BE(packet, 14, p2 += userLen);
-        packet.utf8Write("ssh-connection", p2 += 4, 14);
-        writeUInt32BE(packet, 20, p2 += 14);
-        packet.utf8Write("keyboard-interactive", p2 += 4, 20);
-        writeUInt32BE(packet, 0, p2 += 20);
-        writeUInt32BE(packet, 0, p2 += 4);
+        packet[p] = MESSAGE.USERAUTH_REQUEST;
+        writeUInt32BE(packet, userLen, ++p);
+        packet.utf8Write(username, p += 4, userLen);
+        writeUInt32BE(packet, 14, p += userLen);
+        packet.utf8Write("ssh-connection", p += 4, 14);
+        writeUInt32BE(packet, 20, p += 14);
+        packet.utf8Write("keyboard-interactive", p += 4, 20);
+        writeUInt32BE(packet, 0, p += 20);
+        writeUInt32BE(packet, 0, p += 4);
         this._authsQueue.push("keyboard-interactive");
         this._debug && this._debug(
           "Outbound: Sending USERAUTH_REQUEST (keyboard-interactive)"
@@ -12059,15 +12059,15 @@ var require_Protocol = __commonJS({
         if (this._server)
           throw new Error("Client-only method called in server mode");
         const userLen = Buffer.byteLength(username);
-        let p2 = this._packetRW.write.allocStart;
+        let p = this._packetRW.write.allocStart;
         const packet = this._packetRW.write.alloc(1 + 4 + userLen + 4 + 14 + 4 + 4);
-        packet[p2] = MESSAGE.USERAUTH_REQUEST;
-        writeUInt32BE(packet, userLen, ++p2);
-        packet.utf8Write(username, p2 += 4, userLen);
-        writeUInt32BE(packet, 14, p2 += userLen);
-        packet.utf8Write("ssh-connection", p2 += 4, 14);
-        writeUInt32BE(packet, 4, p2 += 14);
-        packet.utf8Write("none", p2 += 4, 4);
+        packet[p] = MESSAGE.USERAUTH_REQUEST;
+        writeUInt32BE(packet, userLen, ++p);
+        packet.utf8Write(username, p += 4, userLen);
+        writeUInt32BE(packet, 14, p += userLen);
+        packet.utf8Write("ssh-connection", p += 4, 14);
+        writeUInt32BE(packet, 4, p += 14);
+        packet.utf8Write("none", p += 4, 4);
         this._authsQueue.push("none");
         this._debug && this._debug("Outbound: Sending USERAUTH_REQUEST (none)");
         sendPacket(this, this._packetRW.write.finalize(packet));
@@ -12079,29 +12079,29 @@ var require_Protocol = __commonJS({
         let responseLens;
         if (responses) {
           responseLens = new Array(responses.length);
-          for (let i = 0; i < responses.length; ++i) {
-            const len = Buffer.byteLength(responses[i]);
-            responseLens[i] = len;
+          for (let i2 = 0; i2 < responses.length; ++i2) {
+            const len = Buffer.byteLength(responses[i2]);
+            responseLens[i2] = len;
             responsesTotalLen += 4 + len;
           }
         }
-        let p2 = this._packetRW.write.allocStart;
+        let p = this._packetRW.write.allocStart;
         const packet = this._packetRW.write.alloc(1 + 4 + responsesTotalLen);
-        packet[p2] = MESSAGE.USERAUTH_INFO_RESPONSE;
+        packet[p] = MESSAGE.USERAUTH_INFO_RESPONSE;
         if (responses) {
-          writeUInt32BE(packet, responses.length, ++p2);
-          p2 += 4;
-          for (let i = 0; i < responses.length; ++i) {
-            const len = responseLens[i];
-            writeUInt32BE(packet, len, p2);
-            p2 += 4;
+          writeUInt32BE(packet, responses.length, ++p);
+          p += 4;
+          for (let i2 = 0; i2 < responses.length; ++i2) {
+            const len = responseLens[i2];
+            writeUInt32BE(packet, len, p);
+            p += 4;
             if (len) {
-              packet.utf8Write(responses[i], p2, len);
-              p2 += len;
+              packet.utf8Write(responses[i2], p, len);
+              p += len;
             }
           }
         } else {
-          writeUInt32BE(packet, 0, ++p2);
+          writeUInt32BE(packet, 0, ++p);
         }
         this._debug && this._debug("Outbound: Sending USERAUTH_INFO_RESPONSE");
         sendPacket(this, this._packetRW.write.finalize(packet));
@@ -12112,15 +12112,15 @@ var require_Protocol = __commonJS({
         if (this._server)
           throw new Error("Client-only method called in server mode");
         const addrLen = Buffer.byteLength(bindAddr);
-        let p2 = this._packetRW.write.allocStart;
+        let p = this._packetRW.write.allocStart;
         const packet = this._packetRW.write.alloc(1 + 4 + 13 + 1 + 4 + addrLen + 4);
-        packet[p2] = MESSAGE.GLOBAL_REQUEST;
-        writeUInt32BE(packet, 13, ++p2);
-        packet.utf8Write("tcpip-forward", p2 += 4, 13);
-        packet[p2 += 13] = wantReply === void 0 || wantReply === true ? 1 : 0;
-        writeUInt32BE(packet, addrLen, ++p2);
-        packet.utf8Write(bindAddr, p2 += 4, addrLen);
-        writeUInt32BE(packet, bindPort, p2 += addrLen);
+        packet[p] = MESSAGE.GLOBAL_REQUEST;
+        writeUInt32BE(packet, 13, ++p);
+        packet.utf8Write("tcpip-forward", p += 4, 13);
+        packet[p += 13] = wantReply === void 0 || wantReply === true ? 1 : 0;
+        writeUInt32BE(packet, addrLen, ++p);
+        packet.utf8Write(bindAddr, p += 4, addrLen);
+        writeUInt32BE(packet, bindPort, p += addrLen);
         this._debug && this._debug("Outbound: Sending GLOBAL_REQUEST (tcpip-forward)");
         sendPacket(this, this._packetRW.write.finalize(packet));
       }
@@ -12128,15 +12128,15 @@ var require_Protocol = __commonJS({
         if (this._server)
           throw new Error("Client-only method called in server mode");
         const addrLen = Buffer.byteLength(bindAddr);
-        let p2 = this._packetRW.write.allocStart;
+        let p = this._packetRW.write.allocStart;
         const packet = this._packetRW.write.alloc(1 + 4 + 20 + 1 + 4 + addrLen + 4);
-        packet[p2] = MESSAGE.GLOBAL_REQUEST;
-        writeUInt32BE(packet, 20, ++p2);
-        packet.utf8Write("cancel-tcpip-forward", p2 += 4, 20);
-        packet[p2 += 20] = wantReply === void 0 || wantReply === true ? 1 : 0;
-        writeUInt32BE(packet, addrLen, ++p2);
-        packet.utf8Write(bindAddr, p2 += 4, addrLen);
-        writeUInt32BE(packet, bindPort, p2 += addrLen);
+        packet[p] = MESSAGE.GLOBAL_REQUEST;
+        writeUInt32BE(packet, 20, ++p);
+        packet.utf8Write("cancel-tcpip-forward", p += 4, 20);
+        packet[p += 20] = wantReply === void 0 || wantReply === true ? 1 : 0;
+        writeUInt32BE(packet, addrLen, ++p);
+        packet.utf8Write(bindAddr, p += 4, addrLen);
+        writeUInt32BE(packet, bindPort, p += addrLen);
         this._debug && this._debug("Outbound: Sending GLOBAL_REQUEST (cancel-tcpip-forward)");
         sendPacket(this, this._packetRW.write.finalize(packet));
       }
@@ -12144,16 +12144,16 @@ var require_Protocol = __commonJS({
         if (this._server)
           throw new Error("Client-only method called in server mode");
         const socketPathLen = Buffer.byteLength(socketPath);
-        let p2 = this._packetRW.write.allocStart;
+        let p = this._packetRW.write.allocStart;
         const packet = this._packetRW.write.alloc(
           1 + 4 + 31 + 1 + 4 + socketPathLen
         );
-        packet[p2] = MESSAGE.GLOBAL_REQUEST;
-        writeUInt32BE(packet, 31, ++p2);
-        packet.utf8Write("streamlocal-forward@openssh.com", p2 += 4, 31);
-        packet[p2 += 31] = wantReply === void 0 || wantReply === true ? 1 : 0;
-        writeUInt32BE(packet, socketPathLen, ++p2);
-        packet.utf8Write(socketPath, p2 += 4, socketPathLen);
+        packet[p] = MESSAGE.GLOBAL_REQUEST;
+        writeUInt32BE(packet, 31, ++p);
+        packet.utf8Write("streamlocal-forward@openssh.com", p += 4, 31);
+        packet[p += 31] = wantReply === void 0 || wantReply === true ? 1 : 0;
+        writeUInt32BE(packet, socketPathLen, ++p);
+        packet.utf8Write(socketPath, p += 4, socketPathLen);
         this._debug && this._debug(
           "Outbound: Sending GLOBAL_REQUEST (streamlocal-forward@openssh.com)"
         );
@@ -12163,16 +12163,16 @@ var require_Protocol = __commonJS({
         if (this._server)
           throw new Error("Client-only method called in server mode");
         const socketPathLen = Buffer.byteLength(socketPath);
-        let p2 = this._packetRW.write.allocStart;
+        let p = this._packetRW.write.allocStart;
         const packet = this._packetRW.write.alloc(
           1 + 4 + 38 + 1 + 4 + socketPathLen
         );
-        packet[p2] = MESSAGE.GLOBAL_REQUEST;
-        writeUInt32BE(packet, 38, ++p2);
-        packet.utf8Write("cancel-streamlocal-forward@openssh.com", p2 += 4, 38);
-        packet[p2 += 38] = wantReply === void 0 || wantReply === true ? 1 : 0;
-        writeUInt32BE(packet, socketPathLen, ++p2);
-        packet.utf8Write(socketPath, p2 += 4, socketPathLen);
+        packet[p] = MESSAGE.GLOBAL_REQUEST;
+        writeUInt32BE(packet, 38, ++p);
+        packet.utf8Write("cancel-streamlocal-forward@openssh.com", p += 4, 38);
+        packet[p += 38] = wantReply === void 0 || wantReply === true ? 1 : 0;
+        writeUInt32BE(packet, socketPathLen, ++p);
+        packet.utf8Write(socketPath, p += 4, socketPathLen);
         if (this._debug) {
           this._debug(
             "Outbound: Sending GLOBAL_REQUEST (cancel-streamlocal-forward@openssh.com)"
@@ -12185,22 +12185,22 @@ var require_Protocol = __commonJS({
           throw new Error("Client-only method called in server mode");
         const srcLen = Buffer.byteLength(cfg.srcIP);
         const dstLen = Buffer.byteLength(cfg.dstIP);
-        let p2 = this._packetRW.write.allocStart;
+        let p = this._packetRW.write.allocStart;
         const packet = this._packetRW.write.alloc(
           1 + 4 + 12 + 4 + 4 + 4 + 4 + srcLen + 4 + 4 + dstLen + 4
         );
-        packet[p2] = MESSAGE.CHANNEL_OPEN;
-        writeUInt32BE(packet, 12, ++p2);
-        packet.utf8Write("direct-tcpip", p2 += 4, 12);
-        writeUInt32BE(packet, chan, p2 += 12);
-        writeUInt32BE(packet, initWindow, p2 += 4);
-        writeUInt32BE(packet, maxPacket, p2 += 4);
-        writeUInt32BE(packet, dstLen, p2 += 4);
-        packet.utf8Write(cfg.dstIP, p2 += 4, dstLen);
-        writeUInt32BE(packet, cfg.dstPort, p2 += dstLen);
-        writeUInt32BE(packet, srcLen, p2 += 4);
-        packet.utf8Write(cfg.srcIP, p2 += 4, srcLen);
-        writeUInt32BE(packet, cfg.srcPort, p2 += srcLen);
+        packet[p] = MESSAGE.CHANNEL_OPEN;
+        writeUInt32BE(packet, 12, ++p);
+        packet.utf8Write("direct-tcpip", p += 4, 12);
+        writeUInt32BE(packet, chan, p += 12);
+        writeUInt32BE(packet, initWindow, p += 4);
+        writeUInt32BE(packet, maxPacket, p += 4);
+        writeUInt32BE(packet, dstLen, p += 4);
+        packet.utf8Write(cfg.dstIP, p += 4, dstLen);
+        writeUInt32BE(packet, cfg.dstPort, p += dstLen);
+        writeUInt32BE(packet, srcLen, p += 4);
+        packet.utf8Write(cfg.srcIP, p += 4, srcLen);
+        writeUInt32BE(packet, cfg.srcPort, p += srcLen);
         this._debug && this._debug(
           `Outbound: Sending CHANNEL_OPEN (r:${chan}, direct-tcpip)`
         );
@@ -12210,19 +12210,19 @@ var require_Protocol = __commonJS({
         if (this._server)
           throw new Error("Client-only method called in server mode");
         const pathLen = Buffer.byteLength(cfg.socketPath);
-        let p2 = this._packetRW.write.allocStart;
+        let p = this._packetRW.write.allocStart;
         const packet = this._packetRW.write.alloc(
           1 + 4 + 30 + 4 + 4 + 4 + 4 + pathLen + 4 + 4
         );
-        packet[p2] = MESSAGE.CHANNEL_OPEN;
-        writeUInt32BE(packet, 30, ++p2);
-        packet.utf8Write("direct-streamlocal@openssh.com", p2 += 4, 30);
-        writeUInt32BE(packet, chan, p2 += 30);
-        writeUInt32BE(packet, initWindow, p2 += 4);
-        writeUInt32BE(packet, maxPacket, p2 += 4);
-        writeUInt32BE(packet, pathLen, p2 += 4);
-        packet.utf8Write(cfg.socketPath, p2 += 4, pathLen);
-        bufferFill(packet, 0, p2 += pathLen, p2 + 8);
+        packet[p] = MESSAGE.CHANNEL_OPEN;
+        writeUInt32BE(packet, 30, ++p);
+        packet.utf8Write("direct-streamlocal@openssh.com", p += 4, 30);
+        writeUInt32BE(packet, chan, p += 30);
+        writeUInt32BE(packet, initWindow, p += 4);
+        writeUInt32BE(packet, maxPacket, p += 4);
+        writeUInt32BE(packet, pathLen, p += 4);
+        packet.utf8Write(cfg.socketPath, p += 4, pathLen);
+        bufferFill(packet, 0, p += pathLen, p + 8);
         if (this._debug) {
           this._debug(
             `Outbound: Sending CHANNEL_OPEN (r:${chan}, direct-streamlocal@openssh.com)`
@@ -12233,12 +12233,12 @@ var require_Protocol = __commonJS({
       openssh_noMoreSessions(wantReply) {
         if (this._server)
           throw new Error("Client-only method called in server mode");
-        let p2 = this._packetRW.write.allocStart;
+        let p = this._packetRW.write.allocStart;
         const packet = this._packetRW.write.alloc(1 + 4 + 28 + 1);
-        packet[p2] = MESSAGE.GLOBAL_REQUEST;
-        writeUInt32BE(packet, 28, ++p2);
-        packet.utf8Write("no-more-sessions@openssh.com", p2 += 4, 28);
-        packet[p2 += 28] = wantReply === void 0 || wantReply === true ? 1 : 0;
+        packet[p] = MESSAGE.GLOBAL_REQUEST;
+        writeUInt32BE(packet, 28, ++p);
+        packet.utf8Write("no-more-sessions@openssh.com", p += 4, 28);
+        packet[p += 28] = wantReply === void 0 || wantReply === true ? 1 : 0;
         this._debug && this._debug(
           "Outbound: Sending GLOBAL_REQUEST (no-more-sessions@openssh.com)"
         );
@@ -12247,33 +12247,33 @@ var require_Protocol = __commonJS({
       session(chan, initWindow, maxPacket) {
         if (this._server)
           throw new Error("Client-only method called in server mode");
-        let p2 = this._packetRW.write.allocStart;
+        let p = this._packetRW.write.allocStart;
         const packet = this._packetRW.write.alloc(1 + 4 + 7 + 4 + 4 + 4);
-        packet[p2] = MESSAGE.CHANNEL_OPEN;
-        writeUInt32BE(packet, 7, ++p2);
-        packet.utf8Write("session", p2 += 4, 7);
-        writeUInt32BE(packet, chan, p2 += 7);
-        writeUInt32BE(packet, initWindow, p2 += 4);
-        writeUInt32BE(packet, maxPacket, p2 += 4);
+        packet[p] = MESSAGE.CHANNEL_OPEN;
+        writeUInt32BE(packet, 7, ++p);
+        packet.utf8Write("session", p += 4, 7);
+        writeUInt32BE(packet, chan, p += 7);
+        writeUInt32BE(packet, initWindow, p += 4);
+        writeUInt32BE(packet, maxPacket, p += 4);
         this._debug && this._debug(`Outbound: Sending CHANNEL_OPEN (r:${chan}, session)`);
         sendPacket(this, this._packetRW.write.finalize(packet));
       }
       windowChange(chan, rows, cols, height, width) {
         if (this._server)
           throw new Error("Client-only method called in server mode");
-        let p2 = this._packetRW.write.allocStart;
+        let p = this._packetRW.write.allocStart;
         const packet = this._packetRW.write.alloc(
           1 + 4 + 4 + 13 + 1 + 4 + 4 + 4 + 4
         );
-        packet[p2] = MESSAGE.CHANNEL_REQUEST;
-        writeUInt32BE(packet, chan, ++p2);
-        writeUInt32BE(packet, 13, p2 += 4);
-        packet.utf8Write("window-change", p2 += 4, 13);
-        packet[p2 += 13] = 0;
-        writeUInt32BE(packet, cols, ++p2);
-        writeUInt32BE(packet, rows, p2 += 4);
-        writeUInt32BE(packet, width, p2 += 4);
-        writeUInt32BE(packet, height, p2 += 4);
+        packet[p] = MESSAGE.CHANNEL_REQUEST;
+        writeUInt32BE(packet, chan, ++p);
+        writeUInt32BE(packet, 13, p += 4);
+        packet.utf8Write("window-change", p += 4, 13);
+        packet[p += 13] = 0;
+        writeUInt32BE(packet, cols, ++p);
+        writeUInt32BE(packet, rows, p += 4);
+        writeUInt32BE(packet, width, p += 4);
+        writeUInt32BE(packet, height, p += 4);
         this._debug && this._debug(
           `Outbound: Sending CHANNEL_REQUEST (r:${chan}, window-change)`
         );
@@ -12291,28 +12291,28 @@ var require_Protocol = __commonJS({
           modes = NO_TERMINAL_MODES_BUFFER;
         const termLen = term.length;
         const modesLen = modes.length;
-        let p2 = this._packetRW.write.allocStart;
+        let p = this._packetRW.write.allocStart;
         const packet = this._packetRW.write.alloc(
           1 + 4 + 4 + 7 + 1 + 4 + termLen + 4 + 4 + 4 + 4 + 4 + modesLen
         );
-        packet[p2] = MESSAGE.CHANNEL_REQUEST;
-        writeUInt32BE(packet, chan, ++p2);
-        writeUInt32BE(packet, 7, p2 += 4);
-        packet.utf8Write("pty-req", p2 += 4, 7);
-        packet[p2 += 7] = wantReply === void 0 || wantReply === true ? 1 : 0;
-        writeUInt32BE(packet, termLen, ++p2);
-        packet.utf8Write(term, p2 += 4, termLen);
-        writeUInt32BE(packet, cols, p2 += termLen);
-        writeUInt32BE(packet, rows, p2 += 4);
-        writeUInt32BE(packet, width, p2 += 4);
-        writeUInt32BE(packet, height, p2 += 4);
-        writeUInt32BE(packet, modesLen, p2 += 4);
-        p2 += 4;
+        packet[p] = MESSAGE.CHANNEL_REQUEST;
+        writeUInt32BE(packet, chan, ++p);
+        writeUInt32BE(packet, 7, p += 4);
+        packet.utf8Write("pty-req", p += 4, 7);
+        packet[p += 7] = wantReply === void 0 || wantReply === true ? 1 : 0;
+        writeUInt32BE(packet, termLen, ++p);
+        packet.utf8Write(term, p += 4, termLen);
+        writeUInt32BE(packet, cols, p += termLen);
+        writeUInt32BE(packet, rows, p += 4);
+        writeUInt32BE(packet, width, p += 4);
+        writeUInt32BE(packet, height, p += 4);
+        writeUInt32BE(packet, modesLen, p += 4);
+        p += 4;
         if (Array.isArray(modes)) {
-          for (let i = 0; i < modesLen; ++i)
-            packet[p2++] = modes[i];
+          for (let i2 = 0; i2 < modesLen; ++i2)
+            packet[p++] = modes[i2];
         } else if (Buffer.isBuffer(modes)) {
-          packet.set(modes, p2);
+          packet.set(modes, p);
         }
         this._debug && this._debug(`Outbound: Sending CHANNEL_REQUEST (r:${chan}, pty-req)`);
         sendPacket(this, this._packetRW.write.finalize(packet));
@@ -12320,13 +12320,13 @@ var require_Protocol = __commonJS({
       shell(chan, wantReply) {
         if (this._server)
           throw new Error("Client-only method called in server mode");
-        let p2 = this._packetRW.write.allocStart;
+        let p = this._packetRW.write.allocStart;
         const packet = this._packetRW.write.alloc(1 + 4 + 4 + 5 + 1);
-        packet[p2] = MESSAGE.CHANNEL_REQUEST;
-        writeUInt32BE(packet, chan, ++p2);
-        writeUInt32BE(packet, 5, p2 += 4);
-        packet.utf8Write("shell", p2 += 4, 5);
-        packet[p2 += 5] = wantReply === void 0 || wantReply === true ? 1 : 0;
+        packet[p] = MESSAGE.CHANNEL_REQUEST;
+        writeUInt32BE(packet, chan, ++p);
+        writeUInt32BE(packet, 5, p += 4);
+        packet.utf8Write("shell", p += 4, 5);
+        packet[p += 5] = wantReply === void 0 || wantReply === true ? 1 : 0;
         this._debug && this._debug(`Outbound: Sending CHANNEL_REQUEST (r:${chan}, shell)`);
         sendPacket(this, this._packetRW.write.finalize(packet));
       }
@@ -12335,18 +12335,18 @@ var require_Protocol = __commonJS({
           throw new Error("Client-only method called in server mode");
         const isBuf = Buffer.isBuffer(cmd);
         const cmdLen = isBuf ? cmd.length : Buffer.byteLength(cmd);
-        let p2 = this._packetRW.write.allocStart;
+        let p = this._packetRW.write.allocStart;
         const packet = this._packetRW.write.alloc(1 + 4 + 4 + 4 + 1 + 4 + cmdLen);
-        packet[p2] = MESSAGE.CHANNEL_REQUEST;
-        writeUInt32BE(packet, chan, ++p2);
-        writeUInt32BE(packet, 4, p2 += 4);
-        packet.utf8Write("exec", p2 += 4, 4);
-        packet[p2 += 4] = wantReply === void 0 || wantReply === true ? 1 : 0;
-        writeUInt32BE(packet, cmdLen, ++p2);
+        packet[p] = MESSAGE.CHANNEL_REQUEST;
+        writeUInt32BE(packet, chan, ++p);
+        writeUInt32BE(packet, 4, p += 4);
+        packet.utf8Write("exec", p += 4, 4);
+        packet[p += 4] = wantReply === void 0 || wantReply === true ? 1 : 0;
+        writeUInt32BE(packet, cmdLen, ++p);
         if (isBuf)
-          packet.set(cmd, p2 += 4);
+          packet.set(cmd, p += 4);
         else
-          packet.utf8Write(cmd, p2 += 4, cmdLen);
+          packet.utf8Write(cmd, p += 4, cmdLen);
         this._debug && this._debug(
           `Outbound: Sending CHANNEL_REQUEST (r:${chan}, exec: ${cmd})`
         );
@@ -12362,17 +12362,17 @@ var require_Protocol = __commonJS({
         if (SIGNALS[signal] !== 1)
           throw new Error(`Invalid signal: ${origSignal}`);
         const signalLen = signal.length;
-        let p2 = this._packetRW.write.allocStart;
+        let p = this._packetRW.write.allocStart;
         const packet = this._packetRW.write.alloc(
           1 + 4 + 4 + 6 + 1 + 4 + signalLen
         );
-        packet[p2] = MESSAGE.CHANNEL_REQUEST;
-        writeUInt32BE(packet, chan, ++p2);
-        writeUInt32BE(packet, 6, p2 += 4);
-        packet.utf8Write("signal", p2 += 4, 6);
-        packet[p2 += 6] = 0;
-        writeUInt32BE(packet, signalLen, ++p2);
-        packet.utf8Write(signal, p2 += 4, signalLen);
+        packet[p] = MESSAGE.CHANNEL_REQUEST;
+        writeUInt32BE(packet, chan, ++p);
+        writeUInt32BE(packet, 6, p += 4);
+        packet.utf8Write("signal", p += 4, 6);
+        packet[p += 6] = 0;
+        writeUInt32BE(packet, signalLen, ++p);
+        packet.utf8Write(signal, p += 4, signalLen);
         this._debug && this._debug(
           `Outbound: Sending CHANNEL_REQUEST (r:${chan}, signal: ${signal})`
         );
@@ -12384,22 +12384,22 @@ var require_Protocol = __commonJS({
         const keyLen = Buffer.byteLength(key);
         const isBuf = Buffer.isBuffer(val);
         const valLen = isBuf ? val.length : Buffer.byteLength(val);
-        let p2 = this._packetRW.write.allocStart;
+        let p = this._packetRW.write.allocStart;
         const packet = this._packetRW.write.alloc(
           1 + 4 + 4 + 3 + 1 + 4 + keyLen + 4 + valLen
         );
-        packet[p2] = MESSAGE.CHANNEL_REQUEST;
-        writeUInt32BE(packet, chan, ++p2);
-        writeUInt32BE(packet, 3, p2 += 4);
-        packet.utf8Write("env", p2 += 4, 3);
-        packet[p2 += 3] = wantReply === void 0 || wantReply === true ? 1 : 0;
-        writeUInt32BE(packet, keyLen, ++p2);
-        packet.utf8Write(key, p2 += 4, keyLen);
-        writeUInt32BE(packet, valLen, p2 += keyLen);
+        packet[p] = MESSAGE.CHANNEL_REQUEST;
+        writeUInt32BE(packet, chan, ++p);
+        writeUInt32BE(packet, 3, p += 4);
+        packet.utf8Write("env", p += 4, 3);
+        packet[p += 3] = wantReply === void 0 || wantReply === true ? 1 : 0;
+        writeUInt32BE(packet, keyLen, ++p);
+        packet.utf8Write(key, p += 4, keyLen);
+        writeUInt32BE(packet, valLen, p += keyLen);
         if (isBuf)
-          packet.set(val, p2 += 4);
+          packet.set(val, p += 4);
         else
-          packet.utf8Write(val, p2 += 4, valLen);
+          packet.utf8Write(val, p += 4, valLen);
         this._debug && this._debug(
           `Outbound: Sending CHANNEL_REQUEST (r:${chan}, env: ${key}=${val})`
         );
@@ -12414,27 +12414,27 @@ var require_Protocol = __commonJS({
         const protoLen = isBufProto ? protocol.length : Buffer.byteLength(protocol);
         const isBufCookie = Buffer.isBuffer(cookie);
         const cookieLen = isBufCookie ? cookie.length : Buffer.byteLength(cookie);
-        let p2 = this._packetRW.write.allocStart;
+        let p = this._packetRW.write.allocStart;
         const packet = this._packetRW.write.alloc(
           1 + 4 + 4 + 7 + 1 + 1 + 4 + protoLen + 4 + cookieLen + 4
         );
-        packet[p2] = MESSAGE.CHANNEL_REQUEST;
-        writeUInt32BE(packet, chan, ++p2);
-        writeUInt32BE(packet, 7, p2 += 4);
-        packet.utf8Write("x11-req", p2 += 4, 7);
-        packet[p2 += 7] = wantReply === void 0 || wantReply === true ? 1 : 0;
-        packet[++p2] = cfg.single ? 1 : 0;
-        writeUInt32BE(packet, protoLen, ++p2);
+        packet[p] = MESSAGE.CHANNEL_REQUEST;
+        writeUInt32BE(packet, chan, ++p);
+        writeUInt32BE(packet, 7, p += 4);
+        packet.utf8Write("x11-req", p += 4, 7);
+        packet[p += 7] = wantReply === void 0 || wantReply === true ? 1 : 0;
+        packet[++p] = cfg.single ? 1 : 0;
+        writeUInt32BE(packet, protoLen, ++p);
         if (isBufProto)
-          packet.set(protocol, p2 += 4);
+          packet.set(protocol, p += 4);
         else
-          packet.utf8Write(protocol, p2 += 4, protoLen);
-        writeUInt32BE(packet, cookieLen, p2 += protoLen);
+          packet.utf8Write(protocol, p += 4, protoLen);
+        writeUInt32BE(packet, cookieLen, p += protoLen);
         if (isBufCookie)
-          packet.set(cookie, p2 += 4);
+          packet.set(cookie, p += 4);
         else
-          packet.latin1Write(cookie, p2 += 4, cookieLen);
-        writeUInt32BE(packet, cfg.screen || 0, p2 += cookieLen);
+          packet.latin1Write(cookie, p += 4, cookieLen);
+        writeUInt32BE(packet, cfg.screen || 0, p += cookieLen);
         this._debug && this._debug(`Outbound: Sending CHANNEL_REQUEST (r:${chan}, x11-req)`);
         sendPacket(this, this._packetRW.write.finalize(packet));
       }
@@ -12442,15 +12442,15 @@ var require_Protocol = __commonJS({
         if (this._server)
           throw new Error("Client-only method called in server mode");
         const nameLen = Buffer.byteLength(name);
-        let p2 = this._packetRW.write.allocStart;
+        let p = this._packetRW.write.allocStart;
         const packet = this._packetRW.write.alloc(1 + 4 + 4 + 9 + 1 + 4 + nameLen);
-        packet[p2] = MESSAGE.CHANNEL_REQUEST;
-        writeUInt32BE(packet, chan, ++p2);
-        writeUInt32BE(packet, 9, p2 += 4);
-        packet.utf8Write("subsystem", p2 += 4, 9);
-        packet[p2 += 9] = wantReply === void 0 || wantReply === true ? 1 : 0;
-        writeUInt32BE(packet, nameLen, ++p2);
-        packet.utf8Write(name, p2 += 4, nameLen);
+        packet[p] = MESSAGE.CHANNEL_REQUEST;
+        writeUInt32BE(packet, chan, ++p);
+        writeUInt32BE(packet, 9, p += 4);
+        packet.utf8Write("subsystem", p += 4, 9);
+        packet[p += 9] = wantReply === void 0 || wantReply === true ? 1 : 0;
+        writeUInt32BE(packet, nameLen, ++p);
+        packet.utf8Write(name, p += 4, nameLen);
         this._debug && this._debug(
           `Outbound: Sending CHANNEL_REQUEST (r:${chan}, subsystem: ${name})`
         );
@@ -12459,13 +12459,13 @@ var require_Protocol = __commonJS({
       openssh_agentForward(chan, wantReply) {
         if (this._server)
           throw new Error("Client-only method called in server mode");
-        let p2 = this._packetRW.write.allocStart;
+        let p = this._packetRW.write.allocStart;
         const packet = this._packetRW.write.alloc(1 + 4 + 4 + 26 + 1);
-        packet[p2] = MESSAGE.CHANNEL_REQUEST;
-        writeUInt32BE(packet, chan, ++p2);
-        writeUInt32BE(packet, 26, p2 += 4);
-        packet.utf8Write("auth-agent-req@openssh.com", p2 += 4, 26);
-        packet[p2 += 26] = wantReply === void 0 || wantReply === true ? 1 : 0;
+        packet[p] = MESSAGE.CHANNEL_REQUEST;
+        writeUInt32BE(packet, chan, ++p);
+        writeUInt32BE(packet, 26, p += 4);
+        packet.utf8Write("auth-agent-req@openssh.com", p += 4, 26);
+        packet[p += 26] = wantReply === void 0 || wantReply === true ? 1 : 0;
         if (this._debug) {
           this._debug(
             `Outbound: Sending CHANNEL_REQUEST (r:${chan}, auth-agent-req@openssh.com)`
@@ -12483,17 +12483,17 @@ var require_Protocol = __commonJS({
           keysTotal += 4 + publicKey.length;
           publicKeys.push(publicKey);
         }
-        let p2 = this._packetRW.write.allocStart;
+        let p = this._packetRW.write.allocStart;
         const packet = this._packetRW.write.alloc(1 + 4 + 29 + 1 + keysTotal);
-        packet[p2] = MESSAGE.GLOBAL_REQUEST;
-        writeUInt32BE(packet, 29, ++p2);
-        packet.utf8Write("hostkeys-prove-00@openssh.com", p2 += 4, 29);
-        packet[p2 += 29] = 1;
-        ++p2;
+        packet[p] = MESSAGE.GLOBAL_REQUEST;
+        writeUInt32BE(packet, 29, ++p);
+        packet.utf8Write("hostkeys-prove-00@openssh.com", p += 4, 29);
+        packet[p += 29] = 1;
+        ++p;
         for (const buf of publicKeys) {
-          writeUInt32BE(packet, buf.length, p2);
-          bufferCopy(buf, packet, 0, buf.length, p2 += 4);
-          p2 += buf.length;
+          writeUInt32BE(packet, buf.length, p);
+          bufferCopy(buf, packet, 0, buf.length, p += 4);
+          p += buf.length;
         }
         if (this._debug) {
           this._debug(
@@ -12511,23 +12511,23 @@ var require_Protocol = __commonJS({
         if (!this._server)
           throw new Error("Server-only method called in client mode");
         const svcNameLen = Buffer.byteLength(svcName);
-        let p2 = this._packetRW.write.allocStart;
+        let p = this._packetRW.write.allocStart;
         const packet = this._packetRW.write.alloc(1 + 4 + svcNameLen);
-        packet[p2] = MESSAGE.SERVICE_ACCEPT;
-        writeUInt32BE(packet, svcNameLen, ++p2);
-        packet.utf8Write(svcName, p2 += 4, svcNameLen);
+        packet[p] = MESSAGE.SERVICE_ACCEPT;
+        writeUInt32BE(packet, svcNameLen, ++p);
+        packet.utf8Write(svcName, p += 4, svcNameLen);
         this._debug && this._debug(`Outbound: Sending SERVICE_ACCEPT (${svcName})`);
         sendPacket(this, this._packetRW.write.finalize(packet));
         if (this._server && this._banner && svcName === "ssh-userauth") {
           const banner = this._banner;
           this._banner = void 0;
           const bannerLen = Buffer.byteLength(banner);
-          p2 = this._packetRW.write.allocStart;
+          p = this._packetRW.write.allocStart;
           const packet2 = this._packetRW.write.alloc(1 + 4 + bannerLen + 4);
-          packet2[p2] = MESSAGE.USERAUTH_BANNER;
-          writeUInt32BE(packet2, bannerLen, ++p2);
-          packet2.utf8Write(banner, p2 += 4, bannerLen);
-          writeUInt32BE(packet2, 0, p2 += bannerLen);
+          packet2[p] = MESSAGE.USERAUTH_BANNER;
+          writeUInt32BE(packet2, bannerLen, ++p);
+          packet2.utf8Write(banner, p += 4, bannerLen);
+          writeUInt32BE(packet2, 0, p += bannerLen);
           this._debug && this._debug("Outbound: Sending USERAUTH_BANNER");
           sendPacket(this, this._packetRW.write.finalize(packet2));
         }
@@ -12538,22 +12538,22 @@ var require_Protocol = __commonJS({
           throw new Error("Server-only method called in client mode");
         const boundAddrLen = Buffer.byteLength(cfg.boundAddr);
         const remoteAddrLen = Buffer.byteLength(cfg.remoteAddr);
-        let p2 = this._packetRW.write.allocStart;
+        let p = this._packetRW.write.allocStart;
         const packet = this._packetRW.write.alloc(
           1 + 4 + 15 + 4 + 4 + 4 + 4 + boundAddrLen + 4 + 4 + remoteAddrLen + 4
         );
-        packet[p2] = MESSAGE.CHANNEL_OPEN;
-        writeUInt32BE(packet, 15, ++p2);
-        packet.utf8Write("forwarded-tcpip", p2 += 4, 15);
-        writeUInt32BE(packet, chan, p2 += 15);
-        writeUInt32BE(packet, initWindow, p2 += 4);
-        writeUInt32BE(packet, maxPacket, p2 += 4);
-        writeUInt32BE(packet, boundAddrLen, p2 += 4);
-        packet.utf8Write(cfg.boundAddr, p2 += 4, boundAddrLen);
-        writeUInt32BE(packet, cfg.boundPort, p2 += boundAddrLen);
-        writeUInt32BE(packet, remoteAddrLen, p2 += 4);
-        packet.utf8Write(cfg.remoteAddr, p2 += 4, remoteAddrLen);
-        writeUInt32BE(packet, cfg.remotePort, p2 += remoteAddrLen);
+        packet[p] = MESSAGE.CHANNEL_OPEN;
+        writeUInt32BE(packet, 15, ++p);
+        packet.utf8Write("forwarded-tcpip", p += 4, 15);
+        writeUInt32BE(packet, chan, p += 15);
+        writeUInt32BE(packet, initWindow, p += 4);
+        writeUInt32BE(packet, maxPacket, p += 4);
+        writeUInt32BE(packet, boundAddrLen, p += 4);
+        packet.utf8Write(cfg.boundAddr, p += 4, boundAddrLen);
+        writeUInt32BE(packet, cfg.boundPort, p += boundAddrLen);
+        writeUInt32BE(packet, remoteAddrLen, p += 4);
+        packet.utf8Write(cfg.remoteAddr, p += 4, remoteAddrLen);
+        writeUInt32BE(packet, cfg.remotePort, p += remoteAddrLen);
         this._debug && this._debug(
           `Outbound: Sending CHANNEL_OPEN (r:${chan}, forwarded-tcpip)`
         );
@@ -12563,19 +12563,19 @@ var require_Protocol = __commonJS({
         if (!this._server)
           throw new Error("Server-only method called in client mode");
         const addrLen = Buffer.byteLength(cfg.originAddr);
-        let p2 = this._packetRW.write.allocStart;
+        let p = this._packetRW.write.allocStart;
         const packet = this._packetRW.write.alloc(
           1 + 4 + 3 + 4 + 4 + 4 + 4 + addrLen + 4
         );
-        packet[p2] = MESSAGE.CHANNEL_OPEN;
-        writeUInt32BE(packet, 3, ++p2);
-        packet.utf8Write("x11", p2 += 4, 3);
-        writeUInt32BE(packet, chan, p2 += 3);
-        writeUInt32BE(packet, initWindow, p2 += 4);
-        writeUInt32BE(packet, maxPacket, p2 += 4);
-        writeUInt32BE(packet, addrLen, p2 += 4);
-        packet.utf8Write(cfg.originAddr, p2 += 4, addrLen);
-        writeUInt32BE(packet, cfg.originPort, p2 += addrLen);
+        packet[p] = MESSAGE.CHANNEL_OPEN;
+        writeUInt32BE(packet, 3, ++p);
+        packet.utf8Write("x11", p += 4, 3);
+        writeUInt32BE(packet, chan, p += 3);
+        writeUInt32BE(packet, initWindow, p += 4);
+        writeUInt32BE(packet, maxPacket, p += 4);
+        writeUInt32BE(packet, addrLen, p += 4);
+        packet.utf8Write(cfg.originAddr, p += 4, addrLen);
+        writeUInt32BE(packet, cfg.originPort, p += addrLen);
         this._debug && this._debug(
           `Outbound: Sending CHANNEL_OPEN (r:${chan}, x11)`
         );
@@ -12584,14 +12584,14 @@ var require_Protocol = __commonJS({
       openssh_authAgent(chan, initWindow, maxPacket) {
         if (!this._server)
           throw new Error("Server-only method called in client mode");
-        let p2 = this._packetRW.write.allocStart;
+        let p = this._packetRW.write.allocStart;
         const packet = this._packetRW.write.alloc(1 + 4 + 22 + 4 + 4 + 4);
-        packet[p2] = MESSAGE.CHANNEL_OPEN;
-        writeUInt32BE(packet, 22, ++p2);
-        packet.utf8Write("auth-agent@openssh.com", p2 += 4, 22);
-        writeUInt32BE(packet, chan, p2 += 22);
-        writeUInt32BE(packet, initWindow, p2 += 4);
-        writeUInt32BE(packet, maxPacket, p2 += 4);
+        packet[p] = MESSAGE.CHANNEL_OPEN;
+        writeUInt32BE(packet, 22, ++p);
+        packet.utf8Write("auth-agent@openssh.com", p += 4, 22);
+        writeUInt32BE(packet, chan, p += 22);
+        writeUInt32BE(packet, initWindow, p += 4);
+        writeUInt32BE(packet, maxPacket, p += 4);
         this._debug && this._debug(
           `Outbound: Sending CHANNEL_OPEN (r:${chan}, auth-agent@openssh.com)`
         );
@@ -12601,19 +12601,19 @@ var require_Protocol = __commonJS({
         if (!this._server)
           throw new Error("Server-only method called in client mode");
         const pathLen = Buffer.byteLength(cfg.socketPath);
-        let p2 = this._packetRW.write.allocStart;
+        let p = this._packetRW.write.allocStart;
         const packet = this._packetRW.write.alloc(
           1 + 4 + 33 + 4 + 4 + 4 + 4 + pathLen + 4
         );
-        packet[p2] = MESSAGE.CHANNEL_OPEN;
-        writeUInt32BE(packet, 33, ++p2);
-        packet.utf8Write("forwarded-streamlocal@openssh.com", p2 += 4, 33);
-        writeUInt32BE(packet, chan, p2 += 33);
-        writeUInt32BE(packet, initWindow, p2 += 4);
-        writeUInt32BE(packet, maxPacket, p2 += 4);
-        writeUInt32BE(packet, pathLen, p2 += 4);
-        packet.utf8Write(cfg.socketPath, p2 += 4, pathLen);
-        writeUInt32BE(packet, 0, p2 += pathLen);
+        packet[p] = MESSAGE.CHANNEL_OPEN;
+        writeUInt32BE(packet, 33, ++p);
+        packet.utf8Write("forwarded-streamlocal@openssh.com", p += 4, 33);
+        writeUInt32BE(packet, chan, p += 33);
+        writeUInt32BE(packet, initWindow, p += 4);
+        writeUInt32BE(packet, maxPacket, p += 4);
+        writeUInt32BE(packet, pathLen, p += 4);
+        packet.utf8Write(cfg.socketPath, p += 4, pathLen);
+        writeUInt32BE(packet, 0, p += pathLen);
         if (this._debug) {
           this._debug(
             `Outbound: Sending CHANNEL_OPEN (r:${chan}, forwarded-streamlocal@openssh.com)`
@@ -12624,14 +12624,14 @@ var require_Protocol = __commonJS({
       exitStatus(chan, status) {
         if (!this._server)
           throw new Error("Server-only method called in client mode");
-        let p2 = this._packetRW.write.allocStart;
+        let p = this._packetRW.write.allocStart;
         const packet = this._packetRW.write.alloc(1 + 4 + 4 + 11 + 1 + 4);
-        packet[p2] = MESSAGE.CHANNEL_REQUEST;
-        writeUInt32BE(packet, chan, ++p2);
-        writeUInt32BE(packet, 11, p2 += 4);
-        packet.utf8Write("exit-status", p2 += 4, 11);
-        packet[p2 += 11] = 0;
-        writeUInt32BE(packet, status, ++p2);
+        packet[p] = MESSAGE.CHANNEL_REQUEST;
+        writeUInt32BE(packet, chan, ++p);
+        writeUInt32BE(packet, 11, p += 4);
+        packet.utf8Write("exit-status", p += 4, 11);
+        packet[p += 11] = 0;
+        writeUInt32BE(packet, status, ++p);
         this._debug && this._debug(
           `Outbound: Sending CHANNEL_REQUEST (r:${chan}, exit-status: ${status})`
         );
@@ -12650,25 +12650,25 @@ var require_Protocol = __commonJS({
           throw new Error(`Invalid signal: ${origSignal}`);
         const nameLen = Buffer.byteLength(signal);
         const msgLen = msg ? Buffer.byteLength(msg) : 0;
-        let p2 = this._packetRW.write.allocStart;
+        let p = this._packetRW.write.allocStart;
         const packet = this._packetRW.write.alloc(
           1 + 4 + 4 + 11 + 1 + 4 + nameLen + 1 + 4 + msgLen + 4
         );
-        packet[p2] = MESSAGE.CHANNEL_REQUEST;
-        writeUInt32BE(packet, chan, ++p2);
-        writeUInt32BE(packet, 11, p2 += 4);
-        packet.utf8Write("exit-signal", p2 += 4, 11);
-        packet[p2 += 11] = 0;
-        writeUInt32BE(packet, nameLen, ++p2);
-        packet.utf8Write(signal, p2 += 4, nameLen);
-        packet[p2 += nameLen] = coreDumped ? 1 : 0;
-        writeUInt32BE(packet, msgLen, ++p2);
-        p2 += 4;
+        packet[p] = MESSAGE.CHANNEL_REQUEST;
+        writeUInt32BE(packet, chan, ++p);
+        writeUInt32BE(packet, 11, p += 4);
+        packet.utf8Write("exit-signal", p += 4, 11);
+        packet[p += 11] = 0;
+        writeUInt32BE(packet, nameLen, ++p);
+        packet.utf8Write(signal, p += 4, nameLen);
+        packet[p += nameLen] = coreDumped ? 1 : 0;
+        writeUInt32BE(packet, msgLen, ++p);
+        p += 4;
         if (msgLen) {
-          packet.utf8Write(msg, p2, msgLen);
-          p2 += msgLen;
+          packet.utf8Write(msg, p, msgLen);
+          p += msgLen;
         }
-        writeUInt32BE(packet, 0, p2);
+        writeUInt32BE(packet, 0, p);
         this._debug && this._debug(
           `Outbound: Sending CHANNEL_REQUEST (r:${chan}, exit-signal: ${name})`
         );
@@ -12687,22 +12687,22 @@ var require_Protocol = __commonJS({
         }
         if (authMethods) {
           methods = [];
-          for (let i = 0; i < authMethods.length; ++i) {
-            if (authMethods[i].toLowerCase() === "none")
+          for (let i2 = 0; i2 < authMethods.length; ++i2) {
+            if (authMethods[i2].toLowerCase() === "none")
               continue;
-            methods.push(authMethods[i]);
+            methods.push(authMethods[i2]);
           }
           methods = methods.join(",");
         } else {
           methods = "";
         }
         const methodsLen = methods.length;
-        let p2 = this._packetRW.write.allocStart;
+        let p = this._packetRW.write.allocStart;
         const packet = this._packetRW.write.alloc(1 + 4 + methodsLen + 1);
-        packet[p2] = MESSAGE.USERAUTH_FAILURE;
-        writeUInt32BE(packet, methodsLen, ++p2);
-        packet.utf8Write(methods, p2 += 4, methodsLen);
-        packet[p2 += methodsLen] = isPartial === true ? 1 : 0;
+        packet[p] = MESSAGE.USERAUTH_FAILURE;
+        writeUInt32BE(packet, methodsLen, ++p);
+        packet.utf8Write(methods, p += 4, methodsLen);
+        packet[p += methodsLen] = isPartial === true ? 1 : 0;
         this._authsQueue.shift();
         this._debug && this._debug("Outbound: Sending USERAUTH_FAILURE");
         sendPacket(this, this._packetRW.write.finalize(packet));
@@ -12712,9 +12712,9 @@ var require_Protocol = __commonJS({
           throw new Error("Server-only method called in client mode");
         if (this._authsQueue.length === 0)
           throw new Error("No auth in progress");
-        const p2 = this._packetRW.write.allocStart;
+        const p = this._packetRW.write.allocStart;
         const packet = this._packetRW.write.alloc(1);
-        packet[p2] = MESSAGE.USERAUTH_SUCCESS;
+        packet[p] = MESSAGE.USERAUTH_SUCCESS;
         this._authsQueue.shift();
         this._authenticated = true;
         this._debug && this._debug("Outbound: Sending USERAUTH_SUCCESS");
@@ -12731,13 +12731,13 @@ var require_Protocol = __commonJS({
           throw new Error('"publickey" auth not in progress');
         const keyAlgoLen = Buffer.byteLength(keyAlgo);
         const keyLen = key.length;
-        let p2 = this._packetRW.write.allocStart;
+        let p = this._packetRW.write.allocStart;
         const packet = this._packetRW.write.alloc(1 + 4 + keyAlgoLen + 4 + keyLen);
-        packet[p2] = MESSAGE.USERAUTH_PK_OK;
-        writeUInt32BE(packet, keyAlgoLen, ++p2);
-        packet.utf8Write(keyAlgo, p2 += 4, keyAlgoLen);
-        writeUInt32BE(packet, keyLen, p2 += keyAlgoLen);
-        packet.set(key, p2 += 4);
+        packet[p] = MESSAGE.USERAUTH_PK_OK;
+        writeUInt32BE(packet, keyAlgoLen, ++p);
+        packet.utf8Write(keyAlgo, p += 4, keyAlgoLen);
+        writeUInt32BE(packet, keyLen, p += keyAlgoLen);
+        packet.set(key, p += 4);
         this._authsQueue.shift();
         this._debug && this._debug("Outbound: Sending USERAUTH_PK_OK");
         sendPacket(this, this._packetRW.write.finalize(packet));
@@ -12746,12 +12746,12 @@ var require_Protocol = __commonJS({
         if (!this._server)
           throw new Error("Server-only method called in client mode");
         const promptLen = Buffer.byteLength(prompt);
-        let p2 = this._packetRW.write.allocStart;
+        let p = this._packetRW.write.allocStart;
         const packet = this._packetRW.write.alloc(1 + 4 + promptLen + 4);
-        packet[p2] = MESSAGE.USERAUTH_PASSWD_CHANGEREQ;
-        writeUInt32BE(packet, promptLen, ++p2);
-        packet.utf8Write(prompt, p2 += 4, promptLen);
-        writeUInt32BE(packet, 0, p2 += promptLen);
+        packet[p] = MESSAGE.USERAUTH_PASSWD_CHANGEREQ;
+        writeUInt32BE(packet, promptLen, ++p);
+        packet.utf8Write(prompt, p += 4, promptLen);
+        writeUInt32BE(packet, 0, p += promptLen);
         this._debug && this._debug("Outbound: Sending USERAUTH_PASSWD_CHANGEREQ");
         sendPacket(this, this._packetRW.write.finalize(packet));
       }
@@ -12761,76 +12761,76 @@ var require_Protocol = __commonJS({
         let promptsLen = 0;
         const nameLen = name ? Buffer.byteLength(name) : 0;
         const instrLen = instructions ? Buffer.byteLength(instructions) : 0;
-        for (let i = 0; i < prompts.length; ++i)
-          promptsLen += 4 + Buffer.byteLength(prompts[i].prompt) + 1;
-        let p2 = this._packetRW.write.allocStart;
+        for (let i2 = 0; i2 < prompts.length; ++i2)
+          promptsLen += 4 + Buffer.byteLength(prompts[i2].prompt) + 1;
+        let p = this._packetRW.write.allocStart;
         const packet = this._packetRW.write.alloc(
           1 + 4 + nameLen + 4 + instrLen + 4 + 4 + promptsLen
         );
-        packet[p2] = MESSAGE.USERAUTH_INFO_REQUEST;
-        writeUInt32BE(packet, nameLen, ++p2);
-        p2 += 4;
+        packet[p] = MESSAGE.USERAUTH_INFO_REQUEST;
+        writeUInt32BE(packet, nameLen, ++p);
+        p += 4;
         if (name) {
-          packet.utf8Write(name, p2, nameLen);
-          p2 += nameLen;
+          packet.utf8Write(name, p, nameLen);
+          p += nameLen;
         }
-        writeUInt32BE(packet, instrLen, p2);
-        p2 += 4;
+        writeUInt32BE(packet, instrLen, p);
+        p += 4;
         if (instructions) {
-          packet.utf8Write(instructions, p2, instrLen);
-          p2 += instrLen;
+          packet.utf8Write(instructions, p, instrLen);
+          p += instrLen;
         }
-        writeUInt32BE(packet, 0, p2);
-        writeUInt32BE(packet, prompts.length, p2 += 4);
-        p2 += 4;
-        for (let i = 0; i < prompts.length; ++i) {
-          const prompt = prompts[i];
+        writeUInt32BE(packet, 0, p);
+        writeUInt32BE(packet, prompts.length, p += 4);
+        p += 4;
+        for (let i2 = 0; i2 < prompts.length; ++i2) {
+          const prompt = prompts[i2];
           const promptLen = Buffer.byteLength(prompt.prompt);
-          writeUInt32BE(packet, promptLen, p2);
-          p2 += 4;
+          writeUInt32BE(packet, promptLen, p);
+          p += 4;
           if (promptLen) {
-            packet.utf8Write(prompt.prompt, p2, promptLen);
-            p2 += promptLen;
+            packet.utf8Write(prompt.prompt, p, promptLen);
+            p += promptLen;
           }
-          packet[p2++] = prompt.echo ? 1 : 0;
+          packet[p++] = prompt.echo ? 1 : 0;
         }
         this._debug && this._debug("Outbound: Sending USERAUTH_INFO_REQUEST");
         sendPacket(this, this._packetRW.write.finalize(packet));
       }
     };
     var RE_IDENT = /^SSH-(2\.0|1\.99)-([^ ]+)(?: (.*))?$/;
-    function parseHeader(chunk, p2, len) {
+    function parseHeader(chunk, p, len) {
       let data;
       let chunkOffset;
       if (this._buffer) {
-        data = Buffer.allocUnsafe(this._buffer.length + (len - p2));
+        data = Buffer.allocUnsafe(this._buffer.length + (len - p));
         data.set(this._buffer, 0);
-        if (p2 === 0) {
+        if (p === 0) {
           data.set(chunk, this._buffer.length);
         } else {
           data.set(
             new Uint8Array(
               chunk.buffer,
-              chunk.byteOffset + p2,
-              len - p2
+              chunk.byteOffset + p,
+              len - p
             ),
             this._buffer.length
           );
         }
         chunkOffset = this._buffer.length;
-        p2 = 0;
+        p = 0;
       } else {
         data = chunk;
         chunkOffset = 0;
       }
-      const op = p2;
-      let start = p2;
-      let end = p2;
+      const op = p;
+      let start = p;
+      let end = p;
       let needNL = false;
       let lineLen = 0;
       let lines = 0;
-      for (; p2 < data.length; ++p2) {
-        const ch = data[p2];
+      for (; p < data.length; ++p) {
+        const ch = data[p];
         if (ch === 13) {
           needNL = true;
           continue;
@@ -12839,17 +12839,17 @@ var require_Protocol = __commonJS({
           if (end > start && end - start > 4 && data[start] === 83 && data[start + 1] === 83 && data[start + 2] === 72 && data[start + 3] === 45) {
             const full = data.latin1Slice(op, end + 1);
             const identRaw = start === op ? full : full.slice(start - op);
-            const m2 = RE_IDENT.exec(identRaw);
-            if (!m2)
+            const m = RE_IDENT.exec(identRaw);
+            if (!m)
               throw new Error("Invalid identification string");
             const header = {
               greeting: start === op ? "" : full.slice(0, start - op),
               identRaw,
               versions: {
-                protocol: m2[1],
-                software: m2[2]
+                protocol: m[1],
+                software: m[2]
               },
-              comments: m2[3]
+              comments: m[3]
             };
             this._remoteIdentRaw = Buffer.from(identRaw);
             this._debug && this._debug(`Remote ident: ${inspect(identRaw)}`);
@@ -12862,28 +12862,28 @@ var require_Protocol = __commonJS({
               return len;
             }
             kexinit(this);
-            return p2 + 1 - chunkOffset;
+            return p + 1 - chunkOffset;
           }
           if (this._server)
             throw new Error("Greetings from clients not permitted");
           if (++lines > MAX_LINES)
             throw new Error("Max greeting lines exceeded");
           needNL = false;
-          start = p2 + 1;
+          start = p + 1;
           lineLen = 0;
         } else if (needNL) {
           throw new Error("Invalid header: expected newline");
         } else if (++lineLen >= MAX_LINE_LEN) {
           throw new Error("Header line too long");
         }
-        end = p2;
+        end = p;
       }
       if (!this._buffer)
         this._buffer = bufferSlice(data, op);
-      return p2 - chunkOffset;
+      return p - chunkOffset;
     }
-    function parsePacket(chunk, p2, len) {
-      return this._decipher.decrypt(chunk, p2, len);
+    function parsePacket(chunk, p, len) {
+      return this._decipher.decrypt(chunk, p, len);
     }
     function onPayload(payload) {
       this._onPacket();
@@ -12924,8 +12924,8 @@ var require_Protocol = __commonJS({
       const keys = Object.keys(modes);
       const bytes = Buffer.allocUnsafe(5 * keys.length + 1);
       let b2 = 0;
-      for (let i = 0; i < keys.length; ++i) {
-        const key = keys[i];
+      for (let i2 = 0; i2 < keys.length; ++i2) {
+        const key = keys[i2];
         if (key === "TTY_OP_END")
           continue;
         const opcode = TERMINAL_MODE[key];
@@ -12950,14 +12950,14 @@ var require_Protocol = __commonJS({
       if (eddsaSupported)
         serverSigAlgs = `ssh-ed25519,${serverSigAlgs}`;
       const algsLen = Buffer.byteLength(serverSigAlgs);
-      let p2 = proto._packetRW.write.allocStart;
+      let p = proto._packetRW.write.allocStart;
       const packet = proto._packetRW.write.alloc(1 + 4 + 4 + 15 + 4 + algsLen);
-      packet[p2] = MESSAGE.EXT_INFO;
-      writeUInt32BE(packet, 1, ++p2);
-      writeUInt32BE(packet, 15, p2 += 4);
-      packet.utf8Write("server-sig-algs", p2 += 4, 15);
-      writeUInt32BE(packet, algsLen, p2 += 15);
-      packet.utf8Write(serverSigAlgs, p2 += 4, algsLen);
+      packet[p] = MESSAGE.EXT_INFO;
+      writeUInt32BE(packet, 1, ++p);
+      writeUInt32BE(packet, 15, p += 4);
+      packet.utf8Write("server-sig-algs", p += 4, 15);
+      writeUInt32BE(packet, algsLen, p += 15);
+      packet.utf8Write(serverSigAlgs, p += 4, algsLen);
       proto._debug && proto._debug("Outbound: Sending EXT_INFO");
       sendPacket(proto, proto._packetRW.write.finalize(packet));
     }
@@ -12973,18 +12973,18 @@ var require_node_fs_compat = __commonJS({
     var { inspect } = __require("util");
     function addNumericalSeparator(val) {
       let res = "";
-      let i = val.length;
+      let i2 = val.length;
       const start = val[0] === "-" ? 1 : 0;
-      for (; i >= start + 4; i -= 3)
-        res = `_${val.slice(i - 3, i)}${res}`;
-      return `${val.slice(0, i)}${res}`;
+      for (; i2 >= start + 4; i2 -= 3)
+        res = `_${val.slice(i2 - 3, i2)}${res}`;
+      return `${val.slice(0, i2)}${res}`;
     }
     function oneOf(expected, thing) {
       assert2(typeof thing === "string", "`thing` has to be of type string");
       if (Array.isArray(expected)) {
         const len = expected.length;
         assert2(len > 0, "At least one expected value needs to be specified");
-        expected = expected.map((i) => String(i));
+        expected = expected.map((i2) => String(i2));
         if (len > 2) {
           return `one of ${thing} ${expected.slice(0, len - 1).join(", ")}, or ` + expected[len - 1];
         } else if (len === 2) {
@@ -13067,11 +13067,11 @@ var require_SFTP = __commonJS({
   "node_modules/ssh2/lib/protocol/SFTP.js"(exports, module) {
     "use strict";
     var EventEmitter = __require("events");
-    var fs12 = __require("fs");
-    var { constants } = fs12;
+    var fs11 = __require("fs");
+    var { constants } = fs11;
     var {
-      Readable: ReadableStream,
-      Writable: WritableStream
+      Readable: ReadableStream2,
+      Writable: WritableStream2
     } = __require("stream");
     var { inherits, types: { isDate } } = __require("util");
     var FastBuffer = Buffer[Symbol.species];
@@ -13252,13 +13252,13 @@ var require_SFTP = __commonJS({
           this.emit("end");
           return;
         }
-        let p2 = 0;
-        while (p2 < data.length) {
+        let p = 0;
+        while (p < data.length) {
           if (this._pktLenBytes < 4) {
-            let nb = Math.min(4 - this._pktLenBytes, data.length - p2);
+            let nb = Math.min(4 - this._pktLenBytes, data.length - p);
             this._pktLenBytes += nb;
             while (nb--)
-              this._pktLen = (this._pktLen << 8) + data[p2++];
+              this._pktLen = (this._pktLen << 8) + data[p++];
             if (this._pktLenBytes < 4)
               return;
             if (this._pktLen === 0)
@@ -13270,19 +13270,19 @@ var require_SFTP = __commonJS({
                 `Packet length ${this._pktLen} exceeds max length of ${max}`
               );
             }
-            if (p2 >= data.length)
+            if (p >= data.length)
               return;
           }
           if (this._pktPos < this._pktLen) {
-            const nb = Math.min(this._pktLen - this._pktPos, data.length - p2);
-            if (p2 !== 0 || nb !== data.length) {
+            const nb = Math.min(this._pktLen - this._pktPos, data.length - p);
+            if (p !== 0 || nb !== data.length) {
               if (nb === this._pktLen) {
-                this._pkt = new FastBuffer(data.buffer, data.byteOffset + p2, nb);
+                this._pkt = new FastBuffer(data.buffer, data.byteOffset + p, nb);
               } else {
                 if (!this._pkt)
                   this._pkt = Buffer.allocUnsafe(this._pktLen);
                 this._pkt.set(
-                  new Uint8Array(data.buffer, data.byteOffset + p2, nb),
+                  new Uint8Array(data.buffer, data.byteOffset + p, nb),
                   this._pktPos
                 );
               }
@@ -13293,7 +13293,7 @@ var require_SFTP = __commonJS({
                 this._pkt = Buffer.allocUnsafe(this._pktLen);
               this._pkt.set(data, this._pktPos);
             }
-            p2 += nb;
+            p += nb;
             this._pktPos += nb;
             if (this._pktPos < this._pktLen)
               return;
@@ -13366,23 +13366,23 @@ var require_SFTP = __commonJS({
           attrsLen = attrs.nb;
         }
         const pathLen = Buffer.byteLength(path15);
-        let p2 = 9;
+        let p = 9;
         const buf = Buffer.allocUnsafe(4 + 1 + 4 + 4 + pathLen + 4 + 4 + attrsLen);
         writeUInt32BE(buf, buf.length - 4, 0);
         buf[4] = REQUEST.OPEN;
         const reqid = this._writeReqid = this._writeReqid + 1 & MAX_REQID;
         writeUInt32BE(buf, reqid, 5);
-        writeUInt32BE(buf, pathLen, p2);
-        buf.utf8Write(path15, p2 += 4, pathLen);
-        writeUInt32BE(buf, flags, p2 += pathLen);
-        writeUInt32BE(buf, attrsFlags, p2 += 4);
+        writeUInt32BE(buf, pathLen, p);
+        buf.utf8Write(path15, p += 4, pathLen);
+        writeUInt32BE(buf, flags, p += pathLen);
+        writeUInt32BE(buf, attrsFlags, p += 4);
         if (attrsLen) {
-          p2 += 4;
+          p += 4;
           if (attrsLen === ATTRS_BUF.length)
-            buf.set(ATTRS_BUF, p2);
+            buf.set(ATTRS_BUF, p);
           else
-            bufferCopy(ATTRS_BUF, buf, 0, attrsLen, p2);
-          p2 += attrsLen;
+            bufferCopy(ATTRS_BUF, buf, 0, attrsLen, p);
+          p += attrsLen;
         }
         this._requests[reqid] = { cb };
         const isBuffered = sendOrBuffer(this, buf);
@@ -13396,14 +13396,14 @@ var require_SFTP = __commonJS({
         if (!Buffer.isBuffer(handle))
           throw new Error("handle is not a Buffer");
         const handleLen = handle.length;
-        let p2 = 9;
+        let p = 9;
         const buf = Buffer.allocUnsafe(4 + 1 + 4 + 4 + handleLen);
         writeUInt32BE(buf, buf.length - 4, 0);
         buf[4] = REQUEST.CLOSE;
         const reqid = this._writeReqid = this._writeReqid + 1 & MAX_REQID;
         writeUInt32BE(buf, reqid, 5);
-        writeUInt32BE(buf, handleLen, p2);
-        buf.set(handle, p2 += 4);
+        writeUInt32BE(buf, handleLen, p);
+        buf.set(handle, p += 4);
         this._requests[reqid] = { cb };
         const isBuffered = sendOrBuffer(this, buf);
         this._debug && this._debug(
@@ -13451,21 +13451,21 @@ var require_SFTP = __commonJS({
         if (overflow)
           len = maxDataLen;
         const handleLen = handle.length;
-        let p2 = 9;
+        let p = 9;
         const out = Buffer.allocUnsafe(4 + 1 + 4 + 4 + handleLen + 8 + 4 + len);
         writeUInt32BE(out, out.length - 4, 0);
         out[4] = REQUEST.WRITE;
         const reqid = this._writeReqid = this._writeReqid + 1 & MAX_REQID;
         writeUInt32BE(out, reqid, 5);
-        writeUInt32BE(out, handleLen, p2);
-        out.set(handle, p2 += 4);
-        p2 += handleLen;
-        for (let i = 7; i >= 0; --i) {
-          out[p2 + i] = position & 255;
+        writeUInt32BE(out, handleLen, p);
+        out.set(handle, p += 4);
+        p += handleLen;
+        for (let i2 = 7; i2 >= 0; --i2) {
+          out[p + i2] = position & 255;
           position /= 256;
         }
-        writeUInt32BE(out, len, p2 += 8);
-        bufferCopy(buf, out, off, off + len, p2 += 4);
+        writeUInt32BE(out, len, p += 8);
+        bufferCopy(buf, out, off, off + len, p += 4);
         this._requests[reqid] = {
           cb: (err) => {
             if (err) {
@@ -13497,12 +13497,12 @@ var require_SFTP = __commonJS({
       fastGet(remotePath, localPath, opts, cb) {
         if (this.server)
           throw new Error("Client-only method called in server mode");
-        fastXfer(this, fs12, remotePath, localPath, opts, cb);
+        fastXfer(this, fs11, remotePath, localPath, opts, cb);
       }
       fastPut(localPath, remotePath, opts, cb) {
         if (this.server)
           throw new Error("Client-only method called in server mode");
-        fastXfer(fs12, this, localPath, remotePath, opts, cb);
+        fastXfer(fs11, this, localPath, remotePath, opts, cb);
       }
       readFile(path15, options, callback_) {
         if (this.server)
@@ -13538,13 +13538,13 @@ var require_SFTP = __commonJS({
             this.read(handle, buffer, pos, size - pos, bytesRead, afterRead);
           }
         };
-        const afterRead = (er2, nbytes) => {
+        const afterRead = (er, nbytes) => {
           let eof;
-          if (er2) {
-            eof = er2.code === STATUS_CODE.EOF;
+          if (er) {
+            eof = er.code === STATUS_CODE.EOF;
             if (!eof) {
               return this.close(handle, () => {
-                return callback && callback(er2);
+                return callback && callback(er);
               });
             }
           } else {
@@ -13566,7 +13566,7 @@ var require_SFTP = __commonJS({
         };
         afterRead._wantEOFError = true;
         const close = () => {
-          this.close(handle, (er2) => {
+          this.close(handle, (er) => {
             if (size === 0) {
               buffer = Buffer.concat(buffers, pos);
             } else if (pos < size) {
@@ -13574,19 +13574,19 @@ var require_SFTP = __commonJS({
             }
             if (encoding)
               buffer = buffer.toString(encoding);
-            return callback && callback(er2, buffer);
+            return callback && callback(er, buffer);
           });
         };
-        this.open(path15, flag, 438, (er2, handle_) => {
-          if (er2)
-            return callback && callback(er2);
+        this.open(path15, flag, 438, (er, handle_) => {
+          if (er)
+            return callback && callback(er);
           handle = handle_;
-          const tryStat = (er3, st2) => {
-            if (er3) {
+          const tryStat = (er2, st2) => {
+            if (er2) {
               this.stat(path15, (er_, st_) => {
                 if (er_) {
                   return this.close(handle, () => {
-                    callback && callback(er3);
+                    callback && callback(er2);
                   });
                 }
                 tryStat(null, st_);
@@ -13630,12 +13630,12 @@ var require_SFTP = __commonJS({
             const buffer = Buffer.isBuffer(data) ? data : Buffer.from("" + data, options.encoding || "utf8");
             const position = /a/.test(flag) ? null : 0;
             if (position === null) {
-              const tryStat = (er2, st2) => {
-                if (er2) {
+              const tryStat = (er, st2) => {
+                if (er) {
                   this.stat(path15, (er_, st_) => {
                     if (er_) {
                       return this.close(handle, () => {
-                        callback && callback(er2);
+                        callback && callback(er);
                       });
                     }
                     tryStat(null, st_);
@@ -13682,14 +13682,14 @@ var require_SFTP = __commonJS({
         if (this.server)
           throw new Error("Client-only method called in server mode");
         const fnameLen = Buffer.byteLength(filename);
-        let p2 = 9;
+        let p = 9;
         const buf = Buffer.allocUnsafe(4 + 1 + 4 + 4 + fnameLen);
         writeUInt32BE(buf, buf.length - 4, 0);
         buf[4] = REQUEST.REMOVE;
         const reqid = this._writeReqid = this._writeReqid + 1 & MAX_REQID;
         writeUInt32BE(buf, reqid, 5);
-        writeUInt32BE(buf, fnameLen, p2);
-        buf.utf8Write(filename, p2 += 4, fnameLen);
+        writeUInt32BE(buf, fnameLen, p);
+        buf.utf8Write(filename, p += 4, fnameLen);
         this._requests[reqid] = { cb };
         const isBuffered = sendOrBuffer(this, buf);
         this._debug && this._debug(
@@ -13701,16 +13701,16 @@ var require_SFTP = __commonJS({
           throw new Error("Client-only method called in server mode");
         const oldLen = Buffer.byteLength(oldPath);
         const newLen = Buffer.byteLength(newPath);
-        let p2 = 9;
+        let p = 9;
         const buf = Buffer.allocUnsafe(4 + 1 + 4 + 4 + oldLen + 4 + newLen);
         writeUInt32BE(buf, buf.length - 4, 0);
         buf[4] = REQUEST.RENAME;
         const reqid = this._writeReqid = this._writeReqid + 1 & MAX_REQID;
         writeUInt32BE(buf, reqid, 5);
-        writeUInt32BE(buf, oldLen, p2);
-        buf.utf8Write(oldPath, p2 += 4, oldLen);
-        writeUInt32BE(buf, newLen, p2 += oldLen);
-        buf.utf8Write(newPath, p2 += 4, newLen);
+        writeUInt32BE(buf, oldLen, p);
+        buf.utf8Write(oldPath, p += 4, oldLen);
+        writeUInt32BE(buf, newLen, p += oldLen);
+        buf.utf8Write(newPath, p += 4, newLen);
         this._requests[reqid] = { cb };
         const isBuffered = sendOrBuffer(this, buf);
         this._debug && this._debug(
@@ -13732,22 +13732,22 @@ var require_SFTP = __commonJS({
           attrsLen = attrs.nb;
         }
         const pathLen = Buffer.byteLength(path15);
-        let p2 = 9;
+        let p = 9;
         const buf = Buffer.allocUnsafe(4 + 1 + 4 + 4 + pathLen + 4 + attrsLen);
         writeUInt32BE(buf, buf.length - 4, 0);
         buf[4] = REQUEST.MKDIR;
         const reqid = this._writeReqid = this._writeReqid + 1 & MAX_REQID;
         writeUInt32BE(buf, reqid, 5);
-        writeUInt32BE(buf, pathLen, p2);
-        buf.utf8Write(path15, p2 += 4, pathLen);
-        writeUInt32BE(buf, flags, p2 += pathLen);
+        writeUInt32BE(buf, pathLen, p);
+        buf.utf8Write(path15, p += 4, pathLen);
+        writeUInt32BE(buf, flags, p += pathLen);
         if (attrsLen) {
-          p2 += 4;
+          p += 4;
           if (attrsLen === ATTRS_BUF.length)
-            buf.set(ATTRS_BUF, p2);
+            buf.set(ATTRS_BUF, p);
           else
-            bufferCopy(ATTRS_BUF, buf, 0, attrsLen, p2);
-          p2 += attrsLen;
+            bufferCopy(ATTRS_BUF, buf, 0, attrsLen, p);
+          p += attrsLen;
         }
         this._requests[reqid] = { cb };
         const isBuffered = sendOrBuffer(this, buf);
@@ -13759,14 +13759,14 @@ var require_SFTP = __commonJS({
         if (this.server)
           throw new Error("Client-only method called in server mode");
         const pathLen = Buffer.byteLength(path15);
-        let p2 = 9;
+        let p = 9;
         const buf = Buffer.allocUnsafe(4 + 1 + 4 + 4 + pathLen);
         writeUInt32BE(buf, buf.length - 4, 0);
         buf[4] = REQUEST.RMDIR;
         const reqid = this._writeReqid = this._writeReqid + 1 & MAX_REQID;
         writeUInt32BE(buf, reqid, 5);
-        writeUInt32BE(buf, pathLen, p2);
-        buf.utf8Write(path15, p2 += 4, pathLen);
+        writeUInt32BE(buf, pathLen, p);
+        buf.utf8Write(path15, p += 4, pathLen);
         this._requests[reqid] = { cb };
         const isBuffered = sendOrBuffer(this, buf);
         this._debug && this._debug(
@@ -13802,31 +13802,31 @@ var require_SFTP = __commonJS({
                   cb(void 0, entries);
                 });
               }
-              for (let i = 0; i < list.length; ++i, ++e)
-                entries[e] = list[i];
+              for (let i2 = 0; i2 < list.length; ++i2, ++e)
+                entries[e] = list[i2];
               reread(void 0, handle);
             });
           };
           return this.opendir(where, reread);
         }
         const handleLen = where.length;
-        let p2 = 9;
+        let p = 9;
         const buf = Buffer.allocUnsafe(4 + 1 + 4 + 4 + handleLen);
         writeUInt32BE(buf, buf.length - 4, 0);
         buf[4] = REQUEST.READDIR;
         const reqid = this._writeReqid = this._writeReqid + 1 & MAX_REQID;
         writeUInt32BE(buf, reqid, 5);
-        writeUInt32BE(buf, handleLen, p2);
-        buf.set(where, p2 += 4);
+        writeUInt32BE(buf, handleLen, p);
+        buf.set(where, p += 4);
         this._requests[reqid] = {
           cb: doFilter ? (err, list) => {
             if (typeof cb !== "function")
               return;
             if (err)
               return cb(err);
-            for (let i = list.length - 1; i >= 0; --i) {
-              if (list[i].filename === "." || list[i].filename === "..")
-                list.splice(i, 1);
+            for (let i2 = list.length - 1; i2 >= 0; --i2) {
+              if (list[i2].filename === "." || list[i2].filename === "..")
+                list.splice(i2, 1);
             }
             cb(void 0, list);
           } : cb
@@ -13842,14 +13842,14 @@ var require_SFTP = __commonJS({
         if (!Buffer.isBuffer(handle))
           throw new Error("handle is not a Buffer");
         const handleLen = handle.length;
-        let p2 = 9;
+        let p = 9;
         const buf = Buffer.allocUnsafe(4 + 1 + 4 + 4 + handleLen);
         writeUInt32BE(buf, buf.length - 4, 0);
         buf[4] = REQUEST.FSTAT;
         const reqid = this._writeReqid = this._writeReqid + 1 & MAX_REQID;
         writeUInt32BE(buf, reqid, 5);
-        writeUInt32BE(buf, handleLen, p2);
-        buf.set(handle, p2 += 4);
+        writeUInt32BE(buf, handleLen, p);
+        buf.set(handle, p += 4);
         this._requests[reqid] = { cb };
         const isBuffered = sendOrBuffer(this, buf);
         this._debug && this._debug(
@@ -13860,14 +13860,14 @@ var require_SFTP = __commonJS({
         if (this.server)
           throw new Error("Client-only method called in server mode");
         const pathLen = Buffer.byteLength(path15);
-        let p2 = 9;
+        let p = 9;
         const buf = Buffer.allocUnsafe(4 + 1 + 4 + 4 + pathLen);
         writeUInt32BE(buf, buf.length - 4, 0);
         buf[4] = REQUEST.STAT;
         const reqid = this._writeReqid = this._writeReqid + 1 & MAX_REQID;
         writeUInt32BE(buf, reqid, 5);
-        writeUInt32BE(buf, pathLen, p2);
-        buf.utf8Write(path15, p2 += 4, pathLen);
+        writeUInt32BE(buf, pathLen, p);
+        buf.utf8Write(path15, p += 4, pathLen);
         this._requests[reqid] = { cb };
         const isBuffered = sendOrBuffer(this, buf);
         this._debug && this._debug(
@@ -13878,14 +13878,14 @@ var require_SFTP = __commonJS({
         if (this.server)
           throw new Error("Client-only method called in server mode");
         const pathLen = Buffer.byteLength(path15);
-        let p2 = 9;
+        let p = 9;
         const buf = Buffer.allocUnsafe(4 + 1 + 4 + 4 + pathLen);
         writeUInt32BE(buf, buf.length - 4, 0);
         buf[4] = REQUEST.LSTAT;
         const reqid = this._writeReqid = this._writeReqid + 1 & MAX_REQID;
         writeUInt32BE(buf, reqid, 5);
-        writeUInt32BE(buf, pathLen, p2);
-        buf.utf8Write(path15, p2 += 4, pathLen);
+        writeUInt32BE(buf, pathLen, p);
+        buf.utf8Write(path15, p += 4, pathLen);
         this._requests[reqid] = { cb };
         const isBuffered = sendOrBuffer(this, buf);
         this._debug && this._debug(
@@ -13896,14 +13896,14 @@ var require_SFTP = __commonJS({
         if (this.server)
           throw new Error("Client-only method called in server mode");
         const pathLen = Buffer.byteLength(path15);
-        let p2 = 9;
+        let p = 9;
         const buf = Buffer.allocUnsafe(4 + 1 + 4 + 4 + pathLen);
         writeUInt32BE(buf, buf.length - 4, 0);
         buf[4] = REQUEST.OPENDIR;
         const reqid = this._writeReqid = this._writeReqid + 1 & MAX_REQID;
         writeUInt32BE(buf, reqid, 5);
-        writeUInt32BE(buf, pathLen, p2);
-        buf.utf8Write(path15, p2 += 4, pathLen);
+        writeUInt32BE(buf, pathLen, p);
+        buf.utf8Write(path15, p += 4, pathLen);
         this._requests[reqid] = { cb };
         const isBuffered = sendOrBuffer(this, buf);
         this._debug && this._debug(
@@ -13923,22 +13923,22 @@ var require_SFTP = __commonJS({
           cb = attrs;
         }
         const pathLen = Buffer.byteLength(path15);
-        let p2 = 9;
+        let p = 9;
         const buf = Buffer.allocUnsafe(4 + 1 + 4 + 4 + pathLen + 4 + attrsLen);
         writeUInt32BE(buf, buf.length - 4, 0);
         buf[4] = REQUEST.SETSTAT;
         const reqid = this._writeReqid = this._writeReqid + 1 & MAX_REQID;
         writeUInt32BE(buf, reqid, 5);
-        writeUInt32BE(buf, pathLen, p2);
-        buf.utf8Write(path15, p2 += 4, pathLen);
-        writeUInt32BE(buf, flags, p2 += pathLen);
+        writeUInt32BE(buf, pathLen, p);
+        buf.utf8Write(path15, p += 4, pathLen);
+        writeUInt32BE(buf, flags, p += pathLen);
         if (attrsLen) {
-          p2 += 4;
+          p += 4;
           if (attrsLen === ATTRS_BUF.length)
-            buf.set(ATTRS_BUF, p2);
+            buf.set(ATTRS_BUF, p);
           else
-            bufferCopy(ATTRS_BUF, buf, 0, attrsLen, p2);
-          p2 += attrsLen;
+            bufferCopy(ATTRS_BUF, buf, 0, attrsLen, p);
+          p += attrsLen;
         }
         this._requests[reqid] = { cb };
         const isBuffered = sendOrBuffer(this, buf);
@@ -13961,22 +13961,22 @@ var require_SFTP = __commonJS({
           cb = attrs;
         }
         const handleLen = handle.length;
-        let p2 = 9;
+        let p = 9;
         const buf = Buffer.allocUnsafe(4 + 1 + 4 + 4 + handleLen + 4 + attrsLen);
         writeUInt32BE(buf, buf.length - 4, 0);
         buf[4] = REQUEST.FSETSTAT;
         const reqid = this._writeReqid = this._writeReqid + 1 & MAX_REQID;
         writeUInt32BE(buf, reqid, 5);
-        writeUInt32BE(buf, handleLen, p2);
-        buf.set(handle, p2 += 4);
-        writeUInt32BE(buf, flags, p2 += handleLen);
+        writeUInt32BE(buf, handleLen, p);
+        buf.set(handle, p += 4);
+        writeUInt32BE(buf, flags, p += handleLen);
         if (attrsLen) {
-          p2 += 4;
+          p += 4;
           if (attrsLen === ATTRS_BUF.length)
-            buf.set(ATTRS_BUF, p2);
+            buf.set(ATTRS_BUF, p);
           else
-            bufferCopy(ATTRS_BUF, buf, 0, attrsLen, p2);
-          p2 += attrsLen;
+            bufferCopy(ATTRS_BUF, buf, 0, attrsLen, p);
+          p += attrsLen;
         }
         this._requests[reqid] = { cb };
         const isBuffered = sendOrBuffer(this, buf);
@@ -14022,14 +14022,14 @@ var require_SFTP = __commonJS({
         if (this.server)
           throw new Error("Client-only method called in server mode");
         const pathLen = Buffer.byteLength(path15);
-        let p2 = 9;
+        let p = 9;
         const buf = Buffer.allocUnsafe(4 + 1 + 4 + 4 + pathLen);
         writeUInt32BE(buf, buf.length - 4, 0);
         buf[4] = REQUEST.READLINK;
         const reqid = this._writeReqid = this._writeReqid + 1 & MAX_REQID;
         writeUInt32BE(buf, reqid, 5);
-        writeUInt32BE(buf, pathLen, p2);
-        buf.utf8Write(path15, p2 += 4, pathLen);
+        writeUInt32BE(buf, pathLen, p);
+        buf.utf8Write(path15, p += 4, pathLen);
         this._requests[reqid] = {
           cb: (err, names) => {
             if (typeof cb !== "function")
@@ -14051,22 +14051,22 @@ var require_SFTP = __commonJS({
           throw new Error("Client-only method called in server mode");
         const linkLen = Buffer.byteLength(linkPath);
         const targetLen = Buffer.byteLength(targetPath);
-        let p2 = 9;
+        let p = 9;
         const buf = Buffer.allocUnsafe(4 + 1 + 4 + 4 + linkLen + 4 + targetLen);
         writeUInt32BE(buf, buf.length - 4, 0);
         buf[4] = REQUEST.SYMLINK;
         const reqid = this._writeReqid = this._writeReqid + 1 & MAX_REQID;
         writeUInt32BE(buf, reqid, 5);
         if (this._isOpenSSH) {
-          writeUInt32BE(buf, targetLen, p2);
-          buf.utf8Write(targetPath, p2 += 4, targetLen);
-          writeUInt32BE(buf, linkLen, p2 += targetLen);
-          buf.utf8Write(linkPath, p2 += 4, linkLen);
+          writeUInt32BE(buf, targetLen, p);
+          buf.utf8Write(targetPath, p += 4, targetLen);
+          writeUInt32BE(buf, linkLen, p += targetLen);
+          buf.utf8Write(linkPath, p += 4, linkLen);
         } else {
-          writeUInt32BE(buf, linkLen, p2);
-          buf.utf8Write(linkPath, p2 += 4, linkLen);
-          writeUInt32BE(buf, targetLen, p2 += linkLen);
-          buf.utf8Write(targetPath, p2 += 4, targetLen);
+          writeUInt32BE(buf, linkLen, p);
+          buf.utf8Write(linkPath, p += 4, linkLen);
+          writeUInt32BE(buf, targetLen, p += linkLen);
+          buf.utf8Write(targetPath, p += 4, targetLen);
         }
         this._requests[reqid] = { cb };
         const isBuffered = sendOrBuffer(this, buf);
@@ -14078,14 +14078,14 @@ var require_SFTP = __commonJS({
         if (this.server)
           throw new Error("Client-only method called in server mode");
         const pathLen = Buffer.byteLength(path15);
-        let p2 = 9;
+        let p = 9;
         const buf = Buffer.allocUnsafe(4 + 1 + 4 + 4 + pathLen);
         writeUInt32BE(buf, buf.length - 4, 0);
         buf[4] = REQUEST.REALPATH;
         const reqid = this._writeReqid = this._writeReqid + 1 & MAX_REQID;
         writeUInt32BE(buf, reqid, 5);
-        writeUInt32BE(buf, pathLen, p2);
-        buf.utf8Write(path15, p2 += 4, pathLen);
+        writeUInt32BE(buf, pathLen, p);
+        buf.utf8Write(path15, p += 4, pathLen);
         this._requests[reqid] = {
           cb: (err, names) => {
             if (typeof cb !== "function")
@@ -14111,18 +14111,18 @@ var require_SFTP = __commonJS({
           throw new Error("Server does not support this extended request");
         const oldLen = Buffer.byteLength(oldPath);
         const newLen = Buffer.byteLength(newPath);
-        let p2 = 9;
+        let p = 9;
         const buf = Buffer.allocUnsafe(4 + 1 + 4 + 4 + 24 + 4 + oldLen + 4 + newLen);
         writeUInt32BE(buf, buf.length - 4, 0);
         buf[4] = REQUEST.EXTENDED;
         const reqid = this._writeReqid = this._writeReqid + 1 & MAX_REQID;
         writeUInt32BE(buf, reqid, 5);
-        writeUInt32BE(buf, 24, p2);
-        buf.utf8Write("posix-rename@openssh.com", p2 += 4, 24);
-        writeUInt32BE(buf, oldLen, p2 += 24);
-        buf.utf8Write(oldPath, p2 += 4, oldLen);
-        writeUInt32BE(buf, newLen, p2 += oldLen);
-        buf.utf8Write(newPath, p2 += 4, newLen);
+        writeUInt32BE(buf, 24, p);
+        buf.utf8Write("posix-rename@openssh.com", p += 4, 24);
+        writeUInt32BE(buf, oldLen, p += 24);
+        buf.utf8Write(oldPath, p += 4, oldLen);
+        writeUInt32BE(buf, newLen, p += oldLen);
+        buf.utf8Write(newPath, p += 4, newLen);
         this._requests[reqid] = { cb };
         const isBuffered = sendOrBuffer(this, buf);
         if (this._debug) {
@@ -14137,16 +14137,16 @@ var require_SFTP = __commonJS({
         if (!ext || ext !== "2")
           throw new Error("Server does not support this extended request");
         const pathLen = Buffer.byteLength(path15);
-        let p2 = 9;
+        let p = 9;
         const buf = Buffer.allocUnsafe(4 + 1 + 4 + 4 + 19 + 4 + pathLen);
         writeUInt32BE(buf, buf.length - 4, 0);
         buf[4] = REQUEST.EXTENDED;
         const reqid = this._writeReqid = this._writeReqid + 1 & MAX_REQID;
         writeUInt32BE(buf, reqid, 5);
-        writeUInt32BE(buf, 19, p2);
-        buf.utf8Write("statvfs@openssh.com", p2 += 4, 19);
-        writeUInt32BE(buf, pathLen, p2 += 19);
-        buf.utf8Write(path15, p2 += 4, pathLen);
+        writeUInt32BE(buf, 19, p);
+        buf.utf8Write("statvfs@openssh.com", p += 4, 19);
+        writeUInt32BE(buf, pathLen, p += 19);
+        buf.utf8Write(path15, p += 4, pathLen);
         this._requests[reqid] = { extended: "statvfs@openssh.com", cb };
         const isBuffered = sendOrBuffer(this, buf);
         if (this._debug) {
@@ -14163,16 +14163,16 @@ var require_SFTP = __commonJS({
         if (!Buffer.isBuffer(handle))
           throw new Error("handle is not a Buffer");
         const handleLen = handle.length;
-        let p2 = 9;
+        let p = 9;
         const buf = Buffer.allocUnsafe(4 + 1 + 4 + 4 + 20 + 4 + handleLen);
         writeUInt32BE(buf, buf.length - 4, 0);
         buf[4] = REQUEST.EXTENDED;
         const reqid = this._writeReqid = this._writeReqid + 1 & MAX_REQID;
         writeUInt32BE(buf, reqid, 5);
-        writeUInt32BE(buf, 20, p2);
-        buf.utf8Write("fstatvfs@openssh.com", p2 += 4, 20);
-        writeUInt32BE(buf, handleLen, p2 += 20);
-        buf.set(handle, p2 += 4);
+        writeUInt32BE(buf, 20, p);
+        buf.utf8Write("fstatvfs@openssh.com", p += 4, 20);
+        writeUInt32BE(buf, handleLen, p += 20);
+        buf.set(handle, p += 4);
         this._requests[reqid] = { extended: "fstatvfs@openssh.com", cb };
         const isBuffered = sendOrBuffer(this, buf);
         if (this._debug) {
@@ -14188,18 +14188,18 @@ var require_SFTP = __commonJS({
           throw new Error("Server does not support this extended request");
         const oldLen = Buffer.byteLength(oldPath);
         const newLen = Buffer.byteLength(newPath);
-        let p2 = 9;
+        let p = 9;
         const buf = Buffer.allocUnsafe(4 + 1 + 4 + 4 + 20 + 4 + oldLen + 4 + newLen);
         writeUInt32BE(buf, buf.length - 4, 0);
         buf[4] = REQUEST.EXTENDED;
         const reqid = this._writeReqid = this._writeReqid + 1 & MAX_REQID;
         writeUInt32BE(buf, reqid, 5);
-        writeUInt32BE(buf, 20, p2);
-        buf.utf8Write("hardlink@openssh.com", p2 += 4, 20);
-        writeUInt32BE(buf, oldLen, p2 += 20);
-        buf.utf8Write(oldPath, p2 += 4, oldLen);
-        writeUInt32BE(buf, newLen, p2 += oldLen);
-        buf.utf8Write(newPath, p2 += 4, newLen);
+        writeUInt32BE(buf, 20, p);
+        buf.utf8Write("hardlink@openssh.com", p += 4, 20);
+        writeUInt32BE(buf, oldLen, p += 20);
+        buf.utf8Write(oldPath, p += 4, oldLen);
+        writeUInt32BE(buf, newLen, p += oldLen);
+        buf.utf8Write(newPath, p += 4, newLen);
         this._requests[reqid] = { cb };
         const isBuffered = sendOrBuffer(this, buf);
         if (this._debug) {
@@ -14216,16 +14216,16 @@ var require_SFTP = __commonJS({
         if (!Buffer.isBuffer(handle))
           throw new Error("handle is not a Buffer");
         const handleLen = handle.length;
-        let p2 = 9;
+        let p = 9;
         const buf = Buffer.allocUnsafe(4 + 1 + 4 + 4 + 17 + 4 + handleLen);
         writeUInt32BE(buf, buf.length - 4, 0);
         buf[4] = REQUEST.EXTENDED;
         const reqid = this._writeReqid = this._writeReqid + 1 & MAX_REQID;
         writeUInt32BE(buf, reqid, 5);
-        writeUInt32BE(buf, 17, p2);
-        buf.utf8Write("fsync@openssh.com", p2 += 4, 17);
-        writeUInt32BE(buf, handleLen, p2 += 17);
-        buf.set(handle, p2 += 4);
+        writeUInt32BE(buf, 17, p);
+        buf.utf8Write("fsync@openssh.com", p += 4, 17);
+        writeUInt32BE(buf, handleLen, p += 17);
+        buf.set(handle, p += 4);
         this._requests[reqid] = { cb };
         const isBuffered = sendOrBuffer(this, buf);
         this._debug && this._debug(
@@ -14248,24 +14248,24 @@ var require_SFTP = __commonJS({
           cb = attrs;
         }
         const pathLen = Buffer.byteLength(path15);
-        let p2 = 9;
+        let p = 9;
         const buf = Buffer.allocUnsafe(4 + 1 + 4 + 4 + 20 + 4 + pathLen + 4 + attrsLen);
         writeUInt32BE(buf, buf.length - 4, 0);
         buf[4] = REQUEST.EXTENDED;
         const reqid = this._writeReqid = this._writeReqid + 1 & MAX_REQID;
         writeUInt32BE(buf, reqid, 5);
-        writeUInt32BE(buf, 20, p2);
-        buf.utf8Write("lsetstat@openssh.com", p2 += 4, 20);
-        writeUInt32BE(buf, pathLen, p2 += 20);
-        buf.utf8Write(path15, p2 += 4, pathLen);
-        writeUInt32BE(buf, flags, p2 += pathLen);
+        writeUInt32BE(buf, 20, p);
+        buf.utf8Write("lsetstat@openssh.com", p += 4, 20);
+        writeUInt32BE(buf, pathLen, p += 20);
+        buf.utf8Write(path15, p += 4, pathLen);
+        writeUInt32BE(buf, flags, p += pathLen);
         if (attrsLen) {
-          p2 += 4;
+          p += 4;
           if (attrsLen === ATTRS_BUF.length)
-            buf.set(ATTRS_BUF, p2);
+            buf.set(ATTRS_BUF, p);
           else
-            bufferCopy(ATTRS_BUF, buf, 0, attrsLen, p2);
-          p2 += attrsLen;
+            bufferCopy(ATTRS_BUF, buf, 0, attrsLen, p);
+          p += attrsLen;
         }
         this._requests[reqid] = { cb };
         const isBuffered = sendOrBuffer(this, buf);
@@ -14281,16 +14281,16 @@ var require_SFTP = __commonJS({
         if (ext !== "1")
           throw new Error("Server does not support this extended request");
         const pathLen = Buffer.byteLength(path15);
-        let p2 = 9;
+        let p = 9;
         const buf = Buffer.allocUnsafe(4 + 1 + 4 + 4 + 23 + 4 + pathLen);
         writeUInt32BE(buf, buf.length - 4, 0);
         buf[4] = REQUEST.EXTENDED;
         const reqid = this._writeReqid = this._writeReqid + 1 & MAX_REQID;
         writeUInt32BE(buf, reqid, 5);
-        writeUInt32BE(buf, 23, p2);
-        buf.utf8Write("expand-path@openssh.com", p2 += 4, 23);
-        writeUInt32BE(buf, pathLen, p2 += 20);
-        buf.utf8Write(path15, p2 += 4, pathLen);
+        writeUInt32BE(buf, 23, p);
+        buf.utf8Write("expand-path@openssh.com", p += 4, 23);
+        writeUInt32BE(buf, pathLen, p += 20);
+        buf.utf8Write(path15, p += 4, pathLen);
         this._requests[reqid] = {
           cb: (err, names) => {
             if (typeof cb !== "function")
@@ -14318,41 +14318,41 @@ var require_SFTP = __commonJS({
           throw new Error("Source handle is not a Buffer");
         if (!Buffer.isBuffer(dstHandle))
           throw new Error("Destination handle is not a Buffer");
-        let p2 = 0;
+        let p = 0;
         const buf = Buffer.allocUnsafe(
           4 + 1 + 4 + 4 + 9 + 4 + srcHandle.length + 8 + 8 + 4 + dstHandle.length + 8
         );
-        writeUInt32BE(buf, buf.length - 4, p2);
-        p2 += 4;
-        buf[p2] = REQUEST.EXTENDED;
-        ++p2;
+        writeUInt32BE(buf, buf.length - 4, p);
+        p += 4;
+        buf[p] = REQUEST.EXTENDED;
+        ++p;
         const reqid = this._writeReqid = this._writeReqid + 1 & MAX_REQID;
-        writeUInt32BE(buf, reqid, p2);
-        p2 += 4;
-        writeUInt32BE(buf, 9, p2);
-        p2 += 4;
-        buf.utf8Write("copy-data", p2, 9);
-        p2 += 9;
-        writeUInt32BE(buf, srcHandle.length, p2);
-        p2 += 4;
-        buf.set(srcHandle, p2);
-        p2 += srcHandle.length;
-        for (let i = 7; i >= 0; --i) {
-          buf[p2 + i] = srcOffset & 255;
+        writeUInt32BE(buf, reqid, p);
+        p += 4;
+        writeUInt32BE(buf, 9, p);
+        p += 4;
+        buf.utf8Write("copy-data", p, 9);
+        p += 9;
+        writeUInt32BE(buf, srcHandle.length, p);
+        p += 4;
+        buf.set(srcHandle, p);
+        p += srcHandle.length;
+        for (let i2 = 7; i2 >= 0; --i2) {
+          buf[p + i2] = srcOffset & 255;
           srcOffset /= 256;
         }
-        p2 += 8;
-        for (let i = 7; i >= 0; --i) {
-          buf[p2 + i] = len & 255;
+        p += 8;
+        for (let i2 = 7; i2 >= 0; --i2) {
+          buf[p + i2] = len & 255;
           len /= 256;
         }
-        p2 += 8;
-        writeUInt32BE(buf, dstHandle.length, p2);
-        p2 += 4;
-        buf.set(dstHandle, p2);
-        p2 += dstHandle.length;
-        for (let i = 7; i >= 0; --i) {
-          buf[p2 + i] = dstOffset & 255;
+        p += 8;
+        writeUInt32BE(buf, dstHandle.length, p);
+        p += 4;
+        buf.set(dstHandle, p);
+        p += dstHandle.length;
+        for (let i2 = 7; i2 >= 0; --i2) {
+          buf[p + i2] = dstOffset & 255;
           dstOffset /= 256;
         }
         this._requests[reqid] = { cb };
@@ -14370,26 +14370,26 @@ var require_SFTP = __commonJS({
           throw new Error("Server does not support this extended request");
         if (typeof username !== "string")
           throw new TypeError("username is not a string");
-        let p2 = 0;
+        let p = 0;
         const usernameLen = Buffer.byteLength(username);
         const buf = Buffer.allocUnsafe(
           4 + 1 + 4 + 4 + 14 + 4 + usernameLen
         );
-        writeUInt32BE(buf, buf.length - 4, p2);
-        p2 += 4;
-        buf[p2] = REQUEST.EXTENDED;
-        ++p2;
+        writeUInt32BE(buf, buf.length - 4, p);
+        p += 4;
+        buf[p] = REQUEST.EXTENDED;
+        ++p;
         const reqid = this._writeReqid = this._writeReqid + 1 & MAX_REQID;
-        writeUInt32BE(buf, reqid, p2);
-        p2 += 4;
-        writeUInt32BE(buf, 14, p2);
-        p2 += 4;
-        buf.utf8Write("home-directory", p2, 14);
-        p2 += 14;
-        writeUInt32BE(buf, usernameLen, p2);
-        p2 += 4;
-        buf.utf8Write(username, p2, usernameLen);
-        p2 += usernameLen;
+        writeUInt32BE(buf, reqid, p);
+        p += 4;
+        writeUInt32BE(buf, 14, p);
+        p += 4;
+        buf.utf8Write("home-directory", p, 14);
+        p += 14;
+        writeUInt32BE(buf, usernameLen, p);
+        p += 4;
+        buf.utf8Write(username, p, usernameLen);
+        p += usernameLen;
         this._requests[reqid] = {
           cb: (err, names) => {
             if (typeof cb !== "function")
@@ -14425,32 +14425,32 @@ var require_SFTP = __commonJS({
           if (!Number.isInteger(val) || val < 0 || val > 2 ** 32 - 1)
             throw new Error("gid values must all be 32-bit unsigned integers");
         }
-        let p2 = 0;
+        let p = 0;
         const buf = Buffer.allocUnsafe(
           4 + 1 + 4 + 4 + 30 + 4 + 4 * uids.length + 4 + 4 * gids.length
         );
-        writeUInt32BE(buf, buf.length - 4, p2);
-        p2 += 4;
-        buf[p2] = REQUEST.EXTENDED;
-        ++p2;
+        writeUInt32BE(buf, buf.length - 4, p);
+        p += 4;
+        buf[p] = REQUEST.EXTENDED;
+        ++p;
         const reqid = this._writeReqid = this._writeReqid + 1 & MAX_REQID;
-        writeUInt32BE(buf, reqid, p2);
-        p2 += 4;
-        writeUInt32BE(buf, 30, p2);
-        p2 += 4;
-        buf.utf8Write("users-groups-by-id@openssh.com", p2, 30);
-        p2 += 30;
-        writeUInt32BE(buf, 4 * uids.length, p2);
-        p2 += 4;
+        writeUInt32BE(buf, reqid, p);
+        p += 4;
+        writeUInt32BE(buf, 30, p);
+        p += 4;
+        buf.utf8Write("users-groups-by-id@openssh.com", p, 30);
+        p += 30;
+        writeUInt32BE(buf, 4 * uids.length, p);
+        p += 4;
         for (const val of uids) {
-          writeUInt32BE(buf, val, p2);
-          p2 += 4;
+          writeUInt32BE(buf, val, p);
+          p += 4;
         }
-        writeUInt32BE(buf, 4 * gids.length, p2);
-        p2 += 4;
+        writeUInt32BE(buf, 4 * gids.length, p);
+        p += 4;
         for (const val of gids) {
-          writeUInt32BE(buf, val, p2);
-          p2 += 4;
+          writeUInt32BE(buf, val, p);
+          p += 4;
         }
         this._requests[reqid] = { extended: "users-groups-by-id@openssh.com", cb };
         const isBuffered = sendOrBuffer(this, buf);
@@ -14470,14 +14470,14 @@ var require_SFTP = __commonJS({
         const handleLen = handle.length;
         if (handleLen > 256)
           throw new Error("handle too large (> 256 bytes)");
-        let p2 = 9;
+        let p = 9;
         const buf = Buffer.allocUnsafe(4 + 1 + 4 + 4 + handleLen);
         writeUInt32BE(buf, buf.length - 4, 0);
         buf[4] = RESPONSE.HANDLE;
         writeUInt32BE(buf, reqid, 5);
-        writeUInt32BE(buf, handleLen, p2);
+        writeUInt32BE(buf, handleLen, p);
         if (handleLen)
-          buf.set(handle, p2 += 4);
+          buf.set(handle, p += 4);
         const isBuffered = sendOrBuffer(this, buf);
         this._debug && this._debug(
           `SFTP: Outbound: ${isBuffered ? "Buffered" : "Sending"} HANDLE`
@@ -14490,19 +14490,19 @@ var require_SFTP = __commonJS({
           throw new Error(`Bad status code: ${code}`);
         message || (message = "");
         const msgLen = Buffer.byteLength(message);
-        let p2 = 9;
+        let p = 9;
         const buf = Buffer.allocUnsafe(4 + 1 + 4 + 4 + 4 + msgLen + 4);
         writeUInt32BE(buf, buf.length - 4, 0);
         buf[4] = RESPONSE.STATUS;
         writeUInt32BE(buf, reqid, 5);
-        writeUInt32BE(buf, code, p2);
-        writeUInt32BE(buf, msgLen, p2 += 4);
-        p2 += 4;
+        writeUInt32BE(buf, code, p);
+        writeUInt32BE(buf, msgLen, p += 4);
+        p += 4;
         if (msgLen) {
-          buf.utf8Write(message, p2, msgLen);
-          p2 += msgLen;
+          buf.utf8Write(message, p, msgLen);
+          p += msgLen;
         }
-        writeUInt32BE(buf, 0, p2);
+        writeUInt32BE(buf, 0, p);
         const isBuffered = sendOrBuffer(this, buf);
         this._debug && this._debug(
           `SFTP: Outbound: ${isBuffered ? "Buffered" : "Sending"} STATUS`
@@ -14520,19 +14520,19 @@ var require_SFTP = __commonJS({
           isUTF8 = true;
         }
         const dataLen = isBuffer ? data.length : Buffer.byteLength(data, encoding);
-        let p2 = 9;
+        let p = 9;
         const buf = Buffer.allocUnsafe(4 + 1 + 4 + 4 + dataLen);
         writeUInt32BE(buf, buf.length - 4, 0);
         buf[4] = RESPONSE.DATA;
         writeUInt32BE(buf, reqid, 5);
-        writeUInt32BE(buf, dataLen, p2);
+        writeUInt32BE(buf, dataLen, p);
         if (dataLen) {
           if (isBuffer)
-            buf.set(data, p2 += 4);
+            buf.set(data, p += 4);
           else if (isUTF8)
-            buf.utf8Write(data, p2 += 4, dataLen);
+            buf.utf8Write(data, p += 4, dataLen);
           else
-            buf.write(data, p2 += 4, dataLen, encoding);
+            buf.write(data, p += 4, dataLen, encoding);
         }
         const isBuffered = sendOrBuffer(this, buf);
         this._debug && this._debug(
@@ -14551,8 +14551,8 @@ var require_SFTP = __commonJS({
         let namesLen = 0;
         let nameAttrs;
         const attrs = [];
-        for (let i = 0; i < count; ++i) {
-          const name = names[i];
+        for (let i2 = 0; i2 < count; ++i2) {
+          const name = names[i2];
           const filename = !name || !name.filename || typeof name.filename !== "string" ? "" : name.filename;
           namesLen += 4 + Buffer.byteLength(filename);
           const longname = !name || !name.longname || typeof name.longname !== "string" ? "" : name.longname;
@@ -14576,46 +14576,46 @@ var require_SFTP = __commonJS({
             attrs.push(null);
           }
         }
-        let p2 = 9;
+        let p = 9;
         const buf = Buffer.allocUnsafe(4 + 1 + 4 + 4 + namesLen);
         writeUInt32BE(buf, buf.length - 4, 0);
         buf[4] = RESPONSE.NAME;
         writeUInt32BE(buf, reqid, 5);
-        writeUInt32BE(buf, count, p2);
-        p2 += 4;
-        for (let i = 0; i < count; ++i) {
-          const name = names[i];
+        writeUInt32BE(buf, count, p);
+        p += 4;
+        for (let i2 = 0; i2 < count; ++i2) {
+          const name = names[i2];
           {
             const filename = !name || !name.filename || typeof name.filename !== "string" ? "" : name.filename;
             const len = Buffer.byteLength(filename);
-            writeUInt32BE(buf, len, p2);
-            p2 += 4;
+            writeUInt32BE(buf, len, p);
+            p += 4;
             if (len) {
-              buf.utf8Write(filename, p2, len);
-              p2 += len;
+              buf.utf8Write(filename, p, len);
+              p += len;
             }
           }
           {
             const longname = !name || !name.longname || typeof name.longname !== "string" ? "" : name.longname;
             const len = Buffer.byteLength(longname);
-            writeUInt32BE(buf, len, p2);
-            p2 += 4;
+            writeUInt32BE(buf, len, p);
+            p += 4;
             if (len) {
-              buf.utf8Write(longname, p2, len);
-              p2 += len;
+              buf.utf8Write(longname, p, len);
+              p += len;
             }
           }
-          const attr = attrs[i];
+          const attr = attrs[i2];
           if (attr) {
-            writeUInt32BE(buf, attr.flags, p2);
-            p2 += 4;
+            writeUInt32BE(buf, attr.flags, p);
+            p += 4;
             if (attr.flags && attr.bytes) {
-              buf.set(attr.bytes, p2);
-              p2 += attr.nb;
+              buf.set(attr.bytes, p);
+              p += attr.nb;
             }
           } else {
-            writeUInt32BE(buf, 0, p2);
-            p2 += 4;
+            writeUInt32BE(buf, 0, p);
+            p += 4;
           }
         }
         const isBuffered = sendOrBuffer(this, buf);
@@ -14631,19 +14631,19 @@ var require_SFTP = __commonJS({
         attrs = attrsToBytes(attrs);
         const flags = attrs.flags;
         const attrsLen = attrs.nb;
-        let p2 = 9;
+        let p = 9;
         const buf = Buffer.allocUnsafe(4 + 1 + 4 + 4 + attrsLen);
         writeUInt32BE(buf, buf.length - 4, 0);
         buf[4] = RESPONSE.ATTRS;
         writeUInt32BE(buf, reqid, 5);
-        writeUInt32BE(buf, flags, p2);
+        writeUInt32BE(buf, flags, p);
         if (attrsLen) {
-          p2 += 4;
+          p += 4;
           if (attrsLen === ATTRS_BUF.length)
-            buf.set(ATTRS_BUF, p2);
+            buf.set(ATTRS_BUF, p);
           else
-            bufferCopy(ATTRS_BUF, buf, 0, attrsLen, p2);
-          p2 += attrsLen;
+            bufferCopy(ATTRS_BUF, buf, 0, attrsLen, p);
+          p += attrsLen;
         }
         const isBuffered = sendOrBuffer(this, buf);
         this._debug && this._debug(
@@ -14664,21 +14664,21 @@ var require_SFTP = __commonJS({
       if (overflow)
         len = maxDataLen;
       const handleLen = handle.length;
-      let p2 = 9;
+      let p = 9;
       let pos = position;
       const out = Buffer.allocUnsafe(4 + 1 + 4 + 4 + handleLen + 8 + 4);
       writeUInt32BE(out, out.length - 4, 0);
       out[4] = REQUEST.READ;
       const reqid = self2._writeReqid = self2._writeReqid + 1 & MAX_REQID;
       writeUInt32BE(out, reqid, 5);
-      writeUInt32BE(out, handleLen, p2);
-      out.set(handle, p2 += 4);
-      p2 += handleLen;
-      for (let i = 7; i >= 0; --i) {
-        out[p2 + i] = pos & 255;
+      writeUInt32BE(out, handleLen, p);
+      out.set(handle, p += 4);
+      p += handleLen;
+      for (let i2 = 7; i2 >= 0; --i2) {
+        out[p + i2] = pos & 255;
         pos /= 256;
       }
-      writeUInt32BE(out, len, p2 += 8);
+      writeUInt32BE(out, len, p += 8);
       if (typeof cb !== "function")
         cb = noop;
       const req = req_ || {
@@ -14763,13 +14763,13 @@ var require_SFTP = __commonJS({
             if (--left === 0)
               cb(err);
           };
-          if (srcHandle && (src === fs12 || src.outgoing.state === "open"))
+          if (srcHandle && (src === fs11 || src.outgoing.state === "open"))
             ++left;
-          if (dstHandle && (dst === fs12 || dst.outgoing.state === "open"))
+          if (dstHandle && (dst === fs11 || dst.outgoing.state === "open"))
             ++left;
-          if (srcHandle && (src === fs12 || src.outgoing.state === "open"))
+          if (srcHandle && (src === fs11 || src.outgoing.state === "open"))
             src.close(srcHandle, cbfinal);
-          if (dstHandle && (dst === fs12 || dst.outgoing.state === "open"))
+          if (dstHandle && (dst === fs11 || dst.outgoing.state === "open"))
             dst.close(dstHandle, cbfinal);
         } else {
           cb(err);
@@ -14785,7 +14785,7 @@ var require_SFTP = __commonJS({
           tryStat(null, { size: fileSize });
         function tryStat(err2, attrs) {
           if (err2) {
-            if (src !== fs12) {
+            if (src !== fs11) {
               src.stat(srcPath, (err_, attrs_) => {
                 if (err_)
                   return onerror(err2);
@@ -15034,8 +15034,8 @@ var require_SFTP = __commonJS({
     var flagsToString = (() => {
       const stringFlagMapKeys = Object.keys(stringFlagMap);
       return (flags) => {
-        for (let i = 0; i < stringFlagMapKeys.length; ++i) {
-          const key = stringFlagMapKeys[i];
+        for (let i2 = 0; i2 < stringFlagMapKeys.length; ++i2) {
+          const key = stringFlagMapKeys[i2];
           if (stringFlagMap[key] === flags)
             return key;
         }
@@ -15080,7 +15080,7 @@ var require_SFTP = __commonJS({
         if (count === void 0)
           return;
         const extended2 = {};
-        for (let i = 0; i < count; ++i) {
+        for (let i2 = 0; i2 < count; ++i2) {
           const type = bufferParser.readString(true);
           const data = bufferParser.readString();
           if (data === void 0)
@@ -15110,27 +15110,27 @@ var require_SFTP = __commonJS({
       }
       let ret;
       const len = payload.length;
-      let p2 = 0;
-      while (len - p2 > 0 && outgoing.window > 0) {
-        const actualLen = Math.min(len - p2, outgoing.window, outgoing.packetSize);
+      let p = 0;
+      while (len - p > 0 && outgoing.window > 0) {
+        const actualLen = Math.min(len - p, outgoing.window, outgoing.packetSize);
         outgoing.window -= actualLen;
         if (outgoing.window === 0) {
           sftp._waitWindow = true;
           sftp._chunkcb = drainBuffer;
         }
-        if (p2 === 0 && actualLen === len) {
+        if (p === 0 && actualLen === len) {
           sftp._protocol.channelData(sftp.outgoing.id, payload);
         } else {
           sftp._protocol.channelData(
             sftp.outgoing.id,
-            bufferSlice(payload, p2, p2 + actualLen)
+            bufferSlice(payload, p, p + actualLen)
           );
         }
-        p2 += actualLen;
+        p += actualLen;
       }
-      if (len - p2 > 0) {
-        if (p2 > 0)
-          ret = bufferSlice(payload, p2, len);
+      if (len - p > 0) {
+        if (p > 0)
+          ret = bufferSlice(payload, p, len);
         else
           ret = payload;
       }
@@ -15139,20 +15139,20 @@ var require_SFTP = __commonJS({
     function drainBuffer() {
       this._chunkcb = void 0;
       const buffer = this._buffer;
-      let i = 0;
-      while (i < buffer.length) {
-        const payload = buffer[i];
+      let i2 = 0;
+      while (i2 < buffer.length) {
+        const payload = buffer[i2];
         const ret = tryWritePayload(this, payload);
         if (ret !== void 0) {
           if (ret !== payload)
-            buffer[i] = ret;
-          if (i > 0)
-            this._buffer = buffer.slice(i);
+            buffer[i2] = ret;
+          if (i2 > 0)
+            this._buffer = buffer.slice(i2);
           return;
         }
-        ++i;
+        ++i2;
       }
-      if (i > 0)
+      if (i2 > 0)
         this._buffer = [];
     }
     function doFatalSFTPError(sftp, msg, noDebug) {
@@ -15172,21 +15172,21 @@ var require_SFTP = __commonJS({
       const reqs = sftp._requests;
       sftp._requests = {};
       const err = new Error("No response from server");
-      for (let i = 0; i < keys.length; ++i) {
-        const req = reqs[keys[i]];
+      for (let i2 = 0; i2 < keys.length; ++i2) {
+        const req = reqs[keys[i2]];
         if (typeof req.cb === "function")
           req.cb(err);
       }
     }
     function requestLimits(sftp, cb) {
-      let p2 = 9;
+      let p = 9;
       const buf = Buffer.allocUnsafe(4 + 1 + 4 + 4 + 18);
       writeUInt32BE(buf, buf.length - 4, 0);
       buf[4] = REQUEST.EXTENDED;
       const reqid = sftp._writeReqid = sftp._writeReqid + 1 & MAX_REQID;
       writeUInt32BE(buf, reqid, 5);
-      writeUInt32BE(buf, 18, p2);
-      buf.utf8Write("limits@openssh.com", p2 += 4, 18);
+      writeUInt32BE(buf, 18, p);
+      buf.utf8Write("limits@openssh.com", p += 4, 18);
       sftp._requests[reqid] = { extended: "limits@openssh.com", cb };
       const isBuffered = sendOrBuffer(sftp, buf);
       if (sftp._debug) {
@@ -15334,7 +15334,7 @@ var require_SFTP = __commonJS({
         const count = bufferParser.readUInt32BE();
         if (count !== void 0) {
           let names = [];
-          for (let i = 0; i < count; ++i) {
+          for (let i2 = 0; i2 < count; ++i2) {
             const filename = bufferParser.readString(true);
             const longname = bufferParser.readString(true);
             const attrs = readAttrs(sftp._biOpt);
@@ -15435,14 +15435,14 @@ var require_SFTP = __commonJS({
                 if (usernameCount === void 0)
                   break;
                 const usernames = new Array(usernameCount);
-                for (let i = 0; i < usernames.length; ++i)
-                  usernames[i] = bufferParser.readString(true);
+                for (let i2 = 0; i2 < usernames.length; ++i2)
+                  usernames[i2] = bufferParser.readString(true);
                 const groupnameCount = bufferParser.readUInt32BE();
                 if (groupnameCount === void 0)
                   break;
                 const groupnames = new Array(groupnameCount);
-                for (let i = 0; i < groupnames.length; ++i)
-                  groupnames[i] = bufferParser.readString(true);
+                for (let i2 = 0; i2 < groupnames.length; ++i2)
+                  groupnames[i2] = bufferParser.readString(true);
                 if (groupnames.length > 0 && groupnames[groupnames.length - 1] === void 0) {
                   break;
                 }
@@ -15811,7 +15811,7 @@ var require_SFTP = __commonJS({
         options.highWaterMark = 64 * 1024;
       options.emitClose = false;
       options.autoDestroy = false;
-      ReadableStream.call(this, options);
+      ReadableStream2.call(this, options);
       this.path = path15;
       this.flags = options.flags === void 0 ? "r" : options.flags;
       this.mode = options.mode === void 0 ? 438 : options.mode;
@@ -15847,15 +15847,15 @@ var require_SFTP = __commonJS({
       if (!Buffer.isBuffer(this.handle))
         this.open();
     }
-    inherits(ReadStream, ReadableStream);
+    inherits(ReadStream, ReadableStream2);
     ReadStream.prototype.open = function() {
       if (this._opening)
         return;
       this._opening = true;
-      this.sftp.open(this.path, this.flags, this.mode, (er2, handle) => {
+      this.sftp.open(this.path, this.flags, this.mode, (er, handle) => {
         this._opening = false;
-        if (er2) {
-          this.emit("error", er2);
+        if (er) {
+          this.emit("error", er);
           if (this.autoClose)
             this.destroy();
           return;
@@ -15887,9 +15887,9 @@ var require_SFTP = __commonJS({
         pool.used,
         toRead,
         this.pos,
-        (er2, bytesRead) => {
-          if (er2) {
-            this.emit("error", er2);
+        (er, bytesRead) => {
+          if (er) {
+            this.emit("error", er);
             if (this.autoClose)
               this.destroy();
             return;
@@ -15926,11 +15926,11 @@ var require_SFTP = __commonJS({
       if (!stream.handle)
         return onclose();
       stream.sftp.close(stream.handle, onclose);
-      function onclose(er2) {
-        er2 = er2 || err;
-        cb(er2);
+      function onclose(er) {
+        er = er || err;
+        cb(er);
         stream.isClosed = true;
-        if (!er2)
+        if (!er)
           stream.emit("close");
       }
     }
@@ -15954,7 +15954,7 @@ var require_SFTP = __commonJS({
         options = Object.create(options);
       options.emitClose = false;
       options.autoDestroy = false;
-      WritableStream.call(this, options);
+      WritableStream2.call(this, options);
       this.path = path15;
       this.flags = options.flags === void 0 ? "w" : options.flags;
       this.mode = options.mode === void 0 ? 438 : options.mode;
@@ -15981,7 +15981,7 @@ var require_SFTP = __commonJS({
       if (!Buffer.isBuffer(this.handle))
         this.open();
     }
-    inherits(WriteStream, WritableStream);
+    inherits(WriteStream, WritableStream2);
     WriteStream.prototype._final = function(cb) {
       if (this.autoClose)
         this.destroy();
@@ -15991,10 +15991,10 @@ var require_SFTP = __commonJS({
       if (this._opening)
         return;
       this._opening = true;
-      this.sftp.open(this.path, this.flags, this.mode, (er2, handle) => {
+      this.sftp.open(this.path, this.flags, this.mode, (er, handle) => {
         this._opening = false;
-        if (er2) {
-          this.emit("error", er2);
+        if (er) {
+          this.emit("error", er);
           if (this.autoClose)
             this.destroy();
           return;
@@ -16047,11 +16047,11 @@ var require_SFTP = __commonJS({
         0,
         data.length,
         this.pos,
-        (er2, bytes) => {
-          if (er2) {
+        (er, bytes) => {
+          if (er) {
             if (this.autoClose)
               this.destroy();
-            return cb(er2);
+            return cb(er);
           }
           this.bytesWritten += bytes;
           cb();
@@ -16068,22 +16068,22 @@ var require_SFTP = __commonJS({
       const sftp = this.sftp;
       const handle = this.handle;
       let writesLeft = data.length;
-      const onwrite = (er2, bytes) => {
-        if (er2) {
+      const onwrite = (er, bytes) => {
+        if (er) {
           this.destroy();
-          return cb(er2);
+          return cb(er);
         }
         this.bytesWritten += bytes;
         if (--writesLeft === 0)
           cb();
       };
-      for (let i = 0; i < data.length; ++i) {
-        const chunk = data[i].chunk;
+      for (let i2 = 0; i2 < data.length; ++i2) {
+        const chunk = data[i2].chunk;
         sftp.write(handle, chunk, 0, chunk.length, this.pos, onwrite);
         this.pos += chunk.length;
       }
     };
-    if (typeof WritableStream.prototype.destroy !== "function")
+    if (typeof WritableStream2.prototype.destroy !== "function")
       WriteStream.prototype.destroy = ReadStream.prototype.destroy;
     WriteStream.prototype._destroy = ReadStream.prototype._destroy;
     WriteStream.prototype.close = function(cb) {
@@ -16122,8 +16122,8 @@ var require_Channel = __commonJS({
     "use strict";
     var {
       Duplex: DuplexStream,
-      Readable: ReadableStream,
-      Writable: WritableStream
+      Readable: ReadableStream2,
+      Writable: WritableStream2
     } = __require("stream");
     var {
       CHANNEL_EXTENDED_DATATYPE: { STDERR }
@@ -16132,7 +16132,7 @@ var require_Channel = __commonJS({
     var PACKET_SIZE = 32 * 1024;
     var MAX_WINDOW = 2 * 1024 * 1024;
     var WINDOW_THRESHOLD = MAX_WINDOW / 2;
-    var ClientStderr = class extends ReadableStream {
+    var ClientStderr = class extends ReadableStream2 {
       constructor(channel, streamOpts) {
         super(streamOpts);
         this._channel = channel;
@@ -16145,7 +16145,7 @@ var require_Channel = __commonJS({
         }
       }
     };
-    var ServerStderr = class extends WritableStream {
+    var ServerStderr = class extends WritableStream2 {
       constructor(channel) {
         super({ highWaterMark: MAX_WINDOW });
         this._channel = channel;
@@ -16158,28 +16158,28 @@ var require_Channel = __commonJS({
         const id = outgoing.id;
         let window2 = outgoing.window;
         const len = data.length;
-        let p2 = 0;
+        let p = 0;
         if (outgoing.state !== "open")
           return;
-        while (len - p2 > 0 && window2 > 0) {
-          let sliceLen = len - p2;
+        while (len - p > 0 && window2 > 0) {
+          let sliceLen = len - p;
           if (sliceLen > window2)
             sliceLen = window2;
           if (sliceLen > packetSize)
             sliceLen = packetSize;
-          if (p2 === 0 && sliceLen === len)
+          if (p === 0 && sliceLen === len)
             protocol.channelExtData(id, data, STDERR);
           else
-            protocol.channelExtData(id, bufferSlice(data, p2, p2 + sliceLen), STDERR);
-          p2 += sliceLen;
+            protocol.channelExtData(id, bufferSlice(data, p, p + sliceLen), STDERR);
+          p += sliceLen;
           window2 -= sliceLen;
         }
         outgoing.window = window2;
-        if (len - p2 > 0) {
+        if (len - p > 0) {
           if (window2 === 0)
             channel._waitWindow = true;
-          if (p2 > 0)
-            channel._chunkErr = bufferSlice(data, p2, len);
+          if (p > 0)
+            channel._chunkErr = bufferSlice(data, p, len);
           else
             channel._chunkErr = data;
           channel._chunkcbErr = cb;
@@ -16240,28 +16240,28 @@ var require_Channel = __commonJS({
         const id = outgoing.id;
         let window2 = outgoing.window;
         const len = data.length;
-        let p2 = 0;
+        let p = 0;
         if (outgoing.state !== "open")
           return;
-        while (len - p2 > 0 && window2 > 0) {
-          let sliceLen = len - p2;
+        while (len - p > 0 && window2 > 0) {
+          let sliceLen = len - p;
           if (sliceLen > window2)
             sliceLen = window2;
           if (sliceLen > packetSize)
             sliceLen = packetSize;
-          if (p2 === 0 && sliceLen === len)
+          if (p === 0 && sliceLen === len)
             protocol.channelData(id, data);
           else
-            protocol.channelData(id, bufferSlice(data, p2, p2 + sliceLen));
-          p2 += sliceLen;
+            protocol.channelData(id, bufferSlice(data, p, p + sliceLen));
+          p += sliceLen;
           window2 -= sliceLen;
         }
         outgoing.window = window2;
-        if (len - p2 > 0) {
+        if (len - p > 0) {
           if (window2 === 0)
             this._waitWindow = true;
-          if (p2 > 0)
-            this._chunk = bufferSlice(data, p2, len);
+          if (p > 0)
+            this._chunk = bufferSlice(data, p, len);
           else
             this._chunk = data;
           this._chunkcb = cb;
@@ -16408,8 +16408,8 @@ var require_utils2 = __commonJS({
         channel.end();
       const chanCallbacks = channel._callbacks;
       channel._callbacks = [];
-      for (let i = 0; i < chanCallbacks.length; ++i)
-        chanCallbacks[i](true);
+      for (let i2 = 0; i2 < chanCallbacks.length; ++i2)
+        chanCallbacks[i2](true);
       if (channel.server) {
         if (!channel.readable || channel.destroyed || readState && readState.endEmitted) {
           channel.emit("close");
@@ -16462,9 +16462,9 @@ var require_utils2 = __commonJS({
           id = 0;
         } else {
           const channels = this._channels;
-          for (let i = 0; i < MAX_CHANNEL; ++i) {
-            if (channels[i] === void 0) {
-              id = i;
+          for (let i2 = 0; i2 < MAX_CHANNEL; ++i2) {
+            if (channels[i2] === void 0) {
+              id = i2;
               break;
             }
           }
@@ -16502,8 +16502,8 @@ var require_utils2 = __commonJS({
         this._count = 0;
         const chanIDs = Object.keys(channels);
         const client = this._client;
-        for (let i = 0; i < chanIDs.length; ++i) {
-          const id = +chanIDs[i];
+        for (let i2 = 0; i2 < chanIDs.length; ++i2) {
+          const id = +chanIDs[i2];
           const channel = channels[id];
           onCHANNEL_CLOSE(client, id, channel._channel || channel, err, true);
         }
@@ -16515,25 +16515,25 @@ var require_utils2 = __commonJS({
     })();
     function generateAlgorithmList(algoList, defaultList, supportedList) {
       if (Array.isArray(algoList) && algoList.length > 0) {
-        for (let i = 0; i < algoList.length; ++i) {
-          if (supportedList.indexOf(algoList[i]) === -1)
-            throw new Error(`Unsupported algorithm: ${algoList[i]}`);
+        for (let i2 = 0; i2 < algoList.length; ++i2) {
+          if (supportedList.indexOf(algoList[i2]) === -1)
+            throw new Error(`Unsupported algorithm: ${algoList[i2]}`);
         }
         return algoList;
       }
       if (typeof algoList === "object" && algoList !== null) {
         const keys = Object.keys(algoList);
         let list = defaultList;
-        for (let i = 0; i < keys.length; ++i) {
-          const key = keys[i];
+        for (let i2 = 0; i2 < keys.length; ++i2) {
+          const key = keys[i2];
           let val = algoList[key];
           switch (key) {
             case "append":
               if (!Array.isArray(val))
                 val = [val];
               if (Array.isArray(val)) {
-                for (let j2 = 0; j2 < val.length; ++j2) {
-                  const append = val[j2];
+                for (let j = 0; j < val.length; ++j) {
+                  const append = val[j];
                   if (typeof append === "string") {
                     if (!append || list.indexOf(append) !== -1)
                       continue;
@@ -16561,8 +16561,8 @@ var require_utils2 = __commonJS({
               if (!Array.isArray(val))
                 val = [val];
               if (Array.isArray(val)) {
-                for (let j2 = val.length; j2 >= 0; --j2) {
-                  const prepend = val[j2];
+                for (let j = val.length; j >= 0; --j) {
+                  const prepend = val[j];
                   if (typeof prepend === "string") {
                     if (!prepend || list.indexOf(prepend) !== -1)
                       continue;
@@ -16590,8 +16590,8 @@ var require_utils2 = __commonJS({
               if (!Array.isArray(val))
                 val = [val];
               if (Array.isArray(val)) {
-                for (let j2 = 0; j2 < val.length; ++j2) {
-                  const search = val[j2];
+                for (let j = 0; j < val.length; ++j) {
+                  const search = val[j];
                   if (typeof search === "string") {
                     if (!search)
                       continue;
@@ -16870,7 +16870,7 @@ var require_client = __commonJS({
         let sawHeader = false;
         if (this._protocol)
           this._protocol.cleanup();
-        const DEBUG_HANDLER = !debug ? void 0 : (p2, display, msg) => {
+        const DEBUG_HANDLER = !debug ? void 0 : (p, display, msg) => {
           debug(`Debug output from server: ${JSON.stringify(msg)}`);
         };
         let serverSigAlgs;
@@ -16909,7 +16909,7 @@ var require_client = __commonJS({
           hostVerifier,
           messageHandlers: {
             DEBUG: DEBUG_HANDLER,
-            DISCONNECT: (p2, reason, desc) => {
+            DISCONNECT: (p, reason, desc) => {
               if (reason !== DISCONNECT_REASON.BY_APPLICATION) {
                 if (!desc) {
                   desc = DISCONNECT_REASON_BY_VALUE[reason];
@@ -16922,11 +16922,11 @@ var require_client = __commonJS({
               }
               sock.end();
             },
-            SERVICE_ACCEPT: (p2, name) => {
+            SERVICE_ACCEPT: (p, name) => {
               if (name === "ssh-userauth")
                 tryNextAuth();
             },
-            EXT_INFO: (p2, exts) => {
+            EXT_INFO: (p, exts) => {
               if (serverSigAlgs === void 0) {
                 for (const ext of exts) {
                   if (ext.name === "server-sig-algs") {
@@ -16937,15 +16937,15 @@ var require_client = __commonJS({
                 serverSigAlgs = null;
               }
             },
-            USERAUTH_BANNER: (p2, msg) => {
+            USERAUTH_BANNER: (p, msg) => {
               this.emit("banner", msg);
             },
-            USERAUTH_SUCCESS: (p2) => {
+            USERAUTH_SUCCESS: (p) => {
               resetKA();
               clearTimeout(this._readyTimeout);
               this.emit("ready");
             },
-            USERAUTH_FAILURE: (p2, authMethods, partialSuccess) => {
+            USERAUTH_FAILURE: (p, authMethods, partialSuccess) => {
               if (curAuth.keyAlgos) {
                 const oldKeyAlgo = curAuth.keyAlgos[0][0];
                 if (debug)
@@ -16998,7 +16998,7 @@ var require_client = __commonJS({
               curAuthsLeft = authMethods;
               tryNextAuth();
             },
-            USERAUTH_PASSWD_CHANGEREQ: (p2, prompt) => {
+            USERAUTH_PASSWD_CHANGEREQ: (p, prompt) => {
               if (curAuth.type === "password") {
                 this.emit("change password", prompt, (newPassword) => {
                   proto.authPassword(
@@ -17009,7 +17009,7 @@ var require_client = __commonJS({
                 });
               }
             },
-            USERAUTH_PK_OK: (p2) => {
+            USERAUTH_PK_OK: (p) => {
               let keyAlgo;
               let hashAlgo;
               if (curAuth.keyAlgos)
@@ -17041,7 +17041,7 @@ var require_client = __commonJS({
                 });
               }
             },
-            USERAUTH_INFO_REQUEST: (p2, name, instructions, prompts) => {
+            USERAUTH_INFO_REQUEST: (p, name, instructions, prompts) => {
               if (curAuth.type === "keyboard-interactive") {
                 const nprompts = Array.isArray(prompts) ? prompts.length : 0;
                 if (nprompts === 0) {
@@ -17062,15 +17062,15 @@ var require_client = __commonJS({
                 );
               }
             },
-            REQUEST_SUCCESS: (p2, data) => {
+            REQUEST_SUCCESS: (p, data) => {
               if (callbacks.length)
                 callbacks.shift()(false, data);
             },
-            REQUEST_FAILURE: (p2) => {
+            REQUEST_FAILURE: (p) => {
               if (callbacks.length)
                 callbacks.shift()(true);
             },
-            GLOBAL_REQUEST: (p2, name, wantReply, data) => {
+            GLOBAL_REQUEST: (p, name, wantReply, data) => {
               switch (name) {
                 case "hostkeys-00@openssh.com":
                   hostKeysProve(this, data, (err, keys) => {
@@ -17086,10 +17086,10 @@ var require_client = __commonJS({
                     proto.requestFailure();
               }
             },
-            CHANNEL_OPEN: (p2, info) => {
+            CHANNEL_OPEN: (p, info) => {
               onCHANNEL_OPEN(this, info);
             },
-            CHANNEL_OPEN_CONFIRMATION: (p2, info) => {
+            CHANNEL_OPEN_CONFIRMATION: (p, info) => {
               const channel = this._chanMgr.get(info.recipient);
               if (typeof channel !== "function")
                 return;
@@ -17114,14 +17114,14 @@ var require_client = __commonJS({
               this._chanMgr.update(info.recipient, instance);
               channel(void 0, instance);
             },
-            CHANNEL_OPEN_FAILURE: (p2, recipient, reason, description) => {
+            CHANNEL_OPEN_FAILURE: (p, recipient, reason, description) => {
               const channel = this._chanMgr.get(recipient);
               if (typeof channel !== "function")
                 return;
               const info = { reason, description };
               onChannelOpenFailure(this, recipient, info, channel);
             },
-            CHANNEL_DATA: (p2, recipient, data) => {
+            CHANNEL_DATA: (p, recipient, data) => {
               const channel = this._chanMgr.get(recipient);
               if (typeof channel !== "object" || channel === null)
                 return;
@@ -17135,7 +17135,7 @@ var require_client = __commonJS({
               if (channel.incoming.window <= WINDOW_THRESHOLD)
                 windowAdjust(channel);
             },
-            CHANNEL_EXTENDED_DATA: (p2, recipient, data, type) => {
+            CHANNEL_EXTENDED_DATA: (p, recipient, data, type) => {
               if (type !== STDERR)
                 return;
               const channel = this._chanMgr.get(recipient);
@@ -17151,7 +17151,7 @@ var require_client = __commonJS({
               if (channel.incoming.window <= WINDOW_THRESHOLD)
                 windowAdjust(channel);
             },
-            CHANNEL_WINDOW_ADJUST: (p2, recipient, amount) => {
+            CHANNEL_WINDOW_ADJUST: (p, recipient, amount) => {
               const channel = this._chanMgr.get(recipient);
               if (typeof channel !== "object" || channel === null)
                 return;
@@ -17173,7 +17173,7 @@ var require_client = __commonJS({
                 }
               }
             },
-            CHANNEL_SUCCESS: (p2, recipient) => {
+            CHANNEL_SUCCESS: (p, recipient) => {
               const channel = this._chanMgr.get(recipient);
               if (typeof channel !== "object" || channel === null)
                 return;
@@ -17181,7 +17181,7 @@ var require_client = __commonJS({
               if (channel._callbacks.length)
                 channel._callbacks.shift()(false);
             },
-            CHANNEL_FAILURE: (p2, recipient) => {
+            CHANNEL_FAILURE: (p, recipient) => {
               const channel = this._chanMgr.get(recipient);
               if (typeof channel !== "object" || channel === null)
                 return;
@@ -17189,7 +17189,7 @@ var require_client = __commonJS({
               if (channel._callbacks.length)
                 channel._callbacks.shift()(true);
             },
-            CHANNEL_REQUEST: (p2, recipient, type, wantReply, data) => {
+            CHANNEL_REQUEST: (p, recipient, type, wantReply, data) => {
               const channel = this._chanMgr.get(recipient);
               if (typeof channel !== "object" || channel === null)
                 return;
@@ -17211,9 +17211,9 @@ var require_client = __commonJS({
                   return;
               }
               if (wantReply)
-                p2.channelFailure(channel.outgoing.id);
+                p.channelFailure(channel.outgoing.id);
             },
-            CHANNEL_EOF: (p2, recipient) => {
+            CHANNEL_EOF: (p, recipient) => {
               const channel = this._chanMgr.get(recipient);
               if (typeof channel !== "object" || channel === null)
                 return;
@@ -17225,7 +17225,7 @@ var require_client = __commonJS({
               if (channel.stderr.readable)
                 channel.stderr.push(null);
             },
-            CHANNEL_CLOSE: (p2, recipient) => {
+            CHANNEL_CLOSE: (p, recipient) => {
               onCHANNEL_CLOSE(this, recipient, this._chanMgr.get(recipient));
             }
           }
@@ -17335,8 +17335,8 @@ var require_client = __commonJS({
           const callbacks_ = callbacks;
           callbacks = this._callbacks = [];
           const err = new Error("No response from server");
-          for (let i = 0; i < callbacks_.length; ++i)
-            callbacks_[i](err);
+          for (let i2 = 0; i2 < callbacks_.length; ++i2)
+            callbacks_[i2](err);
           this._chanMgr.cleanup(err);
         });
         let curAuth;
@@ -18195,8 +18195,8 @@ var require_client = __commonJS({
         });
       }
       const keys = Object.keys(env || {});
-      for (let i = 0; i < keys.length; ++i) {
-        const key = keys[i];
+      for (let i2 = 0; i2 < keys.length; ++i2) {
+        const key = keys[i2];
         const val = env[key];
         chan._client._protocol.env(chan.outgoing.id, key, val, wantReply);
       }
@@ -18391,13 +18391,13 @@ var require_client = __commonJS({
             const verifyData = Buffer.allocUnsafe(
               4 + 29 + 4 + sessionID.length + 4 + keyPublic.length
             );
-            let p2 = 0;
-            writeUInt32BE(verifyData, 29, p2);
-            verifyData.utf8Write("hostkeys-prove-00@openssh.com", p2 += 4, 29);
-            writeUInt32BE(verifyData, sessionID.length, p2 += 29);
-            bufferCopy(sessionID, verifyData, 0, sessionID.length, p2 += 4);
-            writeUInt32BE(verifyData, keyPublic.length, p2 += sessionID.length);
-            bufferCopy(keyPublic, verifyData, 0, keyPublic.length, p2 += 4);
+            let p = 0;
+            writeUInt32BE(verifyData, 29, p);
+            verifyData.utf8Write("hostkeys-prove-00@openssh.com", p += 4, 29);
+            writeUInt32BE(verifyData, sessionID.length, p += 29);
+            bufferCopy(sessionID, verifyData, 0, sessionID.length, p += 4);
+            writeUInt32BE(verifyData, keyPublic.length, p += sessionID.length);
+            bufferCopy(keyPublic, verifyData, 0, keyPublic.length, p += 4);
             if (!(value = sigSSHToASN1(value, type)))
               continue;
             if (key.verify(verifyData, value, algo) === true)
@@ -18613,10 +18613,10 @@ var require_server = __commonJS({
         } else if (typeof cb !== "function") {
           cb = void 0;
         }
-        for (let i = 0; i < prompts.length; ++i) {
-          if (typeof prompts[i] === "string") {
-            prompts[i] = {
-              prompt: prompts[i],
+        for (let i2 = 0; i2 < prompts.length; ++i2) {
+          if (typeof prompts[i2] === "string") {
+            prompts[i2] = {
+              prompt: prompts[i2],
               echo: true
             };
           }
@@ -18712,12 +18712,12 @@ var require_server = __commonJS({
           DEFAULT_SERVER_HOST_KEY,
           SUPPORTED_SERVER_HOST_KEY
         );
-        for (let i = 0; i < hostKeys_.length; ++i) {
+        for (let i2 = 0; i2 < hostKeys_.length; ++i2) {
           let privateKey;
-          if (Buffer.isBuffer(hostKeys_[i]) || typeof hostKeys_[i] === "string")
-            privateKey = parseKey(hostKeys_[i]);
+          if (Buffer.isBuffer(hostKeys_[i2]) || typeof hostKeys_[i2] === "string")
+            privateKey = parseKey(hostKeys_[i2]);
           else
-            privateKey = parseKey(hostKeys_[i].key, hostKeys_[i].passphrase);
+            privateKey = parseKey(hostKeys_[i2].key, hostKeys_[i2].passphrase);
           if (privateKey instanceof Error)
             throw new Error(`Cannot parse privateKey: ${privateKey.message}`);
           if (Array.isArray(privateKey)) {
@@ -18862,7 +18862,7 @@ var require_server = __commonJS({
         function onClientPreHeaderError(err) {
         }
         this.on("error", onClientPreHeaderError);
-        const DEBUG_HANDLER = !debug ? void 0 : (p2, display, msg) => {
+        const DEBUG_HANDLER = !debug ? void 0 : (p, display, msg) => {
           debug(`Debug output from client: ${JSON.stringify(msg)}`);
         };
         const kaIntvl = typeof srvCfg.keepaliveInterval === "number" && isFinite(srvCfg.keepaliveInterval) && srvCfg.keepaliveInterval > 0 ? srvCfg.keepaliveInterval : typeof Server.KEEPALIVE_CLIENT_INTERVAL === "number" && isFinite(Server.KEEPALIVE_CLIENT_INTERVAL) && Server.KEEPALIVE_CLIENT_INTERVAL > 0 ? Server.KEEPALIVE_CLIENT_INTERVAL : -1;
@@ -18936,7 +18936,7 @@ var require_server = __commonJS({
           debug,
           messageHandlers: {
             DEBUG: DEBUG_HANDLER,
-            DISCONNECT: (p2, reason, desc) => {
+            DISCONNECT: (p, reason, desc) => {
               if (reason !== DISCONNECT_REASON.BY_APPLICATION) {
                 if (!desc) {
                   desc = DISCONNECT_REASON_BY_VALUE[reason];
@@ -18949,7 +18949,7 @@ var require_server = __commonJS({
               }
               socket.end();
             },
-            CHANNEL_OPEN: (p2, info) => {
+            CHANNEL_OPEN: (p, info) => {
               if (info.type === "session" && this.noMoreSessions || !this.authenticated) {
                 const reasonCode = CHANNEL_OPEN_FAILURE.ADMINISTRATIVELY_PROHIBITED;
                 return proto.channelOpenFail(info.sender, reasonCode);
@@ -19088,7 +19088,7 @@ var require_server = __commonJS({
               }
               reject();
             },
-            CHANNEL_OPEN_CONFIRMATION: (p2, info) => {
+            CHANNEL_OPEN_CONFIRMATION: (p, info) => {
               const channel = this._chanMgr.get(info.recipient);
               if (typeof channel !== "function")
                 return;
@@ -19111,14 +19111,14 @@ var require_server = __commonJS({
               this._chanMgr.update(info.recipient, instance);
               channel(void 0, instance);
             },
-            CHANNEL_OPEN_FAILURE: (p2, recipient, reason, description) => {
+            CHANNEL_OPEN_FAILURE: (p, recipient, reason, description) => {
               const channel = this._chanMgr.get(recipient);
               if (typeof channel !== "function")
                 return;
               const info = { reason, description };
               onChannelOpenFailure(this, recipient, info, channel);
             },
-            CHANNEL_DATA: (p2, recipient, data) => {
+            CHANNEL_DATA: (p, recipient, data) => {
               let channel = this._chanMgr.get(recipient);
               if (typeof channel !== "object" || channel === null)
                 return;
@@ -19137,9 +19137,9 @@ var require_server = __commonJS({
               if (channel.incoming.window <= WINDOW_THRESHOLD)
                 windowAdjust(channel);
             },
-            CHANNEL_EXTENDED_DATA: (p2, recipient, data, type) => {
+            CHANNEL_EXTENDED_DATA: (p, recipient, data, type) => {
             },
-            CHANNEL_WINDOW_ADJUST: (p2, recipient, amount) => {
+            CHANNEL_WINDOW_ADJUST: (p, recipient, amount) => {
               let channel = this._chanMgr.get(recipient);
               if (typeof channel !== "object" || channel === null)
                 return;
@@ -19166,7 +19166,7 @@ var require_server = __commonJS({
                 }
               }
             },
-            CHANNEL_SUCCESS: (p2, recipient) => {
+            CHANNEL_SUCCESS: (p, recipient) => {
               let channel = this._chanMgr.get(recipient);
               if (typeof channel !== "object" || channel === null)
                 return;
@@ -19178,7 +19178,7 @@ var require_server = __commonJS({
               if (channel._callbacks.length)
                 channel._callbacks.shift()(false);
             },
-            CHANNEL_FAILURE: (p2, recipient) => {
+            CHANNEL_FAILURE: (p, recipient) => {
               let channel = this._chanMgr.get(recipient);
               if (typeof channel !== "object" || channel === null)
                 return;
@@ -19190,7 +19190,7 @@ var require_server = __commonJS({
               if (channel._callbacks.length)
                 channel._callbacks.shift()(true);
             },
-            CHANNEL_REQUEST: (p2, recipient, type, wantReply, data) => {
+            CHANNEL_REQUEST: (p, recipient, type, wantReply, data) => {
               const session = this._chanMgr.get(recipient);
               if (typeof session !== "object" || session === null)
                 return;
@@ -19359,7 +19359,7 @@ var require_server = __commonJS({
               );
               reject && reject();
             },
-            CHANNEL_EOF: (p2, recipient) => {
+            CHANNEL_EOF: (p, recipient) => {
               let channel = this._chanMgr.get(recipient);
               if (typeof channel !== "object" || channel === null)
                 return;
@@ -19379,7 +19379,7 @@ var require_server = __commonJS({
               if (channel.readable)
                 channel.push(null);
             },
-            CHANNEL_CLOSE: (p2, recipient) => {
+            CHANNEL_CLOSE: (p, recipient) => {
               let channel = this._chanMgr.get(recipient);
               if (typeof channel !== "object" || channel === null)
                 return;
@@ -19393,7 +19393,7 @@ var require_server = __commonJS({
               onCHANNEL_CLOSE(this, recipient, channel);
             },
             // Begin service/auth-related ==========================================
-            SERVICE_REQUEST: (p2, service) => {
+            SERVICE_REQUEST: (p, service) => {
               if (exchanges === 0 || acceptedAuthSvc || this.authenticated || service !== "ssh-userauth") {
                 proto.disconnect(DISCONNECT_REASON.SERVICE_NOT_AVAILABLE);
                 socket.end();
@@ -19402,7 +19402,7 @@ var require_server = __commonJS({
               acceptedAuthSvc = true;
               proto.serviceAccept(service);
             },
-            USERAUTH_REQUEST: (p2, username, service, method, methodData) => {
+            USERAUTH_REQUEST: (p, username, service, method, methodData) => {
               if (exchanges === 0 || this.authenticated || authCtx && (authCtx.username !== username || authCtx.service !== service) || method !== "password" && method !== "publickey" && method !== "hostbased" && method !== "keyboard-interactive" && method !== "none" || pendingAuths.length === MAX_PENDING_AUTHS) {
                 proto.disconnect(DISCONNECT_REASON.PROTOCOL_ERROR);
                 socket.end();
@@ -19484,12 +19484,12 @@ var require_server = __commonJS({
               else
                 authCtx.reject();
             },
-            USERAUTH_INFO_RESPONSE: (p2, responses) => {
+            USERAUTH_INFO_RESPONSE: (p, responses) => {
               if (authCtx && authCtx instanceof KeyboardAuthContext)
                 authCtx._onInfoResponse(responses);
             },
             // End service/auth-related ============================================
-            GLOBAL_REQUEST: (p2, name, wantReply, data) => {
+            GLOBAL_REQUEST: (p, name, wantReply, data) => {
               const reply = {
                 type: null,
                 buf: null
@@ -19776,14 +19776,14 @@ var require_keygen = __commonJS({
           const n = reader.readString(Ber.Integer, true);
           const e = reader.readString(Ber.Integer, true);
           const d = reader.readString(Ber.Integer, true);
-          const p2 = reader.readString(Ber.Integer, true);
-          const q2 = reader.readString(Ber.Integer, true);
+          const p = reader.readString(Ber.Integer, true);
+          const q = reader.readString(Ber.Integer, true);
           reader.readString(Ber.Integer, true);
           reader.readString(Ber.Integer, true);
           const iqmp = reader.readString(Ber.Integer, true);
           const keyName = Buffer.from("ssh-rsa");
           const privBuf = Buffer.allocUnsafe(
-            4 + keyName.length + 4 + n.length + 4 + e.length + 4 + d.length + 4 + iqmp.length + 4 + p2.length + 4 + q2.length
+            4 + keyName.length + 4 + n.length + 4 + e.length + 4 + d.length + 4 + iqmp.length + 4 + p.length + 4 + q.length
           );
           let pos = 0;
           privBuf.writeUInt32BE(keyName.length, pos += 0);
@@ -19796,10 +19796,10 @@ var require_keygen = __commonJS({
           privBuf.set(d, pos += 4);
           privBuf.writeUInt32BE(iqmp.length, pos += d.length);
           privBuf.set(iqmp, pos += 4);
-          privBuf.writeUInt32BE(p2.length, pos += iqmp.length);
-          privBuf.set(p2, pos += 4);
-          privBuf.writeUInt32BE(q2.length, pos += p2.length);
-          privBuf.set(q2, pos += 4);
+          privBuf.writeUInt32BE(p.length, pos += iqmp.length);
+          privBuf.set(p, pos += 4);
+          privBuf.writeUInt32BE(q.length, pos += p.length);
+          privBuf.set(q, pos += 4);
           const pubBuf = Buffer.allocUnsafe(
             4 + keyName.length + 4 + e.length + 4 + n.length
           );
@@ -19821,10 +19821,10 @@ var require_keygen = __commonJS({
           reader.readOID();
           let pubBin = reader.readString(Ber.BitString, true);
           {
-            let i = 0;
-            for (; i < pubBin.length && pubBin[i] === 0; ++i) ;
-            if (i > 0)
-              pubBin = pubBin.slice(i);
+            let i2 = 0;
+            for (; i2 < pubBin.length && pubBin[i2] === 0; ++i2) ;
+            if (i2 > 0)
+              pubBin = pubBin.slice(i2);
           }
           reader = new Ber.Reader(priv);
           reader.readSequence();
@@ -19890,10 +19890,10 @@ var require_keygen = __commonJS({
             throw new Error("Bad ED25519 public OID");
           let pubBin = reader.readString(Ber.BitString, true);
           {
-            let i = 0;
-            for (; i < pubBin.length && pubBin[i] === 0; ++i) ;
-            if (i > 0)
-              pubBin = pubBin.slice(i);
+            let i2 = 0;
+            for (; i2 < pubBin.length && pubBin[i2] === 0; ++i2) ;
+            if (i2 > 0)
+              pubBin = pubBin.slice(i2);
           }
           reader = new Ber.Reader(priv);
           reader.readSequence();
@@ -20005,8 +20005,8 @@ var require_keygen = __commonJS({
           const commentBin = Buffer.from(comment);
           const privBlobLen = 4 + 4 + parsed.priv.length + 4 + commentBin.length;
           let padding = [];
-          for (let i = 1; (privBlobLen + padding.length) % blockLen; ++i)
-            padding.push(i & 255);
+          for (let i2 = 1; (privBlobLen + padding.length) % blockLen; ++i2)
+            padding.push(i2 & 255);
           padding = Buffer.from(padding);
           let privBlob = Buffer.allocUnsafe(privBlobLen + padding.length);
           let extra;
@@ -20224,8 +20224,8 @@ var PATTERNS = [
 ];
 function redact(message) {
   let out = message;
-  for (const [re2, replacement] of PATTERNS) {
-    out = out.replace(re2, replacement);
+  for (const [re, replacement] of PATTERNS) {
+    out = out.replace(re, replacement);
   }
   for (const secret of secrets) {
     if (out.includes(secret)) {
@@ -20290,7 +20290,7 @@ import * as path from "node:path";
 var SAFE_ABS_DIR_RE = /^\/[A-Za-z0-9_.\-/]*$/;
 function assertSafeRemoteDir(dir) {
   const trimmed = dir.length > 1 ? dir.replace(/\/+$/, "") : dir;
-  if (!SAFE_ABS_DIR_RE.test(trimmed) || trimmed.split("/").some((s3) => s3 === ".." || s3 === ".")) {
+  if (!SAFE_ABS_DIR_RE.test(trimmed) || trimmed.split("/").some((s) => s === ".." || s === ".")) {
     throw new LocalDockError(`Unsafe remote directory: ${JSON.stringify(dir)}`, "UNSAFE_INPUT", false);
   }
   return trimmed;
@@ -20323,8 +20323,8 @@ function localJoin(siteDir, relPath2) {
   }
   return full;
 }
-function remoteDirname(p2) {
-  return path.posix.dirname(p2);
+function remoteDirname(p) {
+  return path.posix.dirname(p);
 }
 async function assertRealDocroot(sftp, docroot) {
   const root = assertSafeRemoteDir(docroot);
@@ -20360,40 +20360,40 @@ var PathMatcher = class {
   }
   /** True when `relPath` should be skipped. Pass `isDirectory` for directories. */
   excludes(relPath2, isDirectory = false) {
-    if (this.reinclude.some((re2) => re2.test(relPath2))) {
+    if (this.reinclude.some((re) => re.test(relPath2))) {
       return false;
     }
-    if (isDirectory && this.reincludePrefixes.some((p2) => p2 === relPath2 || p2.startsWith(relPath2 + "/"))) {
+    if (isDirectory && this.reincludePrefixes.some((p) => p === relPath2 || p.startsWith(relPath2 + "/"))) {
       return false;
     }
-    return this.include.some((re2) => re2.test(relPath2) || isDirectory && re2.test(relPath2 + "/"));
+    return this.include.some((re) => re.test(relPath2) || isDirectory && re.test(relPath2 + "/"));
   }
 };
 function globToRegExp(glob) {
   const anchored = glob.includes("/");
   const body = glob.replace(/^\/+/, "");
-  let re2 = "";
-  for (let i = 0; i < body.length; i++) {
-    const ch = body[i];
+  let re = "";
+  for (let i2 = 0; i2 < body.length; i2++) {
+    const ch = body[i2];
     if (ch === "*") {
-      if (body[i + 1] === "*") {
-        if (body[i + 2] === "/") {
-          re2 += "(?:.*/)?";
-          i += 2;
+      if (body[i2 + 1] === "*") {
+        if (body[i2 + 2] === "/") {
+          re += "(?:.*/)?";
+          i2 += 2;
         } else {
-          re2 += ".*";
-          i += 1;
+          re += ".*";
+          i2 += 1;
         }
       } else {
-        re2 += "[^/]*";
+        re += "[^/]*";
       }
     } else if (ch === "?") {
-      re2 += "[^/]";
+      re += "[^/]";
     } else {
-      re2 += ch.replace(/[.+^${}()|[\]\\]/g, "\\$&");
+      re += ch.replace(/[.+^${}()|[\]\\]/g, "\\$&");
     }
   }
-  return new RegExp(anchored ? `^${re2}$` : `(^|/)${re2}$`);
+  return new RegExp(anchored ? `^${re}$` : `(^|/)${re}$`);
 }
 
 // packages/core/dist/util/concurrency.js
@@ -20421,12 +20421,12 @@ async function mapLimit(items, limit, worker, signal) {
 function formatBytes(bytes) {
   const units = ["B", "KB", "MB", "GB", "TB"];
   let n = bytes;
-  let i = 0;
-  while (n >= 1024 && i < units.length - 1) {
+  let i2 = 0;
+  while (n >= 1024 && i2 < units.length - 1) {
     n /= 1024;
-    i++;
+    i2++;
   }
-  return `${i === 0 || n >= 100 ? Math.round(n) : n.toFixed(1)} ${units[i]}`;
+  return `${i2 === 0 || n >= 100 ? Math.round(n) : n.toFixed(1)} ${units[i2]}`;
 }
 function byteCounter(onProgress, total, everyMs = 250) {
   let bytes = 0;
@@ -20470,8 +20470,8 @@ async function retryTransient(fn, platform = process.platform) {
     }
   }
 }
-function renameRetry(from, to2) {
-  return retryTransient(() => fs.rename(from, to2));
+function renameRetry(from, to) {
+  return retryTransient(() => fs.rename(from, to));
 }
 async function writeFileAtomic(file2, data, mode = 384) {
   const tmp = `${file2}.${process.pid}-${randomBytes(4).toString("hex")}.tmp`;
@@ -20593,7 +20593,7 @@ var SshConnection = class _SshConnection {
         config2.password = target.auth.password;
         break;
       case "keys-then-agent": {
-        const keys = await Promise.all(target.auth.keyPaths.map((p2) => fs2.readFile(p2).catch(() => null)));
+        const keys = await Promise.all(target.auth.keyPaths.map((p) => fs2.readFile(p).catch(() => null)));
         const agent = defaultAgent();
         if (agent)
           config2.agent = agent;
@@ -20709,7 +20709,7 @@ var SshConnection = class _SshConnection {
   }
   async sftp() {
     if (!this.sftpSession) {
-      this.sftpSession = await this.call((resolve5, reject) => this.client.sftp((err, s3) => err ? reject(normalizeError(err)) : resolve5(s3)));
+      this.sftpSession = await this.call((resolve5, reject) => this.client.sftp((err, s) => err ? reject(normalizeError(err)) : resolve5(s)));
     }
     return new SftpFs(this.sftpSession, (run) => this.call(run));
   }
@@ -20734,8 +20734,8 @@ function toStat(attrs) {
 var SftpFs = class {
   s;
   onConnection;
-  constructor(s3, onConnection) {
-    this.s = s3;
+  constructor(s, onConnection) {
+    this.s = s;
     this.onConnection = onConnection;
   }
   call(fn) {
@@ -20755,21 +20755,21 @@ var SftpFs = class {
       };
     });
   }
-  async stat(p2) {
-    return toStat(await this.call((cb) => this.s.lstat(p2, cb)));
+  async stat(p) {
+    return toStat(await this.call((cb) => this.s.lstat(p, cb)));
   }
-  async readFile(p2, maxBytes = 5 * 1024 * 1024) {
-    const st2 = await this.stat(p2);
+  async readFile(p, maxBytes = 5 * 1024 * 1024) {
+    const st2 = await this.stat(p);
     if (!st2.isFile) {
-      throw new LocalDockError(`${p2} is not a regular file`, "UNSAFE_INPUT");
+      throw new LocalDockError(`${p} is not a regular file`, "UNSAFE_INPUT");
     }
     if (st2.size > maxBytes) {
-      throw new LocalDockError(`${p2} is larger than ${maxBytes} bytes`, "UNSAFE_INPUT");
+      throw new LocalDockError(`${p} is larger than ${maxBytes} bytes`, "UNSAFE_INPUT");
     }
-    return this.call((cb) => this.s.readFile(p2, cb));
+    return this.call((cb) => this.s.readFile(p, cb));
   }
-  writeFile(p2, data, mode = 384) {
-    return this.call((cb) => this.s.writeFile(p2, data, { mode }, (err) => cb(err)));
+  writeFile(p, data, mode = 384) {
+    return this.call((cb) => this.s.writeFile(p, data, { mode }, (err) => cb(err)));
   }
   async download(remotePath, localPath) {
     await fs2.mkdir(path2.dirname(localPath), { recursive: true });
@@ -20790,9 +20790,9 @@ var SftpFs = class {
       throw err;
     }
   }
-  async unlink(p2) {
+  async unlink(p) {
     try {
-      await this.call((cb) => this.s.unlink(p2, (err) => cb(err)));
+      await this.call((cb) => this.s.unlink(p, (err) => cb(err)));
     } catch (err) {
       if (!/No such file/i.test(String(err.message))) {
         throw err;
@@ -20817,8 +20817,8 @@ var SftpFs = class {
       }
     }
   }
-  realpath(p2) {
-    return this.call((cb) => this.s.realpath(p2, cb));
+  realpath(p) {
+    return this.call((cb) => this.s.realpath(p, cb));
   }
 };
 
@@ -20844,17 +20844,17 @@ function lineSplitter(onLine) {
   };
 }
 function resolveProgram(command, env = process.env, platform = process.platform) {
-  const p2 = platform === "win32" ? path3.win32 : path3.posix;
+  const p = platform === "win32" ? path3.win32 : path3.posix;
   if (command.includes("/") || command.includes("\\"))
     return command;
   const pathVar = Object.entries(env).find(([k2]) => k2.toUpperCase() === "PATH")?.[1] ?? "";
   const exts = platform === "win32" ? /\.(exe|com)$/i.test(command) ? [""] : [".exe", ".com"] : [""];
   for (const dir of pathVar.split(platform === "win32" ? ";" : ":")) {
     const clean = dir.trim().replace(/^"(.*)"$/, "$1");
-    if (!clean || !p2.isAbsolute(clean))
+    if (!clean || !p.isAbsolute(clean))
       continue;
     for (const ext of exts) {
-      const candidate = p2.join(clean, command + ext);
+      const candidate = p.join(clean, command + ext);
       try {
         if (statSync(candidate).isFile())
           return candidate;
@@ -20912,8 +20912,8 @@ function isSafeSshAlias(alias) {
 function home() {
   return os.homedir();
 }
-function expandHome(p2) {
-  return p2 === "~" ? home() : p2.startsWith("~/") || p2.startsWith("~\\") ? path4.join(home(), p2.slice(2)) : p2;
+function expandHome(p) {
+  return p === "~" ? home() : p.startsWith("~/") || p.startsWith("~\\") ? path4.join(home(), p.slice(2)) : p;
 }
 function sshTool(name, platform = process.platform) {
   if (platform === "win32") {
@@ -20945,11 +20945,11 @@ async function listSshConfigAliases(configFile = path4.join(home(), ".ssh", "con
   const aliases = [];
   for (const raw of text.split(/\r?\n/)) {
     const line = raw.replace(/#.*/, "").trim();
-    const m2 = /^(\w+)\s*=?\s*(.*)$/.exec(line);
-    if (!m2)
+    const m = /^(\w+)\s*=?\s*(.*)$/.exec(line);
+    if (!m)
       continue;
-    const key = m2[1].toLowerCase();
-    const args = m2[2].split(/\s+/).filter(Boolean).map((a) => a.replace(/^"(.*)"$/, "$1"));
+    const key = m[1].toLowerCase();
+    const args = m[2].split(/\s+/).filter(Boolean).map((a) => a.replace(/^"(.*)"$/, "$1"));
     if (key === "host") {
       for (const a of args)
         if (!/[*?!]/.test(a) && isSafeSshAlias(a))
@@ -20968,9 +20968,9 @@ async function expandInclude(pattern) {
   const base = path4.basename(full);
   if (!base.includes("*"))
     return [full];
-  const re2 = new RegExp(`^${base.split("*").map((s3) => s3.replace(/[.+?^${}()|[\]\\]/g, "\\$&")).join(".*")}$`);
+  const re = new RegExp(`^${base.split("*").map((s) => s.replace(/[.+?^${}()|[\]\\]/g, "\\$&")).join(".*")}$`);
   try {
-    return (await fs3.readdir(path4.dirname(full))).filter((n) => re2.test(n)).sort().map((n) => path4.join(path4.dirname(full), n));
+    return (await fs3.readdir(path4.dirname(full))).filter((n) => re.test(n)).sort().map((n) => path4.join(path4.dirname(full), n));
   } catch {
     return [];
   }
@@ -20978,17 +20978,17 @@ async function expandInclude(pattern) {
 function parseSshG(alias, output2, exists = existsSync) {
   const values = /* @__PURE__ */ new Map();
   for (const line of output2.split(/\r?\n/)) {
-    const i = line.indexOf(" ");
-    if (i <= 0)
+    const i2 = line.indexOf(" ");
+    if (i2 <= 0)
       continue;
-    const key = line.slice(0, i).toLowerCase();
-    values.set(key, [...values.get(key) ?? [], line.slice(i + 1).trim()]);
+    const key = line.slice(0, i2).toLowerCase();
+    values.set(key, [...values.get(key) ?? [], line.slice(i2 + 1).trim()]);
   }
   const one = (k2) => values.get(k2)?.[0];
   const hostname3 = one("hostname") ?? alias;
   const port = Number(one("port") ?? 22) || 22;
   const user = one("user") ?? os.userInfo().username;
-  const identityFiles = (values.get("identityfile") ?? []).map(expandHome).filter((p2) => exists(p2));
+  const identityFiles = (values.get("identityfile") ?? []).map(expandHome).filter((p) => exists(p));
   const alias2 = one("hostkeyalias");
   const knownHostsName = alias2 && alias2 !== "none" ? alias2 : port === 22 ? hostname3 : `[${hostname3}]:${port}`;
   const knownHostsFiles = [...(one("userknownhostsfile") ?? "~/.ssh/known_hosts").split(/\s+/), ...(one("globalknownhostsfile") ?? "").split(/\s+/)].filter(Boolean).map(expandHome);
@@ -21877,8 +21877,8 @@ function promiseAllObject(promisesObj) {
   const promises = keys.map((key) => promisesObj[key]);
   return Promise.all(promises).then((results) => {
     const resolvedObj = {};
-    for (let i = 0; i < keys.length; i++) {
-      resolvedObj[keys[i]] = results[i];
+    for (let i2 = 0; i2 < keys.length; i2++) {
+      resolvedObj[keys[i2]] = results[i2];
     }
     return resolvedObj;
   });
@@ -21886,7 +21886,7 @@ function promiseAllObject(promisesObj) {
 function randomString(length = 10) {
   const chars = "abcdefghijklmnopqrstuvwxyz";
   let str = "";
-  for (let i = 0; i < length; i++) {
+  for (let i2 = 0; i2 < length; i2++) {
     str += chars[Math.floor(Math.random() * chars.length)];
   }
   return str;
@@ -21910,8 +21910,8 @@ var allowsEval = /* @__PURE__ */ cached(() => {
     return false;
   }
   try {
-    const F2 = Function;
-    new F2("");
+    const F = Function;
+    new F("");
     return true;
   } catch (_2) {
     return false;
@@ -22190,21 +22190,21 @@ function required(Class2, schema, mask) {
   ));
   return clone(schema, mergeDefs(schema._zod.def, { shape: newShape }));
 }
-function aborted(x, startIndex = 0) {
-  if (x.aborted === true)
+function aborted(x2, startIndex = 0) {
+  if (x2.aborted === true)
     return true;
-  for (let i = startIndex; i < x.issues.length; i++) {
-    if (x.issues[i]?.continue !== true) {
+  for (let i2 = startIndex; i2 < x2.issues.length; i2++) {
+    if (x2.issues[i2]?.continue !== true) {
       return true;
     }
   }
   return false;
 }
-function explicitlyAborted(x, startIndex = 0) {
-  if (x.aborted === true)
+function explicitlyAborted(x2, startIndex = 0) {
+  if (x2.aborted === true)
     return true;
-  for (let i = startIndex; i < x.issues.length; i++) {
-    if (x.issues[i]?.continue === false) {
+  for (let i2 = startIndex; i2 < x2.issues.length; i2++) {
+    if (x2.issues[i2]?.continue === false) {
       return true;
     }
   }
@@ -22235,8 +22235,8 @@ function sizeCaps(defChecks) {
 }
 function attachSchema(issues, start, inst) {
   var _a3;
-  for (let i = start; i < issues.length; i++) {
-    (_a3 = issues[i]).schema ?? (_a3.schema = inst);
+  for (let i2 = start; i2 < issues.length; i2++) {
+    (_a3 = issues[i2]).schema ?? (_a3.schema = inst);
   }
 }
 function finalizeIssue(iss, ctx, config2) {
@@ -22278,10 +22278,10 @@ function codePointLength(str) {
   if (!highSurrogate.test(str))
     return units;
   let count = units;
-  for (let i = 0; i < units - 1; i++) {
-    if ((str.charCodeAt(i) & 64512) === 55296 && (str.charCodeAt(i + 1) & 64512) === 56320) {
+  for (let i2 = 0; i2 < units - 1; i2++) {
+    if ((str.charCodeAt(i2) & 64512) === 55296 && (str.charCodeAt(i2 + 1) & 64512) === 56320) {
       count--;
-      i++;
+      i2++;
     }
   }
   return count;
@@ -22334,15 +22334,15 @@ function cleanEnum(obj) {
 function base64ToUint8Array(base643) {
   const binaryString = atob(base643);
   const bytes = new Uint8Array(binaryString.length);
-  for (let i = 0; i < binaryString.length; i++) {
-    bytes[i] = binaryString.charCodeAt(i);
+  for (let i2 = 0; i2 < binaryString.length; i2++) {
+    bytes[i2] = binaryString.charCodeAt(i2);
   }
   return bytes;
 }
 function uint8ArrayToBase64(bytes) {
   let binaryString = "";
-  for (let i = 0; i < bytes.length; i++) {
-    binaryString += String.fromCharCode(bytes[i]);
+  for (let i2 = 0; i2 < bytes.length; i2++) {
+    binaryString += String.fromCharCode(bytes[i2]);
   }
   return btoa(binaryString);
 }
@@ -22360,8 +22360,8 @@ function hexToUint8Array(hex3) {
     throw new Error("Invalid hex string length");
   }
   const bytes = new Uint8Array(cleanHex.length / 2);
-  for (let i = 0; i < cleanHex.length; i += 2) {
-    bytes[i / 2] = Number.parseInt(cleanHex.slice(i, i + 2), 16);
+  for (let i2 = 0; i2 < cleanHex.length; i2 += 2) {
+    bytes[i2 / 2] = Number.parseInt(cleanHex.slice(i2, i2 + 2), 16);
   }
   return bytes;
 }
@@ -22690,14 +22690,14 @@ function formatError(error62, mapper = (issue2) => issue2.message) {
           fieldErrors._errors.push(mapper(issue2));
         } else {
           let curr = fieldErrors;
-          let i = 0;
-          while (i < fullpath.length) {
-            const el = fullpath[i];
-            const terminal = i === fullpath.length - 1;
+          let i2 = 0;
+          while (i2 < fullpath.length) {
+            const el = fullpath[i2];
+            const terminal = i2 === fullpath.length - 1;
             if (el === "_errors") {
               if (terminal)
                 curr._errors.push(mapper(issue2));
-              i++;
+              i2++;
               continue;
             }
             if (!Object.prototype.hasOwnProperty.call(curr, el)) {
@@ -22713,7 +22713,7 @@ function formatError(error62, mapper = (issue2) => issue2.message) {
               node2._errors.push(mapper(issue2));
             }
             curr = node2;
-            i++;
+            i2++;
           }
         }
       }
@@ -22740,10 +22740,10 @@ function treeifyError(error62, mapper = (issue2) => issue2.message) {
           continue;
         }
         let curr = result;
-        let i = 0;
-        while (i < fullpath.length) {
-          const el = fullpath[i];
-          const terminal = i === fullpath.length - 1;
+        let i2 = 0;
+        while (i2 < fullpath.length) {
+          const el = fullpath[i2];
+          const terminal = i2 === fullpath.length - 1;
           if (typeof el === "string") {
             curr.properties ?? (curr.properties = {});
             if (!Object.prototype.hasOwnProperty.call(curr.properties, el)) {
@@ -22763,7 +22763,7 @@ function treeifyError(error62, mapper = (issue2) => issue2.message) {
           if (terminal) {
             curr.errors.push(mapper(issue2));
           }
-          i++;
+          i2++;
         }
       }
     }
@@ -23632,17 +23632,17 @@ var Doc = class {
       return;
     }
     const content = arg;
-    const lines = content.split("\n").filter((x) => x);
-    const minIndent = Math.min(...lines.map((x) => x.length - x.trimStart().length));
-    const dedented = lines.map((x) => x.slice(minIndent)).map((x) => " ".repeat(this.indent * 2) + x);
+    const lines = content.split("\n").filter((x2) => x2);
+    const minIndent = Math.min(...lines.map((x2) => x2.length - x2.trimStart().length));
+    const dedented = lines.map((x2) => x2.slice(minIndent)).map((x2) => " ".repeat(this.indent * 2) + x2);
     for (const line of dedented) {
       this.content.push(line);
     }
   }
   compile() {
-    const F2 = Function;
+    const F = Function;
     const content = this?.content ?? [``];
-    const factory = new F2(...Object.keys(this.closed), `return function (${this.args.join(", ")}) {
+    const factory = new F(...Object.keys(this.closed), `return function (${this.args.join(", ")}) {
 ${content.join("\n")}
 };`);
     return factory(...Object.values(this.closed));
@@ -24150,12 +24150,12 @@ var $ZodCreditCard = /* @__PURE__ */ $constructor("$ZodCreditCard", (inst, def) 
 function isIso7064Mod97(iban3) {
   let remainder = 0;
   const len = iban3.length;
-  for (let i = 4; i < len; i++) {
-    const code = iban3.charCodeAt(i);
+  for (let i2 = 4; i2 < len; i2++) {
+    const code = iban3.charCodeAt(i2);
     remainder = (code >= 65 ? remainder * 100 + (code - 55) : remainder * 10 + (code - 48)) % 97;
   }
-  for (let i = 0; i < 4; i++) {
-    const code = iban3.charCodeAt(i);
+  for (let i2 = 0; i2 < 4; i2++) {
+    const code = iban3.charCodeAt(i2);
     remainder = (code >= 65 ? remainder * 100 + (code - 55) : remainder * 10 + (code - 48)) % 97;
   }
   return remainder === 1;
@@ -24458,16 +24458,16 @@ var $ZodArray = /* @__PURE__ */ $constructor("$ZodArray", (inst, def) => {
     payload.value = memo2 ? memo2.alloc(inst, payload, Array(input2.length), ctx) : Array(input2.length);
     const proms = [];
     const abortEarly = ctx?.abortEarly;
-    for (let i = 0; i < input2.length; i++) {
-      const item = input2[i];
+    for (let i2 = 0; i2 < input2.length; i2++) {
+      const item = input2[i2];
       const result = def.element._zod.run({
         value: item,
         issues: []
       }, ctx);
       if (result instanceof Promise) {
-        proms.push(result.then((result2) => handleArrayResult(result2, payload, i)));
+        proms.push(result.then((result2) => handleArrayResult(result2, payload, i2)));
       } else {
-        handleArrayResult(result, payload, i);
+        handleArrayResult(result, payload, i2);
         if (abortEarly && result.issues.length !== 0 && aborted(result))
           break;
       }
@@ -24818,7 +24818,7 @@ var $ZodUnion = /* @__PURE__ */ $constructor("$ZodUnion", (inst, def) => {
   defineLazyInternal(inst, "pattern", (zod) => {
     if (zod.def.options.every((o) => o._zod.pattern)) {
       const patterns = zod.def.options.map((o) => o._zod.pattern);
-      return new RegExp(`^(${patterns.map((p2) => cleanRegex(p2.source)).join("|")})$`);
+      return new RegExp(`^(${patterns.map((p) => cleanRegex(p.source)).join("|")})$`);
     }
     return void 0;
   });
@@ -24852,9 +24852,9 @@ var $ZodUnion = /* @__PURE__ */ $constructor("$ZodUnion", (inst, def) => {
 });
 function handleExclusiveUnionResults(results, final, inst, ctx) {
   const matches = [];
-  for (let i = 0; i < results.length; i++) {
-    if (results[i].issues.length === 0)
-      matches.push(i);
+  for (let i2 = 0; i2 < results.length; i2++) {
+    if (results[i2].issues.length === 0)
+      matches.push(i2);
   }
   if (matches.length === 1) {
     final.value = results[matches[0]].value;
@@ -24964,10 +24964,10 @@ var $ZodDiscriminatedUnion = /* @__PURE__ */ $constructor("$ZodDiscriminatedUnio
       propValues[zod.def.discriminator]?.delete(void 0);
     return propValues;
   });
-  def.options.forEach((option, i) => {
+  def.options.forEach((option, i2) => {
     const propShape = rawShape(option._zod.def);
     if (propShape && !Object.prototype.hasOwnProperty.call(propShape, def.discriminator)) {
-      throw new Error(`Invalid discriminated union option at index "${i}"`);
+      throw new Error(`Invalid discriminated union option at index "${i2}"`);
     }
   });
   const disc = cached(() => discriminatorMap(def));
@@ -25098,7 +25098,7 @@ function handleIntersectionResults(result, left, right) {
     if (!collect(iss, "r"))
       result.issues.push(iss);
   }
-  const bothKeys = [...unrecKeys].filter(([, f2]) => f2.l && f2.r).map(([k2]) => k2);
+  const bothKeys = [...unrecKeys].filter(([, f]) => f.l && f.r).map(([k2]) => k2);
   if (bothKeys.length) {
     const aggregated = unrecIssue ? bothKeys.filter((k2) => unrecIssue.keys.includes(k2)) : [];
     if (aggregated.length)
@@ -25163,20 +25163,20 @@ var $ZodTuple = /* @__PURE__ */ $constructor("$ZodTuple", (inst, def) => {
     const itemResults = new Array(items.length);
     const abortEarly = def.rest ? ctx?.abortEarly : void 0;
     let itemAborted = false;
-    for (let i = 0; i < items.length; i++) {
-      const r = items[i]._zod.run({ value: input2[i], issues: [] }, ctx);
+    for (let i2 = 0; i2 < items.length; i2++) {
+      const r = items[i2]._zod.run({ value: input2[i2], issues: [] }, ctx);
       if (r instanceof Promise) {
-        proms.push(r.then((rr2) => {
-          itemResults[i] = rr2;
+        proms.push(r.then((rr) => {
+          itemResults[i2] = rr;
         }));
       } else {
-        itemResults[i] = r;
+        itemResults[i2] = r;
         if (abortEarly && !itemAborted && r.issues.length)
           itemAborted = aborted(r);
       }
     }
     if (def.rest && !itemAborted) {
-      let i = items.length - 1;
+      let i2 = items.length - 1;
       const rest = input2.slice(items.length);
       let seen = payload.issues.length;
       for (const el of rest) {
@@ -25185,12 +25185,12 @@ var $ZodTuple = /* @__PURE__ */ $constructor("$ZodTuple", (inst, def) => {
             break;
           seen = payload.issues.length;
         }
-        i++;
+        i2++;
         const result = def.rest._zod.run({ value: el, issues: [] }, ctx);
         if (result instanceof Promise) {
-          proms.push(result.then((r) => handleTupleResult(r, payload, i)));
+          proms.push(result.then((r) => handleTupleResult(r, payload, i2)));
         } else {
-          handleTupleResult(result, payload, i);
+          handleTupleResult(result, payload, i2);
         }
       }
     }
@@ -25201,10 +25201,10 @@ var $ZodTuple = /* @__PURE__ */ $constructor("$ZodTuple", (inst, def) => {
   };
 });
 function getTupleOptStart(items, key) {
-  for (let i = items.length - 1; i >= 0; i--) {
-    const omittable = key === "optin" ? items[i]._zod.optin !== void 0 : items[i]._zod.optout === "optional";
+  for (let i2 = items.length - 1; i2 >= 0; i2--) {
+    const omittable = key === "optin" ? items[i2]._zod.optin !== void 0 : items[i2]._zod.optout === "optional";
     if (!omittable)
-      return i + 1;
+      return i2 + 1;
   }
   return 0;
 }
@@ -25215,25 +25215,25 @@ function handleTupleResult(result, final, index) {
   final.value[index] = result.value;
 }
 function handleTupleResults(itemResults, final, items, input2, optoutStart) {
-  for (let i = 0; i < items.length; i++) {
-    const r = itemResults[i];
-    const isPresent = i < input2.length;
-    if (!isPresent && i >= optoutStart && items[i]._zod.optin === "optional") {
-      final.value.length = i;
+  for (let i2 = 0; i2 < items.length; i2++) {
+    const r = itemResults[i2];
+    const isPresent = i2 < input2.length;
+    if (!isPresent && i2 >= optoutStart && items[i2]._zod.optin === "optional") {
+      final.value.length = i2;
       break;
     }
     if (r.issues.length) {
-      if (!isPresent && i >= optoutStart) {
-        final.value.length = i;
+      if (!isPresent && i2 >= optoutStart) {
+        final.value.length = i2;
         break;
       }
-      final.issues.push(...prefixIssues(i, r.issues));
+      final.issues.push(...prefixIssues(i2, r.issues));
     }
-    final.value[i] = r.value;
+    final.value[i2] = r.value;
   }
-  for (let i = final.value.length - 1; i >= input2.length; i--) {
-    if (items[i]._zod.optout === "optional" && final.value[i] === void 0) {
-      final.value.length = i;
+  for (let i2 = final.value.length - 1; i2 >= input2.length; i2--) {
+    if (items[i2]._zod.optout === "optional" && final.value[i2] === void 0) {
+      final.value.length = i2;
     } else {
       break;
     }
@@ -25688,7 +25688,7 @@ var $ZodNonOptional = /* @__PURE__ */ $constructor("$ZodNonOptional", (inst, def
   $ZodType.init(inst, def);
   defineLazyInternal(inst, "values", (zod) => {
     const v2 = zod.def.innerType._zod.values;
-    return v2 ? new Set([...v2].filter((x) => x !== void 0)) : void 0;
+    return v2 ? new Set([...v2].filter((x2) => x2 !== void 0)) : void 0;
   });
   inst._zod.parse = (payload, ctx) => {
     const result = def.innerType._zod.run(payload, ctx);
@@ -25888,12 +25888,12 @@ function leafPattern(schema) {
     if (d.pattern)
       pattern = d.pattern;
     isInt || (isInt = !!d.format?.includes("int"));
-    const lo2 = d.minimum ?? d.length;
-    const hi2 = d.maximum ?? d.length;
-    if (lo2 !== void 0 && (minimum === void 0 || lo2 > minimum))
-      minimum = lo2;
-    if (hi2 !== void 0 && (maximum === void 0 || hi2 < maximum))
-      maximum = hi2;
+    const lo = d.minimum ?? d.length;
+    const hi = d.maximum ?? d.length;
+    if (lo !== void 0 && (minimum === void 0 || lo > minimum))
+      minimum = lo;
+    if (hi !== void 0 && (maximum === void 0 || hi < maximum))
+      maximum = hi;
   }
   if (pattern)
     return pattern.source;
@@ -25919,7 +25919,7 @@ function partPattern(schema) {
   if (def.options) {
     const sources = def.options.map(partPattern);
     if (sources.every(Boolean))
-      return `^(${sources.map((s3) => cleanRegex(s3)).join("|")})$`;
+      return `^(${sources.map((s) => cleanRegex(s)).join("|")})$`;
   }
   return leafPattern(schema);
 }
@@ -26013,9 +26013,9 @@ var $ZodFunction = /* @__PURE__ */ $constructor("$ZodFunction", (inst, def) => {
     return payload;
   };
   inst.input = (...args) => {
-    const F2 = inst.constructor;
+    const F = inst.constructor;
     if (Array.isArray(args[0])) {
-      return new F2({
+      return new F({
         type: "function",
         input: new $ZodTuple({
           type: "tuple",
@@ -26025,15 +26025,15 @@ var $ZodFunction = /* @__PURE__ */ $constructor("$ZodFunction", (inst, def) => {
         output: inst._def.output
       });
     }
-    return new F2({
+    return new F({
       type: "function",
       input: args[0],
       output: inst._def.output
     });
   };
   inst.output = (output2) => {
-    const F2 = inst.constructor;
-    return new F2({
+    const F = inst.constructor;
+    return new F({
       type: "function",
       input: inst._def.input,
       output: output2
@@ -27262,7 +27262,7 @@ var error7 = () => {
         const expected = TypeDictionary[issue2.expected] ?? issue2.expected;
         const receivedType = parsedType(issue2.input);
         const received = TypeDictionary[receivedType] ?? receivedType;
-        const postfix = ["\u0627", "\u0648", "\u06C6", "\u0648\u0648", "\u06D5", "\u06CC", "\u06CE"].some((p2) => received.endsWith(p2)) ? "\u06CC\u06D5" : "\u06D5";
+        const postfix = ["\u0627", "\u0648", "\u06C6", "\u0648\u0648", "\u06D5", "\u06CC", "\u06CE"].some((p) => received.endsWith(p)) ? "\u06CC\u06D5" : "\u06D5";
         const isEnglish = /^[a-zA-Z]+$/.test(received);
         if (receivedType === "null" || receivedType === "undefined")
           return `\u062F\u0627\u0648\u0627\u06A9\u0631\u0627\u0648\u06D5`;
@@ -28889,11 +28889,11 @@ var error20 = () => {
           return `\u05D2\u05D3\u05D5\u05DC \u05DE\u05D3\u05D9: ${subject} ${verb} \u05DC\u05D4\u05DB\u05D9\u05DC ${comparison}`.trim();
         }
         const adj = issue2.inclusive ? "<=" : "<";
-        const be2 = verbFor(issue2.origin ?? "value");
+        const be = verbFor(issue2.origin ?? "value");
         if (sizing?.unit) {
-          return `${sizing.longLabel} \u05DE\u05D3\u05D9: ${subject} ${be2} ${adj}${issue2.maximum.toString()} ${sizing.unit}`;
+          return `${sizing.longLabel} \u05DE\u05D3\u05D9: ${subject} ${be} ${adj}${issue2.maximum.toString()} ${sizing.unit}`;
         }
-        return `${sizing?.longLabel ?? "\u05D2\u05D3\u05D5\u05DC"} \u05DE\u05D3\u05D9: ${subject} ${be2} ${adj}${issue2.maximum.toString()}`;
+        return `${sizing?.longLabel ?? "\u05D2\u05D3\u05D5\u05DC"} \u05DE\u05D3\u05D9: ${subject} ${be} ${adj}${issue2.maximum.toString()}`;
       }
       case "too_small": {
         const sizing = getSizing(issue2.origin);
@@ -28915,11 +28915,11 @@ var error20 = () => {
           return `\u05E7\u05D8\u05DF \u05DE\u05D3\u05D9: ${subject} ${verb} \u05DC\u05D4\u05DB\u05D9\u05DC ${comparison}`.trim();
         }
         const adj = issue2.inclusive ? ">=" : ">";
-        const be2 = verbFor(issue2.origin ?? "value");
+        const be = verbFor(issue2.origin ?? "value");
         if (sizing?.unit) {
-          return `${sizing.shortLabel} \u05DE\u05D3\u05D9: ${subject} ${be2} ${adj}${issue2.minimum.toString()} ${sizing.unit}`;
+          return `${sizing.shortLabel} \u05DE\u05D3\u05D9: ${subject} ${be} ${adj}${issue2.minimum.toString()} ${sizing.unit}`;
         }
-        return `${sizing?.shortLabel ?? "\u05E7\u05D8\u05DF"} \u05DE\u05D3\u05D9: ${subject} ${be2} ${adj}${issue2.minimum.toString()}`;
+        return `${sizing?.shortLabel ?? "\u05E7\u05D8\u05DF"} \u05DE\u05D3\u05D9: ${subject} ${be} ${adj}${issue2.minimum.toString()}`;
       }
       case "invalid_format": {
         const _issue = issue2;
@@ -33973,12 +33973,12 @@ var $ZodRegistry = class {
     return this;
   }
   get(schema) {
-    const p2 = schema._zod.parent;
-    if (p2) {
-      const pm = { ...this.get(p2) ?? {} };
+    const p = schema._zod.parent;
+    if (p) {
+      const pm = { ...this.get(p) ?? {} };
       delete pm.id;
-      const f2 = { ...pm, ...this._map.get(schema) };
-      return Object.keys(f2).length ? f2 : void 0;
+      const f = { ...pm, ...this._map.get(schema) };
+      return Object.keys(f).length ? f : void 0;
     }
     return this._map.get(schema);
   }
@@ -34105,13 +34105,13 @@ function compileFn(schema, options) {
   const code = doc.content.join("\n");
   const fullCode = options?.debug ? constantNames.length > 0 ? `// Constants: ${constantNames.join(", ")}
 ${code}` : code : "";
-  const F2 = Function;
+  const F = Function;
   const factoryCode = `return (input) => {
 ${code}
 }`;
   let fn;
   try {
-    const factory = new F2(...constantNames, factoryCode);
+    const factory = new F(...constantNames, factoryCode);
     fn = factory(...constantValues);
   } catch (err) {
     throw new ZodCompileUnsupportedError(`this schema (generated code failed to evaluate: ${err.message})`);
@@ -35160,22 +35160,22 @@ function generateTupleCheck(doc, ctx, schema, accessor) {
   }
   const outputVar = newVar(ctx);
   doc.write(`const ${outputVar} = [];`);
-  for (let i = 0; i < items.length; i++) {
-    const itemSchema = items[i];
-    if (i >= optoutStart) {
-      doc.write(`if (${outputVar}.length === ${i}) {`);
+  for (let i2 = 0; i2 < items.length; i2++) {
+    const itemSchema = items[i2];
+    if (i2 >= optoutStart) {
+      doc.write(`if (${outputVar}.length === ${i2}) {`);
       doc.indented((d) => {
-        d.write(`if (${i} < ${accessor}.length) {`);
+        d.write(`if (${i2} < ${accessor}.length) {`);
         d.indented((d2) => {
           const elemVar = newVar(ctx);
-          d2.write(`const ${elemVar} = ${accessor}[${i}];`);
+          d2.write(`const ${elemVar} = ${accessor}[${i2}];`);
           const elemOutput = compileChild(d2, ctx, itemSchema, elemVar);
-          d2.write(`${outputVar}[${i}] = ${elemOutput};`);
+          d2.write(`${outputVar}[${i2}] = ${elemOutput};`);
         });
         d.write(`} else {`);
         d.indented((d2) => {
           if (dropsWhenAbsent(itemSchema)) {
-            d2.write(`${outputVar}.length = ${i};`);
+            d2.write(`${outputVar}.length = ${i2};`);
             return;
           }
           const elemVar = newVar(ctx);
@@ -35187,17 +35187,17 @@ function generateTupleCheck(doc, ctx, schema, accessor) {
             d3.write(`return ${elemOutput};`);
           });
           d2.write(`})();`);
-          d2.write(`if (${branchVar} === INVALID || ${branchVar} === undefined) ${outputVar}.length = ${i};`);
-          d2.write(`else ${outputVar}[${i}] = ${branchVar};`);
+          d2.write(`if (${branchVar} === INVALID || ${branchVar} === undefined) ${outputVar}.length = ${i2};`);
+          d2.write(`else ${outputVar}[${i2}] = ${branchVar};`);
         });
         d.write(`}`);
       });
       doc.write(`}`);
     } else {
       const elemVar = newVar(ctx);
-      doc.write(`const ${elemVar} = ${accessor}[${i}];`);
+      doc.write(`const ${elemVar} = ${accessor}[${i2}];`);
       const elemOutput = compileChild(doc, ctx, itemSchema, elemVar);
-      doc.write(`${outputVar}[${i}] = ${elemOutput};`);
+      doc.write(`${outputVar}[${i2}] = ${elemOutput};`);
     }
   }
   if (rest) {
@@ -35214,10 +35214,10 @@ function generateTupleCheck(doc, ctx, schema, accessor) {
   return outputVar;
 }
 function getTupleOptStart2(items, key) {
-  for (let i = items.length - 1; i >= 0; i--) {
-    const omittable = key === "optin" ? items[i]._zod.optin !== void 0 : items[i]._zod.optout === "optional";
+  for (let i2 = items.length - 1; i2 >= 0; i2--) {
+    const omittable = key === "optin" ? items[i2]._zod.optin !== void 0 : items[i2]._zod.optout === "optional";
     if (!omittable)
-      return i + 1;
+      return i2 + 1;
   }
   return 0;
 }
@@ -35246,9 +35246,9 @@ function generateUnionCheck(doc, ctx, schema, accessor) {
   }
   const outputVar = newVar(ctx);
   doc.write(`let ${outputVar};`);
-  for (let i = 0; i < options.length; i++) {
-    const opt = options[i];
-    if (i === 0) {
+  for (let i2 = 0; i2 < options.length; i2++) {
+    const opt = options[i2];
+    if (i2 === 0) {
       doc.write(`${outputVar} = (() => {`);
     } else {
       doc.write(`if (${outputVar} === INVALID) ${outputVar} = (() => {`);
@@ -36946,7 +36946,7 @@ function foldIntersection(json2) {
   for (const key of FOLDABLE_KEYS)
     if (key in json2)
       return;
-  const unions = allOf.filter((m2) => UNION_KEYS.some((k2) => Array.isArray(m2[k2])));
+  const unions = allOf.filter((m) => UNION_KEYS.some((k2) => Array.isArray(m[k2])));
   let folded = null;
   if (!unions.length) {
     folded = foldObjects(allOf);
@@ -36955,7 +36955,7 @@ function foldIntersection(json2) {
     const keyword = UNION_KEYS.find((k2) => Array.isArray(union2[k2]));
     if (Object.keys(union2).length !== 1)
       return;
-    const rest = allOf.filter((m2) => m2 !== union2);
+    const rest = allOf.filter((m) => m !== union2);
     const branches = union2[keyword].map((branch) => foldObjects([...rest, branch]));
     if (branches.some((b2) => !b2))
       return;
@@ -37183,9 +37183,9 @@ var createToJSONSchemaMethod = (schema, processors = {}) => (params) => {
   extractDefs(ctx, schema);
   return finalize(ctx, schema);
 };
-var createStandardJSONSchemaMethod = (schema, io2, processors = {}) => (params) => {
+var createStandardJSONSchemaMethod = (schema, io, processors = {}) => (params) => {
   const { libraryOptions, target } = params ?? {};
-  const ctx = initializeContext({ ...libraryOptions ?? {}, target, io: io2, processors });
+  const ctx = initializeContext({ ...libraryOptions ?? {}, target, io, processors });
   processSchema(schema, ctx);
   extractDefs(ctx, schema);
   return finalize(ctx, schema);
@@ -37214,7 +37214,7 @@ var addPattern = (agg, pattern) => {
   agg.patterns.add(pattern);
 };
 var intersectMime = (agg, mime) => {
-  agg.mime = agg.mime ? agg.mime.filter((m2) => mime.includes(m2)) : [...mime];
+  agg.mime = agg.mime ? agg.mime.filter((m) => mime.includes(m)) : [...mime];
 };
 var setFormat = (agg, format) => {
   agg.format = format;
@@ -37292,7 +37292,7 @@ var exactPatterns = /* @__PURE__ */ new Map([
   [base64Charset, base64],
   [base64urlCharset, base64url]
 ]);
-var exactPattern = (p2) => exactPatterns.get(p2) ?? p2;
+var exactPattern = (p) => exactPatterns.get(p) ?? p;
 var stringProcessor = (schema, ctx, _json, _params) => {
   const json2 = _json;
   json2.type = "string";
@@ -37364,7 +37364,7 @@ var numberProcessor = (schema, ctx, _json, params) => {
     if (first !== void 0)
       json2.multipleOf = first;
     if (rest.length)
-      json2.allOf = [...json2.allOf ?? [], ...rest.map((m2) => ({ multipleOf: m2 }))];
+      json2.allOf = [...json2.allOf ?? [], ...rest.map((m) => ({ multipleOf: m }))];
   }
 };
 var booleanProcessor = (_schema, _ctx, json2, _params) => {
@@ -37482,7 +37482,7 @@ var fileProcessor = (schema, _ctx, json2, _params) => {
   else if (mime.length === 1)
     _json.contentMediaType = mime[0];
   else
-    _json.anyOf = mime.map((m2) => ({ contentMediaType: m2 }));
+    _json.anyOf = mime.map((m) => ({ contentMediaType: m }));
 };
 var successProcessor = (_schema, _ctx, json2, _params) => {
   json2.type = "boolean";
@@ -37567,9 +37567,9 @@ var objectProcessor = (schema, ctx, _json, params) => {
 var unionProcessor = (schema, ctx, json2, params) => {
   const def = schema._zod.def;
   const isExclusive = def.inclusive === false;
-  const options = def.options.map((x, i) => processSchema(x, ctx, {
+  const options = def.options.map((x2, i2) => processSchema(x2, ctx, {
     ...params,
-    path: [...params.path, isExclusive ? "oneOf" : "anyOf", i]
+    path: [...params.path, isExclusive ? "oneOf" : "anyOf", i2]
   }));
   if (isExclusive) {
     json2.oneOf = options;
@@ -37601,9 +37601,9 @@ var tupleProcessor = (schema, ctx, _json, params) => {
   json2.type = "array";
   const prefixPath = ctx.target === "draft-2020-12" ? "prefixItems" : "items";
   const restPath = ctx.target === "draft-2020-12" ? "items" : ctx.target === "openapi-3.0" ? "items" : "additionalItems";
-  const prefixItems = def.items.map((x, i) => processSchema(x, ctx, {
+  const prefixItems = def.items.map((x2, i2) => processSchema(x2, ctx, {
     ...params,
-    path: [...params.path, prefixPath, i]
+    path: [...params.path, prefixPath, i2]
   }));
   const rest = def.rest ? processSchema(def.rest, ctx, {
     ...params,
@@ -37675,7 +37675,7 @@ function stringifyKeyNames(bySchema, json2, visited) {
     if (!Array.isArray(branches))
       continue;
     const mapped = branches.map((branch) => stringifyKeyNames(bySchema, branch, visited));
-    if (mapped.some((branch, i) => branch !== branches[i]))
+    if (mapped.some((branch, i2) => branch !== branches[i2]))
       json2 = { ...json2, [keyword]: mapped };
   }
   const types = Array.isArray(json2.type) ? json2.type : [json2.type];
@@ -40062,20 +40062,20 @@ function checkArrayGuards(arraySchema, guards) {
       return;
     if (guards.uniqueItems === true) {
       const firstSeen = /* @__PURE__ */ new Map();
-      for (let i = 0; i < items.length; i++) {
-        const key = canonicalKey(items[i], /* @__PURE__ */ new Set());
+      for (let i2 = 0; i2 < items.length; i2++) {
+        const key = canonicalKey(items[i2], /* @__PURE__ */ new Set());
         if (key === null)
           continue;
         const first = firstSeen.get(key);
         if (first === void 0) {
-          firstSeen.set(key, i);
+          firstSeen.set(key, i2);
           continue;
         }
         payload.issues.push({
           code: "custom",
-          message: `Array items must be unique: element at index ${i} duplicates the one at index ${first}`,
+          message: `Array items must be unique: element at index ${i2} duplicates the one at index ${first}`,
           input: items,
-          path: [i],
+          path: [i2],
           continue: true
         });
       }
@@ -40331,14 +40331,14 @@ function convertBaseSchema(schema, ctx) {
           zodSchema = schemasToIntersect[0];
         } else {
           let result = z.intersection(schemasToIntersect[0], schemasToIntersect[1]);
-          for (let i = 2; i < schemasToIntersect.length; i++) {
-            result = z.intersection(result, schemasToIntersect[i]);
+          for (let i2 = 2; i2 < schemasToIntersect.length; i2++) {
+            result = z.intersection(result, schemasToIntersect[i2]);
           }
           zodSchema = result;
         }
         if (schema.additionalProperties === false) {
           const propertyKeys = Object.keys(shape);
-          const patterns = patternKeys.map((p2) => new RegExp(p2));
+          const patterns = patternKeys.map((p) => new RegExp(p));
           const basePatternSchema = zodSchema;
           zodSchema = zodSchema.check((payload) => {
             if (!isPlainObject(payload.value))
@@ -40448,12 +40448,12 @@ function convertSchema(schema, ctx) {
   let baseSchema = convertBaseSchema(schema, ctx);
   const hasExplicitType = schema.type || schema.enum !== void 0 || schema.const !== void 0;
   if (schema.anyOf && Array.isArray(schema.anyOf)) {
-    const options = schema.anyOf.map((s3) => convertSchema(s3, ctx));
+    const options = schema.anyOf.map((s) => convertSchema(s, ctx));
     const anyOfUnion = z.union(options);
     baseSchema = hasExplicitType ? z.intersection(baseSchema, anyOfUnion) : anyOfUnion;
   }
   if (schema.oneOf && Array.isArray(schema.oneOf)) {
-    const options = schema.oneOf.map((s3) => convertSchema(s3, ctx));
+    const options = schema.oneOf.map((s) => convertSchema(s, ctx));
     const oneOfUnion = z.xor(options);
     baseSchema = hasExplicitType ? z.intersection(baseSchema, oneOfUnion) : oneOfUnion;
   }
@@ -40463,8 +40463,8 @@ function convertSchema(schema, ctx) {
     } else {
       let result = hasExplicitType ? baseSchema : convertSchema(schema.allOf[0], ctx);
       const startIdx = hasExplicitType ? 0 : 1;
-      for (let i = startIdx; i < schema.allOf.length; i++) {
-        result = z.intersection(result, convertSchema(schema.allOf[i], ctx));
+      for (let i2 = startIdx; i2 < schema.allOf.length; i2++) {
+        result = z.intersection(result, convertSchema(schema.allOf[i2], ctx));
       }
       baseSchema = result;
     }
@@ -40553,24 +40553,24 @@ function visit(schema, fnOrHandlers) {
     return h ? h(node2, rewritten) : node2;
   };
   const cache = /* @__PURE__ */ new Map();
-  function run(s3) {
-    const cached2 = cache.get(s3);
+  function run(s) {
+    const cached2 = cache.get(s);
     if (cached2 === RESOLVING) {
       return new $ZodLazy({
         type: "lazy",
-        getter: () => cache.get(s3)
+        getter: () => cache.get(s)
       });
     }
     if (cached2 !== void 0)
       return cached2;
-    cache.set(s3, RESOLVING);
-    const inner = mapInner(s3);
-    const mapped = fn(inner, inner !== s3);
-    cache.set(s3, mapped);
+    cache.set(s, RESOLVING);
+    const inner = mapInner(s);
+    const mapped = fn(inner, inner !== s);
+    cache.set(s, mapped);
     return mapped;
   }
-  function mapInner(s3) {
-    const def = s3._zod.def;
+  function mapInner(s) {
+    const def = s._zod.def;
     const kind = def.type;
     switch (kind) {
       case "object": {
@@ -40590,11 +40590,11 @@ function visit(schema, fnOrHandlers) {
           if (newCatchall !== def.catchall)
             changed = true;
         }
-        return changed ? clone(s3, { ...def, shape: newShape, catchall: newCatchall }) : s3;
+        return changed ? clone(s, { ...def, shape: newShape, catchall: newCatchall }) : s;
       }
       case "array": {
         const mapped = run(def.element);
-        return mapped === def.element ? s3 : clone(s3, { ...def, element: mapped });
+        return mapped === def.element ? s : clone(s, { ...def, element: mapped });
       }
       case "tuple": {
         const oldItems = def.items;
@@ -40612,17 +40612,17 @@ function visit(schema, fnOrHandlers) {
           if (newRest !== def.rest)
             changed = true;
         }
-        return changed ? clone(s3, { ...def, items: newItems, rest: newRest }) : s3;
+        return changed ? clone(s, { ...def, items: newItems, rest: newRest }) : s;
       }
       case "record":
       case "map": {
         const newKey = run(def.keyType);
         const newVal = run(def.valueType);
-        return newKey === def.keyType && newVal === def.valueType ? s3 : clone(s3, { ...def, keyType: newKey, valueType: newVal });
+        return newKey === def.keyType && newVal === def.valueType ? s : clone(s, { ...def, keyType: newKey, valueType: newVal });
       }
       case "set": {
         const newVal = run(def.valueType);
-        return newVal === def.valueType ? s3 : clone(s3, { ...def, valueType: newVal });
+        return newVal === def.valueType ? s : clone(s, { ...def, valueType: newVal });
       }
       case "union": {
         const oldOptions = def.options;
@@ -40634,12 +40634,12 @@ function visit(schema, fnOrHandlers) {
             changed = true;
           newOptions.push(mapped);
         }
-        return changed ? clone(s3, { ...def, options: newOptions }) : s3;
+        return changed ? clone(s, { ...def, options: newOptions }) : s;
       }
       case "intersection": {
         const newLeft = run(def.left);
         const newRight = run(def.right);
-        return newLeft === def.left && newRight === def.right ? s3 : clone(s3, { ...def, left: newLeft, right: newRight });
+        return newLeft === def.left && newRight === def.right ? s : clone(s, { ...def, left: newLeft, right: newRight });
       }
       case "optional":
       case "nullable":
@@ -40651,22 +40651,22 @@ function visit(schema, fnOrHandlers) {
       case "promise":
       case "success": {
         const newInner = run(def.innerType);
-        return newInner === def.innerType ? s3 : clone(s3, { ...def, innerType: newInner });
+        return newInner === def.innerType ? s : clone(s, { ...def, innerType: newInner });
       }
       case "pipe": {
         const newIn = run(def.in);
         const newOut = run(def.out);
-        return newIn === def.in && newOut === def.out ? s3 : clone(s3, { ...def, in: newIn, out: newOut });
+        return newIn === def.in && newOut === def.out ? s : clone(s, { ...def, in: newIn, out: newOut });
       }
       case "function": {
         const newInput = run(def.input);
         const newOutput = run(def.output);
-        return newInput === def.input && newOutput === def.output ? s3 : clone(s3, { ...def, input: newInput, output: newOutput });
+        return newInput === def.input && newOutput === def.output ? s : clone(s, { ...def, input: newInput, output: newOutput });
       }
       case "lazy": {
         const original = def.getter;
         const { _cachedInner, ...rest } = def;
-        return clone(s3, { ...rest, getter: () => run(original()) });
+        return clone(s, { ...rest, getter: () => run(original()) });
       }
       // A leaf by choice: `parts` are regex fragments, not data positions.
       case "template_literal":
@@ -40690,10 +40690,10 @@ function visit(schema, fnOrHandlers) {
       case "file":
       case "transform":
       case "custom":
-        return s3;
+        return s;
       default: {
         kind;
-        return s3;
+        return s;
       }
     }
   }
@@ -40703,11 +40703,11 @@ function visit(schema, fnOrHandlers) {
 // node_modules/zod/v4/classic/deep-partial.js
 function deepPartial(schema) {
   return visit(schema, {
-    object: (s3) => s3.partial(),
+    object: (s) => s.partial(),
     // Every partialed option now admits `undefined`, which the constructor rejects as a duplicate.
-    union: (s3) => {
-      const def = s3._zod.def;
-      return def.discriminator === void 0 ? s3 : union(def.options);
+    union: (s) => {
+      const def = s._zod.def;
+      return def.discriminator === void 0 ? s : union(def.options);
     }
   });
 }
@@ -40727,18 +40727,18 @@ function inSide(def) {
 }
 function input(schema) {
   return visit(schema, {
-    pipe: (s3) => inSide(s3._zod.def),
+    pipe: (s) => inSide(s._zod.def),
     // A default value belongs to the output side, so a rewritten inner type leaves it stranded. `.default()` widens the declared input type with `undefined`, and `optional` is what carries that across.
-    default: (s3, rewritten) => rewritten ? optional(s3._zod.def.innerType) : s3,
+    default: (s, rewritten) => rewritten ? optional(s._zod.def.innerType) : s,
     // A catch value is output-side too, but `.catch()` leaves the declared input type alone, so the inner schema stands on its own.
-    catch: (s3, rewritten) => rewritten ? s3._zod.def.innerType : s3
+    catch: (s, rewritten) => rewritten ? s._zod.def.innerType : s
   });
 }
 function output(schema) {
   return visit(schema, {
-    pipe: (s3) => outSide(s3._zod.def),
+    pipe: (s) => outSide(s._zod.def),
     // A prefault value is fed through the schema, which makes it input-side, so a rewritten inner type leaves it stranded.
-    prefault: (s3, rewritten) => rewritten ? s3._zod.def.innerType : s3
+    prefault: (s, rewritten) => rewritten ? s._zod.def.innerType : s
   });
 }
 
@@ -40856,43 +40856,43 @@ var WANTED = {
 };
 function stripPhpComments(src) {
   let out = "";
-  let i = 0;
-  while (i < src.length) {
-    const ch = src[i];
-    const next = src[i + 1];
+  let i2 = 0;
+  while (i2 < src.length) {
+    const ch = src[i2];
+    const next = src[i2 + 1];
     if (ch === "'" || ch === '"') {
-      const end = findStringEnd(src, i);
-      out += src.slice(i, end);
-      i = end;
+      const end = findStringEnd(src, i2);
+      out += src.slice(i2, end);
+      i2 = end;
     } else if (ch === "/" && next === "*") {
-      const end = src.indexOf("*/", i + 2);
-      i = end === -1 ? src.length : end + 2;
+      const end = src.indexOf("*/", i2 + 2);
+      i2 = end === -1 ? src.length : end + 2;
       out += " ";
     } else if (ch === "/" && next === "/" || ch === "#") {
-      let j2 = i;
-      while (j2 < src.length && src[j2] !== "\n" && !(src[j2] === "?" && src[j2 + 1] === ">")) {
-        j2++;
+      let j = i2;
+      while (j < src.length && src[j] !== "\n" && !(src[j] === "?" && src[j + 1] === ">")) {
+        j++;
       }
-      i = j2;
+      i2 = j;
     } else {
       out += ch;
-      i++;
+      i2++;
     }
   }
   return out;
 }
 function findStringEnd(src, start) {
   const quote = src[start];
-  let i = start + 1;
-  while (i < src.length) {
-    if (src[i] === "\\") {
-      i += 2;
+  let i2 = start + 1;
+  while (i2 < src.length) {
+    if (src[i2] === "\\") {
+      i2 += 2;
       continue;
     }
-    if (src[i] === quote) {
-      return i + 1;
+    if (src[i2] === quote) {
+      return i2 + 1;
     }
-    i++;
+    i2++;
   }
   return src.length;
 }
@@ -40914,9 +40914,9 @@ var PREFIX_RE = new RegExp(String.raw`\$table_prefix\s*=\s*${STRING_RE}\s*;`);
 function parseWpConfig(source) {
   const code = stripPhpComments(source);
   const result = { nonLiteral: [] };
-  for (const m2 of code.matchAll(DEFINE_RE)) {
-    const name = m2[2];
-    const raw = m2[3].trim();
+  for (const m of code.matchAll(DEFINE_RE)) {
+    const name = m[2];
+    const raw = m[3].trim();
     const key = WANTED[name];
     const value = /^['"]/.test(raw) ? decodePhpString(raw) : void 0;
     if (value === void 0) {
@@ -40932,8 +40932,8 @@ function parseWpConfig(source) {
   return result;
 }
 function parseWpVersion(source) {
-  const m2 = stripPhpComments(source).match(new RegExp(String.raw`\$wp_version\s*=\s*${STRING_RE}\s*;`));
-  return m2 ? decodePhpString(m2[1]) : void 0;
+  const m = stripPhpComments(source).match(new RegExp(String.raw`\$wp_version\s*=\s*${STRING_RE}\s*;`));
+  return m ? decodePhpString(m[1]) : void 0;
 }
 
 // packages/core/dist/discovery/docrootDedup.js
@@ -40986,7 +40986,7 @@ function pickCanonical(group, effectiveHosts) {
     const selfConfirmed = effective !== null && registrableHost(effective) === own2;
     return { c, redirectsAway, selfConfirmed };
   });
-  const survivors = scored.filter((s3) => !s3.redirectsAway);
+  const survivors = scored.filter((s) => !s.redirectsAway);
   const pool = survivors.length > 0 ? survivors : scored;
   pool.sort((a, b2) => {
     if (a.selfConfirmed !== b2.selfConfirmed) {
@@ -41168,10 +41168,10 @@ function sideChange(base, current) {
 function computeChangeSet(baseline, local, remote) {
   const paths = /* @__PURE__ */ new Set([...baseline.keys(), ...local.keys(), ...remote.keys()]);
   const entries = [];
-  for (const p2 of paths) {
-    const base = baseline.get(p2);
-    const l = local.get(p2);
-    const r = remote.get(p2);
+  for (const p of paths) {
+    const base = baseline.get(p);
+    const l = local.get(p);
+    const r = remote.get(p);
     const localChange = sideChange(base, l);
     const remoteChange = sideChange(base, r);
     if (localChange === "unchanged" && remoteChange === "unchanged") {
@@ -41184,7 +41184,7 @@ function computeChangeSet(baseline, local, remote) {
       direction = "pull";
     else
       direction = l === r ? "same" : "conflict";
-    entries.push({ path: p2, local: localChange, remote: remoteChange, direction });
+    entries.push({ path: p, local: localChange, remote: remoteChange, direction });
   }
   return entries.sort((a, b2) => a.path.localeCompare(b2.path));
 }
@@ -41346,20 +41346,20 @@ async function listRemoteFiles(shell, docroot, matcher, options = {}) {
 function parseFileList(output2, matcher) {
   const fields = output2.split("\0");
   const files = /* @__PURE__ */ new Map();
-  for (let i = 0; i + 2 < fields.length; i += 3) {
-    const rel = fields[i];
+  for (let i2 = 0; i2 + 2 < fields.length; i2 += 3) {
+    const rel = fields[i2];
     if (!rel || rel.includes("\\") || matcher.excludes(rel))
       continue;
-    files.set(rel, { size: Number(fields[i + 1]), mtime: Math.floor(Number(fields[i + 2])) });
+    files.set(rel, { size: Number(fields[i2 + 1]), mtime: Math.floor(Number(fields[i2 + 2])) });
   }
   return files;
 }
 function reuseBaselineHashes(files, baseline) {
   const missing = [];
-  for (const [rel, f2] of files) {
+  for (const [rel, f] of files) {
     const base = baseline[rel];
-    if (base && base.size === f2.size && base.remoteMtime === f2.mtime) {
-      f2.hash = base.hash;
+    if (base && base.size === f.size && base.remoteMtime === f.mtime) {
+      f.hash = base.hash;
     } else {
       missing.push(rel);
     }
@@ -41370,20 +41370,20 @@ var HASH_BATCH = 200;
 async function hashRemoteFiles(shell, docroot, relPaths, options = {}) {
   const root = assertSafeRemoteDir(docroot);
   const hashes = /* @__PURE__ */ new Map();
-  for (let i = 0; i < relPaths.length; i += HASH_BATCH) {
+  for (let i2 = 0; i2 < relPaths.length; i2 += HASH_BATCH) {
     throwIfAborted(options.signal);
-    const batch = relPaths.slice(i, i + HASH_BATCH);
+    const batch = relPaths.slice(i2, i2 + HASH_BATCH);
     const script = `cd ${shq(root)} || exit 1; for f in ${batch.map(shq).join(" ")}; do h=$(sha1sum < "$f" 2>/dev/null) && echo "\${h%% *}" || echo -; done`;
     const res = await shell.exec(script, { signal: options.signal });
     const lines = res.stdout.split("\n").filter((l) => l.length > 0);
     if (res.code !== 0 || lines.length !== batch.length) {
       throw new LocalDockError(`Hashing remote files failed: ${res.stderr.trim() || `expected ${batch.length} hashes, got ${lines.length}`}`, "REMOTE_COMMAND_FAILED");
     }
-    batch.forEach((rel, j2) => {
-      const h = lines[j2].trim();
+    batch.forEach((rel, j) => {
+      const h = lines[j].trim();
       hashes.set(rel, /^[0-9a-f]{40}$/.test(h) ? h : `unreadable:${rel}`);
     });
-    options.onProgress?.(Math.min(i + HASH_BATCH, relPaths.length));
+    options.onProgress?.(Math.min(i2 + HASH_BATCH, relPaths.length));
   }
   return hashes;
 }
@@ -41392,872 +41392,116 @@ async function hashRemoteFiles(shell, docroot, relPaths, options = {}) {
 import { createHash as createHash3 } from "node:crypto";
 import { once } from "node:events";
 import { createWriteStream } from "node:fs";
-import * as fs8 from "node:fs/promises";
+import * as fs7 from "node:fs/promises";
 import * as path8 from "node:path";
+import { PassThrough } from "node:stream";
 
-// node_modules/tar/dist/esm/index.min.js
-import Qr from "events";
-import I from "fs";
-import { EventEmitter as Di } from "node:events";
-import Cs from "node:stream";
-import { StringDecoder as Hr } from "node:string_decoder";
-import cr from "node:path";
-import Kt from "node:fs";
-import { dirname as Fn, parse as kn } from "path";
-import { EventEmitter as Dn } from "events";
-import zi from "assert";
-import { Buffer as Ot } from "buffer";
-import * as Ps from "zlib";
-import en from "zlib";
-import { posix as Zt } from "node:path";
-import { basename as _n } from "node:path";
-import mi from "fs";
-import X from "fs";
-import js from "path";
-import { win32 as Pn } from "node:path";
-import ar from "path";
-import Br from "node:fs";
-import co from "node:assert";
-import { randomBytes as Mr } from "node:crypto";
-import u from "node:fs";
-import R from "node:path";
-import pr from "fs";
-import wi from "node:fs";
-import we from "node:path";
-import k from "node:fs";
-import ro from "node:fs/promises";
-import Si from "node:path";
-import { join as xr } from "node:path";
-import v from "node:fs";
-import Pr from "node:path";
-var zr = Object.defineProperty;
-var Ur = (s3, t) => {
-  for (var e in t) zr(s3, e, { get: t[e], enumerable: true });
+// node_modules/tar/dist/esm/server/index.min.js
+import * as zs from "node:fs/promises";
+import { resolve as Fs } from "node:path";
+import { constants as As } from "node:buffer";
+import * as Ts from "node:zlib";
+var Ti = Object.defineProperty;
+var Oi = (i2, e) => {
+  for (var t in e) Ti(i2, t, { get: e[t], enumerable: true });
 };
-var Ds = typeof process == "object" && process ? process : { stdout: null, stderr: null };
-var Wr = (s3) => !!s3 && typeof s3 == "object" && (s3 instanceof A || s3 instanceof Cs || Gr(s3) || Zr(s3));
-var Gr = (s3) => !!s3 && typeof s3 == "object" && s3 instanceof Di && typeof s3.pipe == "function" && s3.pipe !== Cs.Writable.prototype.pipe;
-var Zr = (s3) => !!s3 && typeof s3 == "object" && s3 instanceof Di && typeof s3.write == "function" && typeof s3.end == "function";
-var Q = /* @__PURE__ */ Symbol("EOF");
-var J = /* @__PURE__ */ Symbol("maybeEmitEnd");
-var nt = /* @__PURE__ */ Symbol("emittedEnd");
-var De = /* @__PURE__ */ Symbol("emittingEnd");
-var qt = /* @__PURE__ */ Symbol("emittedError");
-var Ne = /* @__PURE__ */ Symbol("closed");
-var Ns = /* @__PURE__ */ Symbol("read");
-var Ae = /* @__PURE__ */ Symbol("flush");
-var As = /* @__PURE__ */ Symbol("flushChunk");
-var z2 = /* @__PURE__ */ Symbol("encoding");
-var Mt = /* @__PURE__ */ Symbol("decoder");
-var g = /* @__PURE__ */ Symbol("flowing");
-var Qt = /* @__PURE__ */ Symbol("paused");
-var Bt = /* @__PURE__ */ Symbol("resume");
-var b = /* @__PURE__ */ Symbol("buffer");
-var N = /* @__PURE__ */ Symbol("pipes");
-var _ = /* @__PURE__ */ Symbol("bufferLength");
-var bi = /* @__PURE__ */ Symbol("bufferPush");
-var Ie = /* @__PURE__ */ Symbol("bufferShift");
-var L = /* @__PURE__ */ Symbol("objectMode");
-var S = /* @__PURE__ */ Symbol("destroyed");
-var _i = /* @__PURE__ */ Symbol("error");
-var Oi = /* @__PURE__ */ Symbol("emitData");
-var Is = /* @__PURE__ */ Symbol("emitEnd");
-var Ti = /* @__PURE__ */ Symbol("emitEnd2");
-var Z = /* @__PURE__ */ Symbol("async");
-var xi = /* @__PURE__ */ Symbol("abort");
-var Ce = /* @__PURE__ */ Symbol("aborted");
-var Jt = /* @__PURE__ */ Symbol("signal");
-var Rt = /* @__PURE__ */ Symbol("dataListeners");
-var C = /* @__PURE__ */ Symbol("discarded");
-var jt = (s3) => Promise.resolve().then(s3);
-var Yr = (s3) => s3();
-var Kr = (s3) => s3 === "end" || s3 === "finish" || s3 === "prefinish";
-var Vr = (s3) => s3 instanceof ArrayBuffer || !!s3 && typeof s3 == "object" && s3.constructor && s3.constructor.name === "ArrayBuffer" && s3.byteLength >= 0;
-var $r = (s3) => !Buffer.isBuffer(s3) && ArrayBuffer.isView(s3);
-var Fe = class {
-  src;
-  dest;
-  opts;
-  ondrain;
-  constructor(t, e, i) {
-    this.src = t, this.dest = e, this.opts = i, this.ondrain = () => t[Bt](), this.dest.on("drain", this.ondrain);
+var v = (i2) => ArrayBuffer.isView(i2) && i2[Symbol.toStringTag] === "Uint8Array";
+var tt = (i2) => Object.prototype.toString.call(i2) === "[object ArrayBuffer]";
+var N = (i2) => typeof i2?.size == "number" && typeof i2.stream == "function";
+var ze = (i2) => typeof i2?.getReader == "function";
+var Pi = new TextDecoder("utf-8", { ignoreBOM: true });
+var zi = new TextEncoder();
+var A = (i2) => {
+  let e = i2.length;
+  for (let t = 0; t < i2.length; t++) {
+    let s = i2.charCodeAt(t);
+    s < 128 || (s < 2048 ? e += 1 : s >= 55296 && s <= 56319 && (i2.charCodeAt(t + 1) & 64512) === 56320 ? (e += 2, t++) : e += 2);
   }
-  unpipe() {
-    this.dest.removeListener("drain", this.ondrain);
-  }
-  proxyErrors(t) {
-  }
-  end() {
-    this.unpipe(), this.opts.end && this.dest.end();
-  }
+  return e;
 };
-var Li = class extends Fe {
-  unpipe() {
-    this.src.removeListener("error", this.proxyErrors), super.unpipe();
+var U = (i2, e = 0, t = i2.length) => {
+  let s = "";
+  for (let n = e; n < t; n++) {
+    let r = i2[n];
+    if (r >= 128) return Pi.decode(i2.subarray(e, t));
+    s += String.fromCharCode(r);
   }
-  constructor(t, e, i) {
-    super(t, e, i), this.proxyErrors = (r) => this.dest.emit("error", r), t.on("error", this.proxyErrors);
-  }
+  return s;
 };
-var Xr = (s3) => !!s3.objectMode;
-var qr = (s3) => !s3.objectMode && !!s3.encoding && s3.encoding !== "buffer";
-var A = class extends Di {
-  [g] = false;
-  [Qt] = false;
-  [N] = [];
-  [b] = [];
-  [L];
-  [z2];
-  [Z];
-  [Mt];
-  [Q] = false;
-  [nt] = false;
-  [De] = false;
-  [Ne] = false;
-  [qt] = null;
-  [_] = 0;
-  [S] = false;
-  [Jt];
-  [Ce] = false;
-  [Rt] = 0;
-  [C] = false;
-  writable = true;
-  readable = true;
-  constructor(...t) {
-    let e = t[0] || {};
-    if (super(), e.objectMode && typeof e.encoding == "string") throw new TypeError("Encoding and objectMode may not be used together");
-    Xr(e) ? (this[L] = true, this[z2] = null) : qr(e) ? (this[z2] = e.encoding, this[L] = false) : (this[L] = false, this[z2] = null), this[Z] = !!e.async, this[Mt] = this[z2] ? new Hr(this[z2]) : null, e && e.debugExposeBuffer === true && Object.defineProperty(this, "buffer", { get: () => this[b] }), e && e.debugExposePipes === true && Object.defineProperty(this, "pipes", { get: () => this[N] });
-    let { signal: i } = e;
-    i && (this[Jt] = i, i.aborted ? this[xi]() : i.addEventListener("abort", () => this[xi]()));
-  }
-  get bufferLength() {
-    return this[_];
-  }
-  get encoding() {
-    return this[z2];
-  }
-  set encoding(t) {
-    throw new Error("Encoding must be set at instantiation time");
-  }
-  setEncoding(t) {
-    throw new Error("Encoding must be set at instantiation time");
-  }
-  get objectMode() {
-    return this[L];
-  }
-  set objectMode(t) {
-    throw new Error("objectMode must be set at instantiation time");
-  }
-  get async() {
-    return this[Z];
-  }
-  set async(t) {
-    this[Z] = this[Z] || !!t;
-  }
-  [xi]() {
-    this[Ce] = true, this.emit("abort", this[Jt]?.reason), this.destroy(this[Jt]?.reason);
-  }
-  get aborted() {
-    return this[Ce];
-  }
-  set aborted(t) {
-  }
-  write(t, e, i) {
-    if (this[Ce]) return false;
-    if (this[Q]) throw new Error("write after end");
-    if (this[S]) return this.emit("error", Object.assign(new Error("Cannot call write after a stream was destroyed"), { code: "ERR_STREAM_DESTROYED" })), true;
-    typeof e == "function" && (i = e, e = "utf8"), e || (e = "utf8");
-    let r = this[Z] ? jt : Yr;
-    if (!this[L] && !Buffer.isBuffer(t)) {
-      if ($r(t)) t = Buffer.from(t.buffer, t.byteOffset, t.byteLength);
-      else if (Vr(t)) t = Buffer.from(t);
-      else if (typeof t != "string") throw new Error("Non-contiguous data written to non-objectMode stream");
-    }
-    return this[L] ? (this[g] && this[_] !== 0 && this[Ae](true), this[g] ? this.emit("data", t) : this[bi](t), this[_] !== 0 && this.emit("readable"), i && r(i), this[g]) : t.length ? (typeof t == "string" && !(e === this[z2] && !this[Mt]?.lastNeed) && (t = Buffer.from(t, e)), Buffer.isBuffer(t) && this[z2] && (t = this[Mt].write(t)), this[g] && this[_] !== 0 && this[Ae](true), this[g] ? this.emit("data", t) : this[bi](t), this[_] !== 0 && this.emit("readable"), i && r(i), this[g]) : (this[_] !== 0 && this.emit("readable"), i && r(i), this[g]);
-  }
-  read(t) {
-    if (this[S]) return null;
-    if (this[C] = false, this[_] === 0 || t === 0 || t && t > this[_]) return this[J](), null;
-    this[L] && (t = null), this[b].length > 1 && !this[L] && (this[b] = [this[z2] ? this[b].join("") : Buffer.concat(this[b], this[_])]);
-    let e = this[Ns](t || null, this[b][0]);
-    return this[J](), e;
-  }
-  [Ns](t, e) {
-    if (this[L]) this[Ie]();
-    else {
-      let i = e;
-      t === i.length || t === null ? this[Ie]() : typeof i == "string" ? (this[b][0] = i.slice(t), e = i.slice(0, t), this[_] -= t) : (this[b][0] = i.subarray(t), e = i.subarray(0, t), this[_] -= t);
-    }
-    return this.emit("data", e), !this[b].length && !this[Q] && this.emit("drain"), e;
-  }
-  end(t, e, i) {
-    return typeof t == "function" && (i = t, t = void 0), typeof e == "function" && (i = e, e = "utf8"), t !== void 0 && this.write(t, e), i && this.once("end", i), this[Q] = true, this.writable = false, (this[g] || !this[Qt]) && this[J](), this;
-  }
-  [Bt]() {
-    this[S] || (!this[Rt] && !this[N].length && (this[C] = true), this[Qt] = false, this[g] = true, this.emit("resume"), this[b].length ? this[Ae]() : this[Q] ? this[J]() : this.emit("drain"));
-  }
-  resume() {
-    return this[Bt]();
-  }
-  pause() {
-    this[g] = false, this[Qt] = true, this[C] = false;
-  }
-  get destroyed() {
-    return this[S];
-  }
-  get flowing() {
-    return this[g];
-  }
-  get paused() {
-    return this[Qt];
-  }
-  [bi](t) {
-    this[L] ? this[_] += 1 : this[_] += t.length, this[b].push(t);
-  }
-  [Ie]() {
-    return this[L] ? this[_] -= 1 : this[_] -= this[b][0].length, this[b].shift();
-  }
-  [Ae](t = false) {
-    do
-      ;
-    while (this[As](this[Ie]()) && this[b].length);
-    !t && !this[b].length && !this[Q] && this.emit("drain");
-  }
-  [As](t) {
-    return this.emit("data", t), this[g];
-  }
-  pipe(t, e) {
-    if (this[S]) return t;
-    this[C] = false;
-    let i = this[nt];
-    return e = e || {}, t === Ds.stdout || t === Ds.stderr ? e.end = false : e.end = e.end !== false, e.proxyErrors = !!e.proxyErrors, i ? e.end && t.end() : (this[N].push(e.proxyErrors ? new Li(this, t, e) : new Fe(this, t, e)), this[Z] ? jt(() => this[Bt]()) : this[Bt]()), t;
-  }
-  unpipe(t) {
-    let e = this[N].find((i) => i.dest === t);
-    e && (this[N].length === 1 ? (this[g] && this[Rt] === 0 && (this[g] = false), this[N] = []) : this[N].splice(this[N].indexOf(e), 1), e.unpipe());
-  }
-  addListener(t, e) {
-    return this.on(t, e);
-  }
-  on(t, e) {
-    let i = super.on(t, e);
-    if (t === "data") this[C] = false, this[Rt]++, !this[N].length && !this[g] && this[Bt]();
-    else if (t === "readable" && this[_] !== 0) super.emit("readable");
-    else if (Kr(t) && this[nt]) super.emit(t), this.removeAllListeners(t);
-    else if (t === "error" && this[qt]) {
-      let r = e;
-      this[Z] ? jt(() => r.call(this, this[qt])) : r.call(this, this[qt]);
-    }
-    return i;
-  }
-  removeListener(t, e) {
-    return this.off(t, e);
-  }
-  off(t, e) {
-    let i = super.off(t, e);
-    return t === "data" && (this[Rt] = this.listeners("data").length, this[Rt] === 0 && !this[C] && !this[N].length && (this[g] = false)), i;
-  }
-  removeAllListeners(t) {
-    let e = super.removeAllListeners(t);
-    return (t === "data" || t === void 0) && (this[Rt] = 0, !this[C] && !this[N].length && (this[g] = false)), e;
-  }
-  get emittedEnd() {
-    return this[nt];
-  }
-  [J]() {
-    !this[De] && !this[nt] && !this[S] && this[b].length === 0 && this[Q] && (this[De] = true, this.emit("end"), this.emit("prefinish"), this.emit("finish"), this[Ne] && this.emit("close"), this[De] = false);
-  }
-  emit(t, ...e) {
-    let i = e[0];
-    if (t !== "error" && t !== "close" && t !== S && this[S]) return false;
-    if (t === "data") return !this[L] && !i ? false : this[Z] ? (jt(() => this[Oi](i)), true) : this[Oi](i);
-    if (t === "end") return this[Is]();
-    if (t === "close") {
-      if (this[Ne] = true, !this[nt] && !this[S]) return false;
-      let n = super.emit("close");
-      return this.removeAllListeners("close"), n;
-    } else if (t === "error") {
-      this[qt] = i, super.emit(_i, i);
-      let n = !this[Jt] || this.listeners("error").length ? super.emit("error", i) : false;
-      return this[J](), n;
-    } else if (t === "resume") {
-      let n = super.emit("resume");
-      return this[J](), n;
-    } else if (t === "finish" || t === "prefinish") {
-      let n = super.emit(t);
-      return this.removeAllListeners(t), n;
-    }
-    let r = super.emit(t, ...e);
-    return this[J](), r;
-  }
-  [Oi](t) {
-    for (let i of this[N]) i.dest.write(t) === false && this.pause();
-    let e = this[C] ? false : super.emit("data", t);
-    return this[J](), e;
-  }
-  [Is]() {
-    return this[nt] ? false : (this[nt] = true, this.readable = false, this[Z] ? (jt(() => this[Ti]()), true) : this[Ti]());
-  }
-  [Ti]() {
-    if (this[Mt]) {
-      let e = this[Mt].end();
-      if (e) {
-        for (let i of this[N]) i.dest.write(e);
-        this[C] || super.emit("data", e);
-      }
-    }
-    for (let e of this[N]) e.end();
-    let t = super.emit("end");
-    return this.removeAllListeners("end"), t;
-  }
-  async collect() {
-    let t = Object.assign([], { dataLength: 0 });
-    this[L] || (t.dataLength = 0);
-    let e = this.promise();
-    return this.on("data", (i) => {
-      t.push(i), this[L] || (t.dataLength += i.length);
-    }), await e, t;
-  }
-  async concat() {
-    if (this[L]) throw new Error("cannot concat in objectMode");
-    let t = await this.collect();
-    return this[z2] ? t.join("") : Buffer.concat(t, t.dataLength);
-  }
-  async promise() {
-    return new Promise((t, e) => {
-      this.on(S, () => e(new Error("stream destroyed"))), this.on("error", (i) => e(i)), this.on("end", () => t());
-    });
-  }
-  [Symbol.asyncIterator]() {
-    this[C] = false;
-    let t = false, e = async () => (this.pause(), t = true, { value: void 0, done: true });
-    return { next: () => {
-      if (t) return e();
-      let r = this.read();
-      if (r !== null) return Promise.resolve({ done: false, value: r });
-      if (this[Q]) return e();
-      let n, o, h = (d) => {
-        this.off("data", a), this.off("end", l), this.off(S, c), e(), o(d);
-      }, a = (d) => {
-        this.off("error", h), this.off("end", l), this.off(S, c), this.pause(), n({ value: d, done: !!this[Q] });
-      }, l = () => {
-        this.off("error", h), this.off("data", a), this.off(S, c), e(), n({ done: true, value: void 0 });
-      }, c = () => h(new Error("stream destroyed"));
-      return new Promise((d, y) => {
-        o = y, n = d, this.once(S, c), this.once("error", h), this.once("end", l), this.once("data", a);
-      });
-    }, throw: e, return: e, [Symbol.asyncIterator]() {
-      return this;
-    }, [Symbol.asyncDispose]: async () => {
-    } };
-  }
-  [Symbol.iterator]() {
-    this[C] = false;
-    let t = false, e = () => (this.pause(), this.off(_i, e), this.off(S, e), this.off("end", e), t = true, { done: true, value: void 0 }), i = () => {
-      if (t) return e();
-      let r = this.read();
-      return r === null ? e() : { done: false, value: r };
-    };
-    return this.once("end", e), this.once(_i, e), this.once(S, e), { next: i, throw: e, return: e, [Symbol.iterator]() {
-      return this;
-    }, [Symbol.dispose]: () => {
-    } };
-  }
-  destroy(t) {
-    if (this[S]) return t ? this.emit("error", t) : this.emit(S), this;
-    this[S] = true, this[C] = true, this[b].length = 0, this[_] = 0;
-    let e = this;
-    return typeof e.close == "function" && !this[Ne] && e.close(), t ? this.emit("error", t) : this.emit(S), this;
-  }
-  static get isStream() {
-    return Wr;
-  }
+var Fe = (i2, e, t, s) => {
+  let { written: n } = zi.encodeInto(i2, e.subarray(t, t + s));
+  e.fill(0, t + n, t + s);
 };
-var Jr = I.writev;
-var ht = /* @__PURE__ */ Symbol("_autoClose");
-var H = /* @__PURE__ */ Symbol("_close");
-var te = /* @__PURE__ */ Symbol("_ended");
-var m = /* @__PURE__ */ Symbol("_fd");
-var Ni = /* @__PURE__ */ Symbol("_finished");
-var tt = /* @__PURE__ */ Symbol("_flags");
-var Ai = /* @__PURE__ */ Symbol("_flush");
-var ki = /* @__PURE__ */ Symbol("_handleChunk");
-var vi = /* @__PURE__ */ Symbol("_makeBuf");
-var ie = /* @__PURE__ */ Symbol("_mode");
-var ke = /* @__PURE__ */ Symbol("_needDrain");
-var Ut = /* @__PURE__ */ Symbol("_onerror");
-var Ht = /* @__PURE__ */ Symbol("_onopen");
-var Ii = /* @__PURE__ */ Symbol("_onread");
-var Pt = /* @__PURE__ */ Symbol("_onwrite");
-var at = /* @__PURE__ */ Symbol("_open");
-var U = /* @__PURE__ */ Symbol("_path");
-var ot = /* @__PURE__ */ Symbol("_pos");
-var Y = /* @__PURE__ */ Symbol("_queue");
-var zt = /* @__PURE__ */ Symbol("_read");
-var Ci = /* @__PURE__ */ Symbol("_readSize");
-var j = /* @__PURE__ */ Symbol("_reading");
-var ee = /* @__PURE__ */ Symbol("_remain");
-var Fi = /* @__PURE__ */ Symbol("_size");
-var ve = /* @__PURE__ */ Symbol("_write");
-var gt = /* @__PURE__ */ Symbol("_writing");
-var Me = /* @__PURE__ */ Symbol("_defaultFlag");
-var bt = /* @__PURE__ */ Symbol("_errored");
-var _t = class extends A {
-  [bt] = false;
-  [m];
-  [U];
-  [Ci];
-  [j] = false;
-  [Fi];
-  [ee];
-  [ht];
-  constructor(t, e) {
-    if (e = e || {}, super(e), this.readable = true, this.writable = false, typeof t != "string") throw new TypeError("path must be a string");
-    this[bt] = false, this[m] = typeof e.fd == "number" ? e.fd : void 0, this[U] = t, this[Ci] = e.readSize || 16 * 1024 * 1024, this[j] = false, this[Fi] = typeof e.size == "number" ? e.size : 1 / 0, this[ee] = this[Fi], this[ht] = typeof e.autoClose == "boolean" ? e.autoClose : true, typeof this[m] == "number" ? this[zt]() : this[at]();
-  }
-  get fd() {
-    return this[m];
-  }
-  get path() {
-    return this[U];
-  }
-  write() {
-    throw new TypeError("this is a readable stream");
-  }
-  end() {
-    throw new TypeError("this is a readable stream");
-  }
-  [at]() {
-    I.open(this[U], "r", (t, e) => this[Ht](t, e));
-  }
-  [Ht](t, e) {
-    t ? this[Ut](t) : (this[m] = e, this.emit("open", e), this[zt]());
-  }
-  [vi]() {
-    return Buffer.allocUnsafe(Math.min(this[Ci], this[ee]));
-  }
-  [zt]() {
-    if (!this[j]) {
-      this[j] = true;
-      let t = this[vi]();
-      if (t.length === 0) return process.nextTick(() => this[Ii](null, 0, t));
-      I.read(this[m], t, 0, t.length, null, (e, i, r) => this[Ii](e, i, r));
-    }
-  }
-  [Ii](t, e, i) {
-    this[j] = false, t ? this[Ut](t) : this[ki](e, i) && this[zt]();
-  }
-  [H]() {
-    if (this[ht] && typeof this[m] == "number") {
-      let t = this[m];
-      this[m] = void 0, I.close(t, (e) => e ? this.emit("error", e) : this.emit("close"));
-    }
-  }
-  [Ut](t) {
-    this[j] = true, this[H](), this.emit("error", t);
-  }
-  [ki](t, e) {
-    let i = false;
-    return this[ee] -= t, t > 0 && (i = super.write(t < e.length ? e.subarray(0, t) : e)), (t === 0 || this[ee] <= 0) && (i = false, this[H](), super.end()), i;
-  }
-  emit(t, ...e) {
-    switch (t) {
-      case "prefinish":
-      case "finish":
-        return false;
-      case "drain":
-        return typeof this[m] == "number" && this[zt](), false;
-      case "error":
-        return this[bt] ? false : (this[bt] = true, super.emit(t, ...e));
-      default:
-        return super.emit(t, ...e);
-    }
-  }
+var it = (i2, e, t) => {
+  for (let s = 0; s < i2.length; s++) e[t + s] = i2.charCodeAt(s);
 };
-var Be = class extends _t {
-  [at]() {
-    let t = true;
-    try {
-      this[Ht](null, I.openSync(this[U], "r")), t = false;
-    } finally {
-      t && this[H]();
-    }
-  }
-  [zt]() {
-    let t = true;
-    try {
-      if (!this[j]) {
-        this[j] = true;
-        do {
-          let e = this[vi](), i = e.length === 0 ? 0 : I.readSync(this[m], e, 0, e.length, null);
-          if (!this[ki](i, e)) break;
-        } while (true);
-        this[j] = false;
-      }
-      t = false;
-    } finally {
-      t && this[H]();
-    }
-  }
-  [H]() {
-    if (this[ht] && typeof this[m] == "number") {
-      let t = this[m];
-      this[m] = void 0, I.closeSync(t), this.emit("close");
-    }
-  }
-};
-var et = class extends Qr {
-  readable = false;
-  writable = true;
-  [bt] = false;
-  [gt] = false;
-  [te] = false;
-  [Y] = [];
-  [ke] = false;
-  [U];
-  [ie];
-  [ht];
-  [m];
-  [Me];
-  [tt];
-  [Ni] = false;
-  [ot];
-  constructor(t, e) {
-    e = e || {}, super(e), this[U] = t, this[m] = typeof e.fd == "number" ? e.fd : void 0, this[ie] = e.mode === void 0 ? 438 : e.mode, this[ot] = typeof e.start == "number" ? e.start : void 0, this[ht] = typeof e.autoClose == "boolean" ? e.autoClose : true;
-    let i = this[ot] !== void 0 ? "r+" : "w";
-    this[Me] = e.flags === void 0, this[tt] = e.flags === void 0 ? i : e.flags, this[m] === void 0 && this[at]();
-  }
-  emit(t, ...e) {
-    if (t === "error") {
-      if (this[bt]) return false;
-      this[bt] = true;
-    }
-    return super.emit(t, ...e);
-  }
-  get fd() {
-    return this[m];
-  }
-  get path() {
-    return this[U];
-  }
-  [Ut](t) {
-    this[H](), this[gt] = true, this.emit("error", t);
-  }
-  [at]() {
-    I.open(this[U], this[tt], this[ie], (t, e) => this[Ht](t, e));
-  }
-  [Ht](t, e) {
-    this[Me] && this[tt] === "r+" && t && t.code === "ENOENT" ? (this[tt] = "w", this[at]()) : t ? this[Ut](t) : (this[m] = e, this.emit("open", e), this[gt] || this[Ai]());
-  }
-  end(t, e) {
-    return t && this.write(t, e), this[te] = true, !this[gt] && !this[Y].length && typeof this[m] == "number" && this[Pt](null, 0), this;
-  }
-  write(t, e) {
-    return typeof t == "string" && (t = Buffer.from(t, e)), this[te] ? (this.emit("error", new Error("write() after end()")), false) : this[m] === void 0 || this[gt] || this[Y].length ? (this[Y].push(t), this[ke] = true, false) : (this[gt] = true, this[ve](t), true);
-  }
-  [ve](t) {
-    I.write(this[m], t, 0, t.length, this[ot], (e, i) => this[Pt](e, i));
-  }
-  [Pt](t, e) {
-    t ? this[Ut](t) : (this[ot] !== void 0 && typeof e == "number" && (this[ot] += e), this[Y].length ? this[Ai]() : (this[gt] = false, this[te] && !this[Ni] ? (this[Ni] = true, this[H](), this.emit("finish")) : this[ke] && (this[ke] = false, this.emit("drain"))));
-  }
-  [Ai]() {
-    if (this[Y].length === 0) this[te] && this[Pt](null, 0);
-    else if (this[Y].length === 1) this[ve](this[Y].pop());
-    else {
-      let t = this[Y];
-      this[Y] = [], Jr(this[m], t, this[ot], (e, i) => this[Pt](e, i));
-    }
-  }
-  [H]() {
-    if (this[ht] && typeof this[m] == "number") {
-      let t = this[m];
-      this[m] = void 0, I.close(t, (e) => e ? this.emit("error", e) : this.emit("close"));
-    }
-  }
-};
-var Wt = class extends et {
-  [at]() {
-    let t;
-    if (this[Me] && this[tt] === "r+") try {
-      t = I.openSync(this[U], this[tt], this[ie]);
-    } catch (e) {
-      if (e?.code === "ENOENT") return this[tt] = "w", this[at]();
-      throw e;
-    }
-    else t = I.openSync(this[U], this[tt], this[ie]);
-    this[Ht](null, t);
-  }
-  [H]() {
-    if (this[ht] && typeof this[m] == "number") {
-      let t = this[m];
-      this[m] = void 0, I.closeSync(t), this.emit("close");
-    }
-  }
-  [ve](t) {
-    let e = true;
-    try {
-      this[Pt](null, I.writeSync(this[m], t, 0, t.length, this[ot])), e = false;
-    } finally {
-      if (e) try {
-        this[H]();
-      } catch {
-      }
-    }
-  }
-};
-var jr = /* @__PURE__ */ new Map([["C", "cwd"], ["f", "file"], ["z", "gzip"], ["P", "preservePaths"], ["U", "unlink"], ["strip-components", "strip"], ["stripComponents", "strip"], ["keep-newer", "newer"], ["keepNewer", "newer"], ["keep-newer-files", "newer"], ["keepNewerFiles", "newer"], ["k", "keep"], ["keep-existing", "keep"], ["keepExisting", "keep"], ["m", "noMtime"], ["no-mtime", "noMtime"], ["p", "preserveOwner"], ["L", "follow"], ["h", "follow"], ["onentry", "onReadEntry"]]);
-var Fs = (s3) => !!s3.sync && !!s3.file;
-var ks = (s3) => !s3.sync && !!s3.file;
-var vs = (s3) => !!s3.sync && !s3.file;
-var Ms = (s3) => !s3.sync && !s3.file;
-var Bs = (s3) => !!s3.file;
-var tn = (s3) => {
-  let t = jr.get(s3);
-  return t || s3;
-};
-var se = (s3 = {}) => {
-  if (!s3) return {};
-  let t = {};
-  for (let [e, i] of Object.entries(s3)) {
-    let r = tn(e);
-    t[r] = i;
-  }
-  return t.chmod === void 0 && t.noChmod === false && (t.chmod = true), delete t.noChmod, t;
-};
-var K = (s3, t, e, i, r) => Object.assign((n = [], o, h) => {
-  Array.isArray(n) && (o = n, n = {}), typeof o == "function" && (h = o, o = void 0), o = o ? Array.from(o) : [];
-  let a = se(n);
-  if (r?.(a, o), Fs(a)) {
-    if (typeof h == "function") throw new TypeError("callback not supported for sync tar functions");
-    return s3(a, o);
-  } else if (ks(a)) {
-    let l = t(a, o);
-    return h ? l.then(() => h(), h) : l;
-  } else if (vs(a)) {
-    if (typeof h == "function") throw new TypeError("callback not supported for sync tar functions");
-    return e(a, o);
-  } else if (Ms(a)) {
-    if (typeof h == "function") throw new TypeError("callback only supported with file option");
-    return i(a, o);
-  }
-  throw new Error("impossible options??");
-}, { syncFile: s3, asyncFile: t, syncNoFile: e, asyncNoFile: i, validate: r });
-var sn = en.constants || { ZLIB_VERNUM: 4736 };
-var M = Object.freeze(Object.assign(/* @__PURE__ */ Object.create(null), { Z_NO_FLUSH: 0, Z_PARTIAL_FLUSH: 1, Z_SYNC_FLUSH: 2, Z_FULL_FLUSH: 3, Z_FINISH: 4, Z_BLOCK: 5, Z_OK: 0, Z_STREAM_END: 1, Z_NEED_DICT: 2, Z_ERRNO: -1, Z_STREAM_ERROR: -2, Z_DATA_ERROR: -3, Z_MEM_ERROR: -4, Z_BUF_ERROR: -5, Z_VERSION_ERROR: -6, Z_NO_COMPRESSION: 0, Z_BEST_SPEED: 1, Z_BEST_COMPRESSION: 9, Z_DEFAULT_COMPRESSION: -1, Z_FILTERED: 1, Z_HUFFMAN_ONLY: 2, Z_RLE: 3, Z_FIXED: 4, Z_DEFAULT_STRATEGY: 0, DEFLATE: 1, INFLATE: 2, GZIP: 3, GUNZIP: 4, DEFLATERAW: 5, INFLATERAW: 6, UNZIP: 7, BROTLI_DECODE: 8, BROTLI_ENCODE: 9, Z_MIN_WINDOWBITS: 8, Z_MAX_WINDOWBITS: 15, Z_DEFAULT_WINDOWBITS: 15, Z_MIN_CHUNK: 64, Z_MAX_CHUNK: 1 / 0, Z_DEFAULT_CHUNK: 16384, Z_MIN_MEMLEVEL: 1, Z_MAX_MEMLEVEL: 9, Z_DEFAULT_MEMLEVEL: 8, Z_MIN_LEVEL: -1, Z_MAX_LEVEL: 9, Z_DEFAULT_LEVEL: -1, BROTLI_OPERATION_PROCESS: 0, BROTLI_OPERATION_FLUSH: 1, BROTLI_OPERATION_FINISH: 2, BROTLI_OPERATION_EMIT_METADATA: 3, BROTLI_MODE_GENERIC: 0, BROTLI_MODE_TEXT: 1, BROTLI_MODE_FONT: 2, BROTLI_DEFAULT_MODE: 0, BROTLI_MIN_QUALITY: 0, BROTLI_MAX_QUALITY: 11, BROTLI_DEFAULT_QUALITY: 11, BROTLI_MIN_WINDOW_BITS: 10, BROTLI_MAX_WINDOW_BITS: 24, BROTLI_LARGE_MAX_WINDOW_BITS: 30, BROTLI_DEFAULT_WINDOW: 22, BROTLI_MIN_INPUT_BLOCK_BITS: 16, BROTLI_MAX_INPUT_BLOCK_BITS: 24, BROTLI_PARAM_MODE: 0, BROTLI_PARAM_QUALITY: 1, BROTLI_PARAM_LGWIN: 2, BROTLI_PARAM_LGBLOCK: 3, BROTLI_PARAM_DISABLE_LITERAL_CONTEXT_MODELING: 4, BROTLI_PARAM_SIZE_HINT: 5, BROTLI_PARAM_LARGE_WINDOW: 6, BROTLI_PARAM_NPOSTFIX: 7, BROTLI_PARAM_NDIRECT: 8, BROTLI_DECODER_RESULT_ERROR: 0, BROTLI_DECODER_RESULT_SUCCESS: 1, BROTLI_DECODER_RESULT_NEEDS_MORE_INPUT: 2, BROTLI_DECODER_RESULT_NEEDS_MORE_OUTPUT: 3, BROTLI_DECODER_PARAM_DISABLE_RING_BUFFER_REALLOCATION: 0, BROTLI_DECODER_PARAM_LARGE_WINDOW: 1, BROTLI_DECODER_NO_ERROR: 0, BROTLI_DECODER_SUCCESS: 1, BROTLI_DECODER_NEEDS_MORE_INPUT: 2, BROTLI_DECODER_NEEDS_MORE_OUTPUT: 3, BROTLI_DECODER_ERROR_FORMAT_EXUBERANT_NIBBLE: -1, BROTLI_DECODER_ERROR_FORMAT_RESERVED: -2, BROTLI_DECODER_ERROR_FORMAT_EXUBERANT_META_NIBBLE: -3, BROTLI_DECODER_ERROR_FORMAT_SIMPLE_HUFFMAN_ALPHABET: -4, BROTLI_DECODER_ERROR_FORMAT_SIMPLE_HUFFMAN_SAME: -5, BROTLI_DECODER_ERROR_FORMAT_CL_SPACE: -6, BROTLI_DECODER_ERROR_FORMAT_HUFFMAN_SPACE: -7, BROTLI_DECODER_ERROR_FORMAT_CONTEXT_MAP_REPEAT: -8, BROTLI_DECODER_ERROR_FORMAT_BLOCK_LENGTH_1: -9, BROTLI_DECODER_ERROR_FORMAT_BLOCK_LENGTH_2: -10, BROTLI_DECODER_ERROR_FORMAT_TRANSFORM: -11, BROTLI_DECODER_ERROR_FORMAT_DICTIONARY: -12, BROTLI_DECODER_ERROR_FORMAT_WINDOW_BITS: -13, BROTLI_DECODER_ERROR_FORMAT_PADDING_1: -14, BROTLI_DECODER_ERROR_FORMAT_PADDING_2: -15, BROTLI_DECODER_ERROR_FORMAT_DISTANCE: -16, BROTLI_DECODER_ERROR_DICTIONARY_NOT_SET: -19, BROTLI_DECODER_ERROR_INVALID_ARGUMENTS: -20, BROTLI_DECODER_ERROR_ALLOC_CONTEXT_MODES: -21, BROTLI_DECODER_ERROR_ALLOC_TREE_GROUPS: -22, BROTLI_DECODER_ERROR_ALLOC_CONTEXT_MAP: -25, BROTLI_DECODER_ERROR_ALLOC_RING_BUFFER_1: -26, BROTLI_DECODER_ERROR_ALLOC_RING_BUFFER_2: -27, BROTLI_DECODER_ERROR_ALLOC_BLOCK_TYPE_TREES: -30, BROTLI_DECODER_ERROR_UNREACHABLE: -31 }, sn));
-var rn = Ot.concat;
-var zs = Object.getOwnPropertyDescriptor(Ot, "concat");
-var nn = (s3) => s3;
-var Bi = zs?.writable === true || zs?.set !== void 0 ? (s3) => {
-  Ot.concat = s3 ? nn : rn;
-} : (s3) => {
-};
-var Tt = /* @__PURE__ */ Symbol("_superWrite");
-var Gt = class extends Error {
-  code;
-  errno;
-  constructor(t, e) {
-    super("zlib: " + t.message, { cause: t }), this.code = t.code, this.errno = t.errno, this.code || (this.code = "ZLIB_ERROR"), this.message = "zlib: " + t.message, Error.captureStackTrace(this, e ?? this.constructor);
-  }
-  get name() {
-    return "ZlibError";
-  }
-};
-var Pi = /* @__PURE__ */ Symbol("flushFlag");
-var re = class extends A {
-  #t = false;
-  #i = false;
-  #s;
-  #n;
-  #r;
-  #e;
-  #o;
-  get sawError() {
-    return this.#t;
-  }
-  get handle() {
-    return this.#e;
-  }
-  get flushFlag() {
-    return this.#s;
-  }
-  constructor(t, e) {
-    if (!t || typeof t != "object") throw new TypeError("invalid options for ZlibBase constructor");
-    if (super(t), this.#s = t.flush ?? 0, this.#n = t.finishFlush ?? 0, this.#r = t.fullFlushFlag ?? 0, typeof Ps[e] != "function") throw new TypeError("Compression method not supported: " + e);
-    try {
-      this.#e = new Ps[e](t);
-    } catch (i) {
-      throw new Gt(i, this.constructor);
-    }
-    this.#o = (i) => {
-      this.#t || (this.#t = true, this.close(), this.emit("error", i));
-    }, this.#e?.on("error", (i) => this.#o(new Gt(i))), this.once("end", () => this.close);
-  }
-  close() {
-    this.#e && (this.#e.close(), this.#e = void 0, this.emit("close"));
-  }
-  reset() {
-    if (!this.#t) return zi(this.#e, "zlib binding closed"), this.#e.reset?.();
-  }
-  flush(t) {
-    this.ended || (typeof t != "number" && (t = this.#r), this.write(Object.assign(Ot.alloc(0), { [Pi]: t })));
-  }
-  end(t, e, i) {
-    return typeof t == "function" && (i = t, e = void 0, t = void 0), typeof e == "function" && (i = e, e = void 0), t && (e ? this.write(t, e) : this.write(t)), this.flush(this.#n), this.#i = true, super.end(i);
-  }
-  get ended() {
-    return this.#i;
-  }
-  [Tt](t) {
-    return super.write(t);
-  }
-  write(t, e, i) {
-    if (typeof e == "function" && (i = e, e = "utf8"), typeof t == "string" && (t = Ot.from(t, e)), this.#t) return;
-    zi(this.#e, "zlib binding closed");
-    let r = this.#e._handle, n = r.close;
-    r.close = () => {
-    };
-    let o = this.#e.close;
-    this.#e.close = () => {
-    }, Bi(true);
-    let h;
-    try {
-      let l = typeof t[Pi] == "number" ? t[Pi] : this.#s;
-      h = this.#e._processChunk(t, l), Bi(false);
-    } catch (l) {
-      Bi(false), this.#o(new Gt(l, this.write));
-    } finally {
-      this.#e && (this.#e._handle = r, r.close = n, this.#e.close = o, this.#e.removeAllListeners("error"));
-    }
-    this.#e && this.#e.on("error", (l) => this.#o(new Gt(l, this.write)));
-    let a;
-    if (h) if (Array.isArray(h) && h.length > 0) {
-      let l = h[0];
-      a = this[Tt](Ot.from(l));
-      for (let c = 1; c < h.length; c++) a = this[Tt](h[c]);
-    } else a = this[Tt](Ot.from(h));
-    return i && i(), a;
-  }
-};
-var Pe = class extends re {
-  #t;
-  #i;
-  constructor(t, e) {
-    t = t || {}, t.flush = t.flush || M.Z_NO_FLUSH, t.finishFlush = t.finishFlush || M.Z_FINISH, t.fullFlushFlag = M.Z_FULL_FLUSH, super(t, e), this.#t = t.level, this.#i = t.strategy;
-  }
-  params(t, e) {
-    if (!this.sawError) {
-      if (!this.handle) throw new Error("cannot switch params when binding is closed");
-      if (!this.handle.params) throw new Error("not supported in this implementation");
-      if (this.#t !== t || this.#i !== e) {
-        this.flush(M.Z_SYNC_FLUSH), zi(this.handle, "zlib binding closed");
-        let i = this.handle.flush;
-        this.handle.flush = (r, n) => {
-          typeof r == "function" && (n = r, r = this.flushFlag), this.flush(r), n?.();
-        };
-        try {
-          this.handle.params(t, e);
-        } finally {
-          this.handle.flush = i;
-        }
-        this.handle && (this.#t = t, this.#i = e);
-      }
-    }
-  }
-};
-var ze = class extends Pe {
-  #t;
-  constructor(t) {
-    super(t, "Gzip"), this.#t = t && !!t.portable;
-  }
-  [Tt](t) {
-    return this.#t ? (this.#t = false, t[9] = 255, super[Tt](t)) : super[Tt](t);
-  }
-};
-var Ue = class extends Pe {
-  constructor(t) {
-    super(t, "Unzip");
-  }
-};
-var He = class extends re {
-  constructor(t, e) {
-    t = t || {}, t.flush = t.flush || M.BROTLI_OPERATION_PROCESS, t.finishFlush = t.finishFlush || M.BROTLI_OPERATION_FINISH, t.fullFlushFlag = M.BROTLI_OPERATION_FLUSH, super(t, e);
-  }
-};
-var We = class extends He {
-  constructor(t) {
-    super(t, "BrotliCompress");
-  }
-};
-var Ge = class extends He {
-  constructor(t) {
-    super(t, "BrotliDecompress");
-  }
-};
-var Ze = class extends re {
-  constructor(t, e) {
-    t = t || {}, t.flush = t.flush || M.ZSTD_e_continue, t.finishFlush = t.finishFlush || M.ZSTD_e_end, t.fullFlushFlag = M.ZSTD_e_flush, super(t, e);
-  }
-};
-var Ye = class extends Ze {
-  constructor(t) {
-    super(t, "ZstdCompress");
-  }
-};
-var Ke = class extends Ze {
-  constructor(t) {
-    super(t, "ZstdDecompress");
-  }
-};
-var Us = (s3, t) => {
-  if (Number.isSafeInteger(s3)) s3 < 0 ? an(s3, t) : hn(s3, t);
+var vt = (i2, e) => {
+  if (Number.isSafeInteger(i2)) i2 < 0 ? Ni(i2, e) : Fi(i2, e);
   else throw Error("cannot encode number outside of javascript safe integer range");
+  return e;
+};
+var Fi = (i2, e) => {
+  e[0] = 128;
+  for (var t = e.length; t > 1; t--) e[t - 1] = i2 & 255, i2 = Math.floor(i2 / 256);
+};
+var Ni = (i2, e) => {
+  e[0] = 255;
+  var t = false;
+  i2 = i2 * -1;
+  for (var s = e.length; s > 1; s--) {
+    var n = i2 & 255;
+    i2 = Math.floor(i2 / 256), t ? e[s - 1] = At(n) : n === 0 ? e[s - 1] = 0 : (t = true, e[s - 1] = Tt(n));
+  }
+};
+var Rt = (i2) => {
+  let e = i2[0], t = e === 128 ? Ci(i2.subarray(1, i2.length)) : e === 255 ? Ui(i2) : null;
+  if (t === null) throw Error("invalid base256 encoding");
+  if (!Number.isSafeInteger(t)) throw Error("parsed number outside of javascript safe integer range");
   return t;
 };
-var hn = (s3, t) => {
-  t[0] = 128;
-  for (var e = t.length; e > 1; e--) t[e - 1] = s3 & 255, s3 = Math.floor(s3 / 256);
-};
-var an = (s3, t) => {
-  t[0] = 255;
-  var e = false;
-  s3 = s3 * -1;
-  for (var i = t.length; i > 1; i--) {
-    var r = s3 & 255;
-    s3 = Math.floor(s3 / 256), e ? t[i - 1] = Ws(r) : r === 0 ? t[i - 1] = 0 : (e = true, t[i - 1] = Gs(r));
+var Ui = (i2) => {
+  for (var e = i2.length, t = 0, s = false, n = e - 1; n > -1; n--) {
+    var r = Number(i2[n]), o;
+    s ? o = At(r) : r === 0 ? o = r : (s = true, o = Tt(r)), o !== 0 && (t -= o * Math.pow(256, e - n - 1));
   }
+  return t;
 };
-var Hs = (s3) => {
-  let t = s3[0], e = t === 128 ? cn(s3.subarray(1, s3.length)) : t === 255 ? ln(s3) : null;
-  if (e === null) throw Error("invalid base256 encoding");
-  if (!Number.isSafeInteger(e)) throw Error("parsed number outside of javascript safe integer range");
-  return e;
-};
-var ln = (s3) => {
-  for (var t = s3.length, e = 0, i = false, r = t - 1; r > -1; r--) {
-    var n = Number(s3[r]), o;
-    i ? o = Ws(n) : n === 0 ? o = n : (i = true, o = Gs(n)), o !== 0 && (e -= o * Math.pow(256, t - r - 1));
+var Ci = (i2) => {
+  for (var e = i2.length, t = 0, s = e - 1; s > -1; s--) {
+    var n = Number(i2[s]);
+    n !== 0 && (t += n * Math.pow(256, e - s - 1));
   }
-  return e;
+  return t;
 };
-var cn = (s3) => {
-  for (var t = s3.length, e = 0, i = t - 1; i > -1; i--) {
-    var r = Number(s3[i]);
-    r !== 0 && (e += r * Math.pow(256, t - i - 1));
-  }
-  return e;
+var At = (i2) => (255 ^ i2) & 255;
+var Tt = (i2) => (255 ^ i2) + 1 & 255;
+var he = (i2) => {
+  let e = i2.charCodeAt(0) === 47, t = [];
+  for (let r of i2.split("/")) r === "" || r === "." || (r !== ".." ? t.push(r) : t.length && t[t.length - 1] !== ".." ? t.pop() : e || t.push(r));
+  let s = t.length && i2.charCodeAt(i2.length - 1) === 47, n = t.join("/") + (s ? "/" : "");
+  return e ? "/" + n : n || (i2.endsWith("/") ? "./" : ".");
 };
-var Ws = (s3) => (255 ^ s3) & 255;
-var Gs = (s3) => (255 ^ s3) + 1 & 255;
-var Hi = {};
-Ur(Hi, { code: () => Ve, isCode: () => ne, isName: () => dn, name: () => oe, normalFsTypes: () => Ui });
-var ne = (s3) => oe.has(s3);
-var dn = (s3) => Ve.has(s3);
-var Ui = /* @__PURE__ */ new Set(["0", "", "1", "2", "3", "4", "5", "6", "7", "D"]);
-var oe = /* @__PURE__ */ new Map([["0", "File"], ["", "OldFile"], ["1", "Link"], ["2", "SymbolicLink"], ["3", "CharacterDevice"], ["4", "BlockDevice"], ["5", "Directory"], ["6", "FIFO"], ["7", "ContiguousFile"], ["g", "GlobalExtendedHeader"], ["x", "ExtendedHeader"], ["A", "SolarisACL"], ["D", "GNUDumpDir"], ["I", "Inode"], ["K", "NextFileHasLongLinkpath"], ["L", "NextFileHasLongPath"], ["M", "ContinuationFile"], ["N", "OldGnuLongPath"], ["S", "SparseFile"], ["V", "TapeVolumeHeader"], ["X", "OldExtendedHeader"]]);
-var Ve = new Map(Array.from(oe).map((s3) => [s3[1], s3[0]]));
-var un = (s3) => s3 === void 0 || s3 < 0 ? void 0 : s3;
-var F = class {
+var W = (...i2) => he(i2.filter((e) => e).join("/"));
+var P = (i2) => {
+  let e = i2.length;
+  for (; e > 1 && i2.charCodeAt(e - 1) === 47; ) e--;
+  let t = i2.lastIndexOf("/", e - 1);
+  return t === -1 ? "." : t === 0 ? "/" : t === 1 && i2.charCodeAt(0) === 47 ? "//" : i2.slice(0, t);
+};
+var le = (i2) => {
+  let e = i2.length;
+  for (; e > 0 && i2.charCodeAt(e - 1) === 47; ) e--;
+  return i2.slice(i2.lastIndexOf("/", e - 1) + 1, e);
+};
+var nt = {};
+Oi(nt, { code: () => Ne, isCode: () => de, isName: () => Di, name: () => pe, normalFsTypes: () => st });
+var de = (i2) => pe.has(i2);
+var Di = (i2) => Ne.has(i2);
+var st = /* @__PURE__ */ new Set(["0", "", "1", "2", "3", "4", "5", "6", "7", "D"]);
+var pe = /* @__PURE__ */ new Map([["0", "File"], ["", "OldFile"], ["1", "Link"], ["2", "SymbolicLink"], ["3", "CharacterDevice"], ["4", "BlockDevice"], ["5", "Directory"], ["6", "FIFO"], ["7", "ContiguousFile"], ["g", "GlobalExtendedHeader"], ["x", "ExtendedHeader"], ["A", "SolarisACL"], ["D", "GNUDumpDir"], ["I", "Inode"], ["K", "NextFileHasLongLinkpath"], ["L", "NextFileHasLongPath"], ["M", "ContinuationFile"], ["N", "OldGnuLongPath"], ["S", "SparseFile"], ["V", "TapeVolumeHeader"], ["X", "OldExtendedHeader"]]);
+var Ne = new Map(Array.from(pe).map((i2) => [i2[1], i2[0]]));
+var _i = (i2) => i2 === void 0 || i2 < 0 ? void 0 : i2;
+var R = class {
   cksumValid = false;
   needPax = false;
   nullBlock = false;
@@ -42268,7 +41512,7 @@ var F = class {
   gid;
   size;
   cksum;
-  #t = "Unsupported";
+  #e = "Unsupported";
   linkpath;
   uname;
   gname;
@@ -42279,76 +41523,80 @@ var F = class {
   mtime;
   charset;
   comment;
-  constructor(t, e = 0, i, r) {
-    Buffer.isBuffer(t) ? this.decode(t, e || 0, i, r) : t && this.#i(t);
+  constructor(e, t = 0, s, n) {
+    v(e) ? this.decode(e, t || 0, s, n) : e && this.#t(e);
   }
-  decode(t, e, i, r) {
-    if (e || (e = 0), !t || !(t.length >= e + 512)) throw new Error("need 512 bytes for header");
-    let n = xt(t, e + 156, 1), o = Ui.has(n), h = o ? i : void 0, a = o ? r : void 0;
-    if (this.path = h?.path ?? xt(t, e, 100), this.mode = h?.mode ?? a?.mode ?? lt(t, e + 100, 8), this.uid = h?.uid ?? a?.uid ?? lt(t, e + 108, 8), this.gid = h?.gid ?? a?.gid ?? lt(t, e + 116, 8), this.size = un(h?.size ?? a?.size ?? lt(t, e + 124, 12)), this.mtime = h?.mtime ?? a?.mtime ?? Wi(t, e + 136, 12), this.cksum = lt(t, e + 148, 12), a && this.#i(a, true), h && this.#i(h), ne(n) && (this.#t = n || "0"), this.#t === "0" && this.path.slice(-1) === "/" && (this.#t = "5"), this.#t === "5" && (this.size = 0), this.linkpath = xt(t, e + 157, 100), t.subarray(e + 257, e + 265).toString() === "ustar\x0000") if (this.uname = h?.uname ?? a?.uname ?? xt(t, e + 265, 32), this.gname = h?.gname ?? a?.gname ?? xt(t, e + 297, 32), this.devmaj = h?.devmaj ?? a?.devmaj ?? lt(t, e + 329, 8) ?? 0, this.devmin = h?.devmin ?? a?.devmin ?? lt(t, e + 337, 8) ?? 0, t[e + 475] !== 0) {
-      let c = xt(t, e + 345, 155);
-      this.path = c + "/" + this.path;
+  decode(e, t, s, n) {
+    if (t || (t = 0), !e || !(e.length >= t + 512)) throw new Error("need 512 bytes for header");
+    let r = D(e, t + 156, 1), o = st.has(r), a = o ? s : void 0, c = o ? n : void 0;
+    if (this.path = a?.path ?? D(e, t, 100), this.mode = a?.mode ?? c?.mode ?? _(e, t + 100, 8), this.uid = a?.uid ?? c?.uid ?? _(e, t + 108, 8), this.gid = a?.gid ?? c?.gid ?? _(e, t + 116, 8), this.size = _i(a?.size ?? _(e, t + 124, 12)), this.mtime = a?.mtime ?? c?.mtime ?? rt(e, t + 136, 12), this.cksum = _(e, t + 148, 12), c && this.#t(c, true), a && this.#t(a), de(r) && (this.#e = r || "0"), this.#e === "0" && this.path.slice(-1) === "/" && (this.#e = "5"), this.#e === "5" && (this.size = 0), this.linkpath = D(e, t + 157, 100), U(e, t + 257, t + 265) === "ustar\x0000") if (this.uname = a?.uname ?? c?.uname ?? D(e, t + 265, 32), this.gname = a?.gname ?? c?.gname ?? D(e, t + 297, 32), this.devmaj = a?.devmaj ?? c?.devmaj ?? _(e, t + 329, 8) ?? 0, this.devmin = a?.devmin ?? c?.devmin ?? _(e, t + 337, 8) ?? 0, e[t + 475] !== 0) {
+      let l = D(e, t + 345, 155);
+      this.path = l + "/" + this.path;
     } else {
-      let c = xt(t, e + 345, 130);
-      c && (this.path = c + "/" + this.path), this.atime = i?.atime ?? r?.atime ?? Wi(t, e + 476, 12), this.ctime = i?.ctime ?? r?.ctime ?? Wi(t, e + 488, 12);
+      let l = D(e, t + 345, 130);
+      l && (this.path = l + "/" + this.path), this.atime = s?.atime ?? n?.atime ?? rt(e, t + 476, 12), this.ctime = s?.ctime ?? n?.ctime ?? rt(e, t + 488, 12);
     }
-    let l = 256;
-    for (let c = e; c < e + 148; c++) l += t[c];
-    for (let c = e + 156; c < e + 512; c++) l += t[c];
-    this.cksumValid = l === this.cksum, this.cksum === void 0 && l === 256 && (this.nullBlock = true);
-  }
-  #i(t, e = false) {
-    Object.assign(this, Object.fromEntries(Object.entries(t).filter(([i, r]) => !(r == null || i === "size" && Number(r) < 0 || i === "path" && e || i === "linkpath" && e || i === "global"))));
-  }
-  encode(t, e = 0) {
-    if (t || (t = this.block = Buffer.alloc(512)), this.#t === "Unsupported" && (this.#t = "0"), !(t.length >= e + 512)) throw new Error("need 512 bytes for header");
-    let i = this.ctime || this.atime ? 130 : 155, r = mn(this.path || "", i), n = r[0], o = r[1];
-    this.needPax = !!r[2], this.needPax = Lt(t, e, 100, n) || this.needPax, this.needPax = ct(t, e + 100, 8, this.mode) || this.needPax, this.needPax = ct(t, e + 108, 8, this.uid) || this.needPax, this.needPax = ct(t, e + 116, 8, this.gid) || this.needPax, this.needPax = ct(t, e + 124, 12, this.size) || this.needPax, this.needPax = Gi(t, e + 136, 12, this.mtime) || this.needPax, t[e + 156] = Number(this.#t.codePointAt(0)), this.needPax = Lt(t, e + 157, 100, this.linkpath) || this.needPax, t.write("ustar\x0000", e + 257, 8), this.needPax = Lt(t, e + 265, 32, this.uname) || this.needPax, this.needPax = Lt(t, e + 297, 32, this.gname) || this.needPax, this.needPax = ct(t, e + 329, 8, this.devmaj) || this.needPax, this.needPax = ct(t, e + 337, 8, this.devmin) || this.needPax, this.needPax = Lt(t, e + 345, i, o) || this.needPax, t[e + 475] !== 0 ? this.needPax = Lt(t, e + 345, 155, o) || this.needPax : (this.needPax = Lt(t, e + 345, 130, o) || this.needPax, this.needPax = Gi(t, e + 476, 12, this.atime) || this.needPax, this.needPax = Gi(t, e + 488, 12, this.ctime) || this.needPax);
     let h = 256;
-    for (let a = e; a < e + 148; a++) h += t[a];
-    for (let a = e + 156; a < e + 512; a++) h += t[a];
-    return this.cksum = h, ct(t, e + 148, 8, this.cksum), this.cksumValid = true, this.needPax;
+    for (let l = t; l < t + 148; l++) h += e[l];
+    for (let l = t + 156; l < t + 512; l++) h += e[l];
+    this.cksumValid = h === this.cksum, this.cksum === void 0 && h === 256 && (this.nullBlock = true);
+  }
+  #t(e, t = false) {
+    Object.assign(this, Object.fromEntries(Object.entries(e).filter(([s, n]) => !(n == null || s === "size" && (t || Number(n) < 0) || s === "path" && t || s === "linkpath" && t || s === "global"))));
+  }
+  encode(e, t = 0) {
+    if (e || (e = this.block = new Uint8Array(512)), this.#e === "Unsupported" && (this.#e = "0"), !(e.length >= t + 512)) throw new Error("need 512 bytes for header");
+    let s = this.ctime || this.atime ? 130 : 155, n = Mi(this.path || "", s), r = n[0], o = n[1];
+    this.needPax = !!n[2], this.needPax = Y(e, t, 100, r) || this.needPax, this.needPax = M(e, t + 100, 8, this.mode) || this.needPax, this.needPax = M(e, t + 108, 8, this.uid) || this.needPax, this.needPax = M(e, t + 116, 8, this.gid) || this.needPax, this.needPax = M(e, t + 124, 12, this.size) || this.needPax, this.needPax = ot(e, t + 136, 12, this.mtime) || this.needPax, e[t + 156] = Number(this.#e.codePointAt(0)), this.needPax = Y(e, t + 157, 100, this.linkpath) || this.needPax, it("ustar\x0000", e, t + 257), this.needPax = Y(e, t + 265, 32, this.uname) || this.needPax, this.needPax = Y(e, t + 297, 32, this.gname) || this.needPax, this.needPax = M(e, t + 329, 8, this.devmaj) || this.needPax, this.needPax = M(e, t + 337, 8, this.devmin) || this.needPax, this.needPax = Y(e, t + 345, s, o) || this.needPax, e[t + 475] !== 0 ? this.needPax = Y(e, t + 345, 155, o) || this.needPax : (this.needPax = Y(e, t + 345, 130, o) || this.needPax, this.needPax = ot(e, t + 476, 12, this.atime) || this.needPax, this.needPax = ot(e, t + 488, 12, this.ctime) || this.needPax);
+    let a = 256;
+    for (let c = t; c < t + 148; c++) a += e[c];
+    for (let c = t + 156; c < t + 512; c++) a += e[c];
+    return this.cksum = a, M(e, t + 148, 8, this.cksum), this.cksumValid = true, this.needPax;
   }
   get type() {
-    return this.#t === "Unsupported" ? this.#t : oe.get(this.#t);
+    return this.#e === "Unsupported" ? this.#e : pe.get(this.#e);
   }
   get typeKey() {
-    return this.#t;
+    return this.#e;
   }
-  set type(t) {
-    let e = String(Ve.get(t));
-    if (ne(e) || e === "Unsupported") this.#t = e;
-    else if (ne(t)) this.#t = t;
-    else throw new TypeError("invalid entry type: " + t);
+  set type(e) {
+    let t = String(Ne.get(e));
+    if (de(t) || t === "Unsupported") this.#e = t;
+    else if (de(e)) this.#e = e;
+    else throw new TypeError("invalid entry type: " + e);
   }
 };
-var mn = (s3, t) => {
-  let i = s3, r = "", n, o = Zt.parse(s3).root || ".";
-  if (Buffer.byteLength(i) < 100) n = [i, r, false];
+var Mi = (i2, e) => {
+  let s = i2, n = "", r, o = i2.charAt(0) === "/" ? "/" : ".";
+  if (A(s) < 100) r = [s, n, false];
   else {
-    r = Zt.dirname(i), i = Zt.basename(i);
+    n = P(s), s = le(s);
     do
-      Buffer.byteLength(i) <= 100 && Buffer.byteLength(r) <= t ? n = [i, r, false] : Buffer.byteLength(i) > 100 && Buffer.byteLength(r) <= t ? n = [i.slice(0, 99), r, true] : (i = Zt.join(Zt.basename(r), i), r = Zt.dirname(r));
-    while (r !== o && n === void 0);
-    n || (n = [s3.slice(0, 99), "", true]);
+      A(s) <= 100 && A(n) <= e ? r = [s, n, false] : A(s) > 100 && A(n) <= e ? r = [s.slice(0, 99), n, true] : (s = W(le(n), s), n = P(n));
+    while (n !== o && r === void 0);
+    r || (r = [i2.slice(0, 99), "", true]);
   }
-  return n;
+  return r;
 };
-var xt = (s3, t, e) => s3.subarray(t, t + e).toString("utf8").replace(/\0.*/, "");
-var Wi = (s3, t, e) => pn(lt(s3, t, e));
-var pn = (s3) => s3 === void 0 ? void 0 : new Date(s3 * 1e3);
-var lt = (s3, t, e) => Number(s3[t]) & 128 ? Hs(s3.subarray(t, t + e)) : wn(s3, t, e);
-var En = (s3) => isNaN(s3) ? void 0 : s3;
-var wn = (s3, t, e) => En(parseInt(s3.subarray(t, t + e).toString("utf8").replace(/\0.*$/, "").trim(), 8));
-var Sn = { 12: 8589934591, 8: 2097151 };
-var ct = (s3, t, e, i) => i === void 0 ? false : i > Sn[e] || i < 0 ? (Us(i, s3.subarray(t, t + e)), true) : (yn(s3, t, e, i), false);
-var yn = (s3, t, e, i) => s3.write(Rn(i, e), t, e, "ascii");
-var Rn = (s3, t) => gn(Math.floor(s3).toString(8), t);
-var gn = (s3, t) => (s3.length === t - 1 ? s3 : new Array(t - s3.length - 1).join("0") + s3 + " ") + "\0";
-var Gi = (s3, t, e, i) => i === void 0 ? false : ct(s3, t, e, i.getTime() / 1e3);
-var bn = new Array(156).join("\0");
-var Lt = (s3, t, e, i) => i === void 0 ? false : (s3.write(i + bn, t, e, "utf8"), i.length !== Buffer.byteLength(i) || i.length > e);
-var ft = class s {
+var D = (i2, e, t) => {
+  let s = e, n = Math.min(e + t, i2.length);
+  for (; s < n && i2[s] !== 0; ) s++;
+  return U(i2, e, s);
+};
+var rt = (i2, e, t) => Ii(_(i2, e, t));
+var Ii = (i2) => i2 === void 0 ? void 0 : new Date(i2 * 1e3);
+var _ = (i2, e, t) => Number(i2[e]) & 128 ? Rt(i2.subarray(e, e + t)) : Hi(i2, e, t);
+var Bi = (i2) => isNaN(i2) ? void 0 : i2;
+var Hi = (i2, e, t) => Bi(parseInt(D(i2, e, t).trim(), 8));
+var $i = { 12: 8589934591, 8: 2097151 };
+var M = (i2, e, t, s) => s === void 0 ? false : s > $i[t] || s < 0 ? (vt(s, i2.subarray(e, e + t)), true) : (ji(i2, e, t, s), false);
+var ji = (i2, e, t, s) => it(Gi(s, t), i2, e);
+var Gi = (i2, e) => Wi(Math.floor(i2).toString(8), e);
+var Wi = (i2, e) => (i2.length === e - 1 ? i2 : "0".repeat(e - i2.length - 2) + i2 + " ") + "\0";
+var ot = (i2, e, t, s) => s === void 0 ? false : M(i2, e, t, s.getTime() / 1e3);
+var Y = (i2, e, t, s) => s === void 0 ? false : (Fe(s, i2, e, t), s.length !== A(s) || s.length > t);
+var Yi = /^\d+$/;
+var I = class i {
   atime;
   mtime;
   ctime;
@@ -42366,41 +41614,48 @@ var ft = class s {
   size;
   mode;
   global;
-  constructor(t, e = false) {
-    this.atime = t.atime, this.charset = t.charset, this.comment = t.comment, this.ctime = t.ctime, this.dev = t.dev, this.gid = t.gid, this.global = e, this.gname = t.gname, this.ino = t.ino, this.linkpath = t.linkpath, this.mtime = t.mtime, this.nlink = t.nlink, this.path = t.path, this.size = t.size, this.uid = t.uid, this.uname = t.uname;
+  constructor(e, t = false) {
+    this.atime = e.atime, this.charset = e.charset, this.comment = e.comment, this.ctime = e.ctime, this.dev = e.dev, this.gid = e.gid, this.global = t, this.gname = e.gname, this.ino = e.ino, this.linkpath = e.linkpath, this.mtime = e.mtime, this.nlink = e.nlink, this.path = e.path, this.size = e.size, this.uid = e.uid, this.uname = e.uname;
   }
   encode() {
-    let t = this.encodeBody();
-    if (t === "") return Buffer.allocUnsafe(0);
-    let e = Buffer.byteLength(t), i = 512 * Math.ceil(1 + e / 512), r = Buffer.allocUnsafe(i);
-    for (let n = 0; n < 512; n++) r[n] = 0;
-    new F({ path: ("PaxHeader/" + _n(this.path ?? "")).slice(0, 99), mode: this.mode || 420, uid: this.uid, gid: this.gid, size: e, mtime: this.mtime, type: this.global ? "GlobalExtendedHeader" : "ExtendedHeader", linkpath: "", uname: this.uname || "", gname: this.gname || "", devmaj: 0, devmin: 0, atime: this.atime, ctime: this.ctime }).encode(r), r.write(t, 512, e, "utf8");
-    for (let n = e + 512; n < r.length; n++) r[n] = 0;
-    return r;
+    let e = this.encodeBody();
+    if (e === "") return new Uint8Array(0);
+    let t = A(e), s = 512 * Math.ceil(1 + t / 512), n = new Uint8Array(s);
+    return new R({ path: ("PaxHeader/" + le(this.path ?? "")).slice(0, 99), mode: this.mode || 420, uid: this.uid, gid: this.gid, size: t, mtime: this.mtime, type: this.global ? "GlobalExtendedHeader" : "ExtendedHeader", linkpath: "", uname: this.uname || "", gname: this.gname || "", devmaj: 0, devmin: 0, atime: this.atime, ctime: this.ctime }).encode(n), Fe(e, n, 512, t), n;
   }
   encodeBody() {
     return this.encodeField("path") + this.encodeField("ctime") + this.encodeField("atime") + this.encodeField("dev") + this.encodeField("ino") + this.encodeField("nlink") + this.encodeField("charset") + this.encodeField("comment") + this.encodeField("gid") + this.encodeField("gname") + this.encodeField("linkpath") + this.encodeField("mtime") + this.encodeField("size") + this.encodeField("uid") + this.encodeField("uname");
   }
-  encodeField(t) {
-    if (this[t] === void 0) return "";
-    let e = this[t], i = e instanceof Date ? e.getTime() / 1e3 : e, r = " " + (t === "dev" || t === "ino" || t === "nlink" ? "SCHILY." : "") + t + "=" + i + `
-`, n = Buffer.byteLength(r), o = Math.floor(Math.log(n) / Math.log(10)) + 1;
-    return n + o >= Math.pow(10, o) && (o += 1), o + n + r;
+  encodeField(e) {
+    if (this[e] === void 0) return "";
+    let t = this[e], s = typeof t == "object" ? t.getTime() / 1e3 : t, n = " " + (e === "dev" || e === "ino" || e === "nlink" ? "SCHILY." : "") + e + "=" + s + `
+`, r = A(n), o = Math.floor(Math.log(r) / Math.log(10)) + 1;
+    return r + o >= Math.pow(10, o) && (o += 1), o + r + n;
   }
-  static parse(t, e, i = false) {
-    return new s(On(Tn(t), e), i);
+  static parse(e, t, s = false) {
+    return i.parseBytes(new TextEncoder().encode(e), t, s);
+  }
+  static parseBytes(e, t, s = false) {
+    return new i(qi(Vi(e), t), s);
   }
 };
-var On = (s3, t) => t ? Object.assign({}, t, s3) : s3;
-var Tn = (s3) => s3.replace(/\n$/, "").split(`
-`).reduce(xn, /* @__PURE__ */ Object.create(null));
-var xn = (s3, t) => {
-  let e = parseInt(t, 10);
-  if (e !== Buffer.byteLength(t) + 1) return s3;
-  t = t.slice((e + " ").length);
-  let i = t.split("="), r = i.shift();
-  if (!r) return s3;
-  let n = r.replace(/^SCHILY\.(dev|ino|nlink)/, "$1"), o = i.join("=").replace(/\0.*/, "");
+var qi = (i2, e) => e ? Object.assign({}, e, i2) : i2;
+var Vi = (i2) => {
+  let e = /* @__PURE__ */ Object.create(null), t = 0;
+  for (; t < i2.length; ) {
+    let s = t;
+    for (; s < i2.length && i2[s] >= 48 && i2[s] <= 57; ) s++;
+    if (s === t || i2[s] !== 32) break;
+    let n = Number(U(i2, t, s)), r = t + n;
+    if (r <= s + 1 || r > i2.length || i2[r - 1] !== 10) break;
+    Ki(e, U(i2, s + 1, r - 1)), t = r;
+  }
+  return e;
+};
+var Ki = (i2, e) => {
+  let t = e.split("="), s = t.shift();
+  if (!s) return i2;
+  let n = s.replace(/^SCHILY\.(dev|ino|nlink)/, "$1"), r = t.join("="), o = r.indexOf("\0"), a = o === -1 ? r : r.slice(0, o);
   switch (n) {
     case "path":
     case "linkpath":
@@ -42409,1963 +41664,551 @@ var xn = (s3, t) => {
     case "comment":
     case "gname":
     case "uname":
-      s3[n] = o;
+      i2[n] = a;
       break;
     case "ctime":
     case "atime":
     case "mtime":
-      s3[n] = new Date(Number(o) * 1e3);
+      let c = new Date(Number(a) * 1e3);
+      isNaN(c.getTime()) || (i2[n] = c);
       break;
     case "size":
-      let h = +o;
-      h >= 0 && (s3[n] = h);
-      break;
     case "gid":
     case "uid":
     case "dev":
     case "ino":
     case "nlink":
     case "mode":
-      s3[n] = +o;
+      if (!Yi.test(a.trim())) break;
+      let h = +a;
+      if (!Number.isSafeInteger(h)) break;
+      i2[n] = h;
       break;
   }
-  return s3;
+  return i2;
 };
-var Ln = process.env.TESTING_TAR_FAKE_PLATFORM || process.platform;
-var f = Ln !== "win32" ? (s3) => String(s3) : (s3) => String(s3).replaceAll(/\\/g, "/");
-var $e = class extends A {
+var T = { name: "gzip", headLength: 2, detect: (i2) => i2[0] === 31 && i2[1] === 139, decompress: () => new DecompressionStream("gzip"), compress: (i2) => {
+  let e = new CompressionStream("gzip");
+  if (!i2?.portable) return e;
+  let t = 0;
+  return { writable: e.writable, readable: e.readable.pipeThrough(new TransformStream({ transform: (s, n) => {
+    t <= 9 && t + s.length > 9 && (s[9 - t] = 255), t += s.length, n.enqueue(s);
+  } })) };
+} };
+var Ot = { C: "cwd", f: "file", z: "gzip", P: "preservePaths", U: "unlink", "strip-components": "strip", stripComponents: "strip", "keep-newer": "newer", keepNewer: "newer", "keep-newer-files": "newer", keepNewerFiles: "newer", k: "keep", "keep-existing": "keep", keepExisting: "keep", m: "noMtime", "no-mtime": "noMtime", p: "preserveOwner", L: "follow", h: "follow", onentry: "onEntry", onReadEntry: "onEntry" };
+var y = (i2) => {
+  let e = Object.assign(/* @__PURE__ */ Object.create(null), i2);
+  for (let [t, s] of Object.entries(Ot)) e[t] !== void 0 && (e[s] ??= e[t]), delete e[t];
+  return e.noChmod === false && (e.chmod ??= true), delete e.noChmod, e;
+};
+var z2 = (i2) => {
+  if (i2.length === 1) return i2[0].slice();
+  let e = 0;
+  for (let n of i2) e += n.length;
+  let t = new Uint8Array(e), s = 0;
+  for (let n of i2) t.set(n, s), s += n.length;
+  return t;
+};
+var k = (i2, e) => Object.assign(/* @__PURE__ */ Object.create(null), i2, e);
+var Xi = /* @__PURE__ */ new Set(["File", "OldFile", "Link", "SymbolicLink", "CharacterDevice", "BlockDevice", "Directory", "FIFO", "ContiguousFile", "GNUDumpDir"]);
+var Ue = (i2) => i2.replaceAll("\\", "/");
+var V = class {
+  header;
   extended;
   globalExtended;
-  header;
-  startBlockSize;
-  blockRemain;
-  remain;
   type;
-  meta = false;
-  ignore = false;
   path;
   mode;
   uid;
   gid;
   uname;
   gname;
-  size = 0;
+  size;
   mtime;
   atime;
   ctime;
   linkpath;
+  devmaj;
+  devmin;
   dev;
   ino;
   nlink;
+  absolute;
+  ignore;
   invalid = false;
-  absolute;
   unsupported = false;
-  constructor(t, e, i) {
-    switch (super({}), this.pause(), this.extended = e, this.globalExtended = i, this.header = t, this.remain = t.size ?? 0, this.startBlockSize = 512 * Math.ceil(this.remain / 512), this.blockRemain = this.startBlockSize, this.type = t.type, this.type) {
-      case "File":
-      case "OldFile":
-      case "Link":
-      case "SymbolicLink":
-      case "CharacterDevice":
-      case "BlockDevice":
-      case "Directory":
-      case "FIFO":
-      case "ContiguousFile":
-      case "GNUDumpDir":
-        break;
-      case "NextFileHasLongLinkpath":
-      case "NextFileHasLongPath":
-      case "OldGnuLongPath":
-      case "GlobalExtendedHeader":
-      case "ExtendedHeader":
-      case "OldExtendedHeader":
-        this.meta = true;
-        break;
-      default:
-        this.ignore = true;
-    }
-    if (!t.path) throw new Error("no path provided for tar.ReadEntry");
-    this.path = f(t.path), this.mode = t.mode, this.mode && (this.mode = this.mode & 4095), this.uid = t.uid, this.gid = t.gid, this.uname = t.uname, this.gname = t.gname, this.size = this.remain, this.mtime = t.mtime, this.atime = t.atime, this.ctime = t.ctime, this.linkpath = t.linkpath ? f(t.linkpath) : void 0, this.uname = t.uname, this.gname = t.gname, e && this.#t(e), i && this.#t(i, true);
+  constructor(e, t, s, n = false) {
+    if (!e.path) throw new Error("no path provided for tar.ReadEntry");
+    this.header = e, this.extended = t, this.globalExtended = s, this.type = e.type, this.ignore = !Xi.has(this.type), this.path = n ? Ue(e.path) : e.path, this.mode = e.mode && e.mode & 4095, this.uid = e.uid, this.gid = e.gid, this.uname = e.uname, this.gname = e.gname, this.size = e.size ?? 0, this.mtime = e.mtime, this.atime = e.atime, this.ctime = e.ctime;
+    let r = this.type === "Link" || this.type === "SymbolicLink";
+    this.linkpath = r && e.linkpath ? n ? Ue(e.linkpath) : e.linkpath : void 0, this.devmaj = e.devmaj, this.devmin = e.devmin, s && this.#e(s), t && (this.#e(t), t.path != null && (this.path = n ? Ue(t.path) : t.path), r && t.linkpath != null && (this.linkpath = n ? Ue(t.linkpath) : t.linkpath));
   }
-  write(t) {
-    let e = t.length;
-    if (e > this.blockRemain) throw new Error("writing more to entry than is appropriate");
-    let i = this.remain, r = this.blockRemain;
-    return this.remain = Math.max(0, i - e), this.blockRemain = Math.max(0, r - e), this.ignore ? true : i >= e ? super.write(t) : super.write(t.subarray(0, i));
-  }
-  #t(t, e = false) {
-    t.path && (t.path = f(t.path)), t.linkpath && (t.linkpath = f(t.linkpath)), Object.assign(this, Object.fromEntries(Object.entries(t).filter(([i, r]) => !(r == null || i === "path" && e))));
+  #e(e) {
+    e.uid != null && (this.uid = e.uid), e.gid != null && (this.gid = e.gid), e.uname != null && (this.uname = e.uname), e.gname != null && (this.gname = e.gname), e.mtime != null && (this.mtime = e.mtime), e.atime != null && (this.atime = e.atime), e.ctime != null && (this.ctime = e.ctime), e.dev != null && (this.dev = e.dev), e.ino != null && (this.ino = e.ino), e.nlink != null && (this.nlink = e.nlink);
   }
 };
-var Dt = (s3, t, e, i = {}) => {
-  s3.file && (i.file = s3.file), s3.cwd && (i.cwd = s3.cwd), i.code = e instanceof Error && e.code || t, i.tarCode = t, !s3.strict && i.recoverable !== false ? (e instanceof Error && (i = Object.assign(e, i), e = e.message), s3.emit("warn", t, e, i)) : e instanceof Error ? s3.emit("error", Object.assign(e, i)) : s3.emit("error", Object.assign(new Error(`${t}: ${e}`), i));
+var Pt = new TextDecoder();
+var zt = (i2) => {
+  let e = "";
+  for (let t of i2) e += Pt.decode(t, { stream: true });
+  return e + Pt.decode();
 };
-var Nn = 1024 * 1024;
-var Xi = Buffer.from([31, 139]);
-var qi = Buffer.from([40, 181, 47, 253]);
-var An = Math.max(Xi.length, qi.length);
-var B = /* @__PURE__ */ Symbol("state");
-var Nt = /* @__PURE__ */ Symbol("writeEntry");
-var it = /* @__PURE__ */ Symbol("readEntry");
-var Zi = /* @__PURE__ */ Symbol("nextEntry");
-var Zs = /* @__PURE__ */ Symbol("processEntry");
-var V = /* @__PURE__ */ Symbol("extendedHeader");
-var he = /* @__PURE__ */ Symbol("globalExtendedHeader");
-var dt = /* @__PURE__ */ Symbol("meta");
-var Ys = /* @__PURE__ */ Symbol("emitMeta");
-var p = /* @__PURE__ */ Symbol("buffer");
-var st = /* @__PURE__ */ Symbol("queue");
-var ut = /* @__PURE__ */ Symbol("ended");
-var Yi = /* @__PURE__ */ Symbol("emittedEnd");
-var At = /* @__PURE__ */ Symbol("emit");
-var w = /* @__PURE__ */ Symbol("unzip");
-var Xe = /* @__PURE__ */ Symbol("consumeChunk");
-var qe = /* @__PURE__ */ Symbol("consumeChunkSub");
-var Ki = /* @__PURE__ */ Symbol("consumeBody");
-var Ks = /* @__PURE__ */ Symbol("consumeMeta");
-var Vs = /* @__PURE__ */ Symbol("consumeHeader");
-var ae = /* @__PURE__ */ Symbol("consuming");
-var Vi = /* @__PURE__ */ Symbol("bufferConcat");
-var Qe = /* @__PURE__ */ Symbol("maybeEnd");
-var Yt = /* @__PURE__ */ Symbol("writing");
-var $ = /* @__PURE__ */ Symbol("aborted");
-var Je = /* @__PURE__ */ Symbol("onDone");
-var It = /* @__PURE__ */ Symbol("sawValidEntry");
-var je = /* @__PURE__ */ Symbol("sawNullBlock");
-var ti = /* @__PURE__ */ Symbol("sawEOF");
-var $s = /* @__PURE__ */ Symbol("closeStream");
-var In = 1e3;
-var le = /* @__PURE__ */ Symbol("compressedBytesRead");
-var $i = /* @__PURE__ */ Symbol("decompressedBytesRead");
-var Xs = /* @__PURE__ */ Symbol("checkDecompressionRatio");
-var Cn = () => true;
-var rt = class extends Dn {
-  file;
-  strict;
-  maxMetaEntrySize;
-  filter;
-  brotli;
-  zstd;
-  maxDecompressionRatio;
-  writable = true;
-  readable = false;
-  [st] = [];
-  [p];
-  [it];
-  [Nt];
-  [B] = "begin";
-  [dt] = "";
-  [V];
-  [he];
-  [ut] = false;
-  [w];
-  [$] = false;
-  [It];
-  [je] = false;
-  [ti] = false;
-  [Yt] = false;
-  [ae] = false;
-  [Yi] = false;
-  [le] = 0;
-  [$i] = 0;
-  constructor(t = {}) {
-    super(), this.file = t.file || "", this.on(Je, () => {
-      (this[B] === "begin" || this[It] === false) && this.warn("TAR_BAD_ARCHIVE", "Unrecognized archive format");
-    }), t.ondone ? this.on(Je, t.ondone) : this.on(Je, () => {
-      this.emit("prefinish"), this.emit("finish"), this.emit("end");
-    }), this.strict = !!t.strict, this.maxDecompressionRatio = typeof t.maxDecompressionRatio == "number" ? t.maxDecompressionRatio : In, this.maxMetaEntrySize = t.maxMetaEntrySize || Nn, this.filter = typeof t.filter == "function" ? t.filter : Cn;
-    let e = t.file && (t.file.endsWith(".tar.br") || t.file.endsWith(".tbr"));
-    this.brotli = !(t.gzip || t.zstd) && t.brotli !== void 0 ? t.brotli : e ? void 0 : false;
-    let i = t.file && (t.file.endsWith(".tar.zst") || t.file.endsWith(".tzst"));
-    this.zstd = !(t.gzip || t.brotli) && t.zstd !== void 0 ? t.zstd : i ? true : void 0, this.on("end", () => this[$s]()), typeof t.onwarn == "function" && this.on("warn", t.onwarn), typeof t.onReadEntry == "function" && this.on("entry", t.onReadEntry);
-  }
-  warn(t, e, i = {}) {
-    Dt(this, t, e, i);
-  }
-  [Vs](t, e) {
-    this[It] === void 0 && (this[It] = false);
-    let i;
-    try {
-      i = new F(t, e, this[V], this[he]);
-    } catch (r) {
-      return this.warn("TAR_ENTRY_INVALID", r);
-    }
-    if (i.nullBlock) this[je] ? (this[ti] = true, this[B] === "begin" && (this[B] = "header"), this[At]("eof")) : (this[je] = true, this[At]("nullBlock"));
-    else if (this[je] = false, !i.cksumValid) this.warn("TAR_ENTRY_INVALID", "checksum failure", { header: i });
-    else if (!i.path) this.warn("TAR_ENTRY_INVALID", "path is required", { header: i });
-    else {
-      let r = i.type;
-      if (/^(Symbolic)?Link$/.test(r) && !i.linkpath) this.warn("TAR_ENTRY_INVALID", "linkpath required", { header: i });
-      else if (!/^(Symbolic)?Link$/.test(r) && !/^(Global)?ExtendedHeader$/.test(r) && i.linkpath) this.warn("TAR_ENTRY_INVALID", "linkpath forbidden", { header: i });
-      else {
-        let n = this[Nt] = new $e(i, this[V], this[he]);
-        if (!this[It]) if (n.remain) {
-          let o = () => {
-            n.invalid || (this[It] = true);
-          };
-          n.on("end", o);
-        } else this[It] = true;
-        n.meta ? n.size > this.maxMetaEntrySize ? (n.ignore = true, this[At]("ignoredEntry", n), this[B] = "ignore", n.resume()) : n.size > 0 && (this[dt] = "", n.on("data", (o) => this[dt] += o), this[B] = "meta") : (this[V] = void 0, n.ignore = n.ignore || !this.filter(n.path, n), n.ignore ? (this[At]("ignoredEntry", n), this[B] = n.remain ? "ignore" : "header", n.resume()) : (n.remain ? this[B] = "body" : (this[B] = "header", n.end()), this[it] ? this[st].push(n) : (this[st].push(n), this[Zi]())));
-      }
-    }
-  }
-  [$s]() {
-    queueMicrotask(() => this.emit("close"));
-  }
-  [Zs](t) {
-    let e = true;
-    if (!t) this[it] = void 0, e = false;
-    else if (Array.isArray(t)) {
-      let [i, ...r] = t;
-      this.emit(i, ...r);
-    } else this[it] = t, this.emit("entry", t), t.emittedEnd || (t.on("end", () => this[Zi]()), e = false);
-    return e;
-  }
-  [Zi]() {
-    do
-      ;
-    while (this[Zs](this[st].shift()));
-    if (this[st].length === 0) {
-      let t = this[it];
-      !t || t.flowing || t.size === t.remain ? this[Yt] || this.emit("drain") : t.once("drain", () => this.emit("drain"));
-    }
-  }
-  [Ki](t, e) {
-    let i = this[Nt];
-    if (!i) throw new Error("attempt to consume body without entry??");
-    let r = i.blockRemain ?? 0, n = r >= t.length && e === 0 ? t : t.subarray(e, e + r);
-    return i.write(n), i.blockRemain || (this[B] = "header", this[Nt] = void 0, i.end()), n.length;
-  }
-  [Ks](t, e) {
-    let i = this[Nt], r = this[Ki](t, e);
-    return !this[Nt] && i && this[Ys](i), r;
-  }
-  [At](t, e, i) {
-    this[st].length === 0 && !this[it] ? this.emit(t, e, i) : this[st].push([t, e, i]);
-  }
-  [Ys](t) {
-    switch (this[At]("meta", this[dt]), t.type) {
-      case "ExtendedHeader":
-      case "OldExtendedHeader":
-        this[V] = ft.parse(this[dt], this[V], false);
-        break;
-      case "GlobalExtendedHeader":
-        this[he] = ft.parse(this[dt], this[he], true);
-        break;
-      case "NextFileHasLongPath":
-      case "OldGnuLongPath": {
-        let e = this[V] ?? /* @__PURE__ */ Object.create(null);
-        this[V] = e, e.path = this[dt].replace(/\0.*/, "");
-        break;
-      }
-      case "NextFileHasLongLinkpath": {
-        let e = this[V] || /* @__PURE__ */ Object.create(null);
-        this[V] = e, e.linkpath = this[dt].replace(/\0.*/, "");
-        break;
-      }
-      default:
-        throw new Error("unknown meta: " + t.type);
-    }
-  }
-  abort(t) {
-    if (!this[$]) {
-      if (this[w]) {
-        let e = this[w];
-        e.write = () => true, e.end = () => e, e.emit = () => false, e.destroy?.();
-      }
-      this[$] = true, this.emit("abort", t), this.warn("TAR_ABORT", t, { recoverable: false });
-    }
-  }
-  [Xs](t) {
-    this[$i] += t.length;
-    let e = this[$i] / this[le];
-    return e > this.maxDecompressionRatio ? (this.abort(new Error(`max decompression ratio exceeded: ${e.toFixed(2)} > ${this.maxDecompressionRatio}`)), false) : true;
-  }
-  write(t, e, i) {
-    if (typeof e == "function" && (i = e, e = void 0), typeof t == "string" && (t = Buffer.from(t, typeof e == "string" ? e : "utf8")), this[$]) return i?.(), false;
-    if ((this[w] === void 0 || this.brotli === void 0 && this[w] === false) && t) {
-      if (this[p] && (t = Buffer.concat([this[p], t]), this[p] = void 0), t.length < An) return this[p] = t, i?.(), true;
-      for (let a = 0; this[w] === void 0 && a < Xi.length; a++) t[a] !== Xi[a] && (this[w] = false);
-      let o = false;
-      if (this[w] === false && this.zstd !== false) {
-        o = true;
-        for (let a = 0; a < qi.length; a++) if (t[a] !== qi[a]) {
-          o = false;
-          break;
-        }
-      }
-      let h = this.brotli === void 0 && !o;
-      if (this[w] === false && h) if (t.length < 512) if (this[ut]) this.brotli = true;
-      else return this[p] = t, i?.(), true;
-      else try {
-        new F(t.subarray(0, 512)), this.brotli = false;
-      } catch {
-        this.brotli = true;
-      }
-      if (this[w] === void 0 || this[w] === false && (this.brotli || o)) {
-        let a = this[ut];
-        this[ut] = false, this[w] = this[w] === void 0 ? new Ue({}) : o ? new Ke({}) : new Ge({}), this[w].on("data", (c) => {
-          this[Xs](c) && this[Xe](c);
-        }), this[w].on("error", (c) => {
-          this[$] || this.abort(c);
-        }), this[w].on("end", () => {
-          this[ut] = true, this[Xe]();
-        }), this[Yt] = true, this[le] += t.length;
-        let l = !!this[w][a ? "end" : "write"](t);
-        return this[Yt] = false, i?.(), l;
-      }
-    }
-    this[Yt] = true, this[w] ? (this[le] += t.length, this[w].write(t)) : this[Xe](t), this[Yt] = false;
-    let n = this[st].length > 0 ? false : this[it] ? this[it].flowing : true;
-    return !n && this[st].length === 0 && this[it]?.once("drain", () => this.emit("drain")), i?.(), n;
-  }
-  [Vi](t) {
-    t && !this[$] && (this[p] = this[p] ? Buffer.concat([this[p], t]) : t);
-  }
-  [Qe]() {
-    if (this[ut] && !this[Yi] && !this[$] && !this[ae]) {
-      this[Yi] = true;
-      let t = this[Nt];
-      if (t?.blockRemain) {
-        let e = this[p] ? this[p].length : 0;
-        this.warn("TAR_BAD_ARCHIVE", `Truncated input (needed ${t.blockRemain} more bytes, only ${e} available)`, { entry: t }), this[p] && t.write(this[p]), t.end();
-      }
-      this[At](Je);
-    }
-  }
-  [Xe](t) {
-    if (this[ae] && t) this[Vi](t);
-    else if (!t && !this[p]) this[Qe]();
-    else if (t) {
-      if (this[ae] = true, this[p]) {
-        this[Vi](t);
-        let e = this[p];
-        this[p] = void 0, this[qe](e);
-      } else this[qe](t);
-      for (; this[p] && this[p]?.length >= 512 && !this[$] && !this[ti]; ) {
-        let e = this[p];
-        this[p] = void 0, this[qe](e);
-      }
-      this[ae] = false;
-    }
-    (!this[p] || this[ut]) && this[Qe]();
-  }
-  [qe](t) {
-    let e = 0, i = t.length;
-    for (; e + 512 <= i && !this[$] && !this[ti]; ) switch (this[B]) {
-      case "begin":
-      case "header":
-        this[Vs](t, e), e += 512;
-        break;
-      case "ignore":
-      case "body":
-        e += this[Ki](t, e);
-        break;
-      case "meta":
-        e += this[Ks](t, e);
-        break;
-      default:
-        throw new Error("invalid state: " + this[B]);
-    }
-    e < i && (this[p] = this[p] ? Buffer.concat([t.subarray(e), this[p]]) : t.subarray(e));
-  }
-  end(t, e, i) {
-    return typeof t == "function" && (i = t, e = void 0, t = void 0), typeof e == "function" && (i = e, e = void 0), typeof t == "string" && (t = Buffer.from(t, e)), i && this.once("finish", i), this[$] || (this[w] ? (t && (this[le] += t.length, this[w].write(t)), this[w].end()) : (this[ut] = true, (this.brotli === void 0 || this.zstd === void 0) && (t = t || Buffer.alloc(0)), t && this.write(t), this[Qe]())), this;
-  }
-};
-var mt = (s3) => {
-  let t = s3.length - 1, e = -1;
-  for (; t > -1 && s3.charAt(t) === "/"; ) e = t, t--;
-  return e === -1 ? s3 : s3.slice(0, e);
-};
-var vn = (s3) => {
-  let t = s3.onReadEntry;
-  s3.onReadEntry = t ? (e) => {
-    t(e), e.resume();
-  } : (e) => e.resume();
-};
-var Qi = (s3, t) => {
-  let e = new Map(t.map((o) => [mt(o), true])), i = s3.filter, r = 100, n = (o, h = "", a = 0) => {
-    if (a >= r) return e.set(o, false), false;
-    let l = h || kn(o).root || ".", c;
-    if (o === l) c = false;
-    else {
-      let d = e.get(o);
-      c = d !== void 0 ? d : n(Fn(o), l, a + 1);
-    }
-    return e.set(o, c), c;
-  };
-  s3.filter = i ? (o, h) => i(o, h) && n(mt(o)) : (o) => n(mt(o));
-};
-var Mn = (s3) => {
-  let t = new rt(s3), e = s3.file, i;
-  try {
-    i = Kt.openSync(e, "r");
-    let r = Kt.fstatSync(i), n = s3.maxReadSize || 16 * 1024 * 1024;
-    if (r.size < n) {
-      let o = Buffer.allocUnsafe(r.size), h = Kt.readSync(i, o, 0, r.size, 0);
-      t.end(h === o.byteLength ? o : o.subarray(0, h));
-    } else {
-      let o = 0, h = Buffer.allocUnsafe(n);
-      for (; o < r.size; ) {
-        let a = Kt.readSync(i, h, 0, n, o);
-        if (a === 0) break;
-        o += a, t.write(h.subarray(0, a));
-      }
-      t.end();
-    }
-  } finally {
-    if (typeof i == "number") try {
-      Kt.closeSync(i);
-    } catch {
-    }
-  }
-};
-var Bn = (s3, t) => {
-  let e = new rt(s3), i = s3.maxReadSize || 16 * 1024 * 1024, r = s3.file;
-  return new Promise((o, h) => {
-    e.on("error", h), e.on("end", o), Kt.stat(r, (a, l) => {
-      if (a) h(a);
-      else {
-        let c = new _t(r, { readSize: i, size: l.size });
-        c.on("error", h), c.pipe(e);
-      }
-    });
-  });
-};
-var Ct = K(Mn, Bn, (s3) => new rt(s3), (s3) => new rt(s3), (s3, t) => {
-  t?.length && Qi(s3, t), s3.noResume || vn(s3);
-});
-var Ji = (s3, t, e) => (s3 &= 4095, e && (s3 = (s3 | 384) & -19), t && (s3 & 256 && (s3 |= 64), s3 & 32 && (s3 |= 8), s3 & 4 && (s3 |= 1)), s3);
-var { isAbsolute: zn, parse: qs } = Pn;
-var ce = (s3) => {
-  let t = "", e = qs(s3);
-  for (; zn(s3) || e.root; ) {
-    let i = s3.charAt(0) === "/" && s3.slice(0, 4) !== "//?/" ? "/" : e.root;
-    s3 = s3.slice(i.length), t += i, e = qs(s3);
-  }
-  return [t, s3];
-};
-var ei = ["|", "<", ">", "?", ":"];
-var ji = ei.map((s3) => String.fromCodePoint(61440 + Number(s3.codePointAt(0))));
-var Un = new Map(ei.map((s3, t) => [s3, ji[t]]));
-var Hn = new Map(ji.map((s3, t) => [s3, ei[t]]));
-var ts = (s3) => ei.reduce((t, e) => t.split(e).join(Un.get(e)), s3);
-var Qs = (s3) => ji.reduce((t, e) => t.split(e).join(Hn.get(e)), s3);
-var rr = (s3, t) => t ? (s3 = f(s3).replace(/^\.(\/|$)/, ""), mt(t) + "/" + s3) : f(s3);
-var Wn = 16 * 1024 * 1024;
-var tr = /* @__PURE__ */ Symbol("process");
-var er = /* @__PURE__ */ Symbol("file");
-var ir = /* @__PURE__ */ Symbol("directory");
-var is = /* @__PURE__ */ Symbol("symlink");
-var sr = /* @__PURE__ */ Symbol("hardlink");
-var fe = /* @__PURE__ */ Symbol("header");
-var ii = /* @__PURE__ */ Symbol("read");
-var ss = /* @__PURE__ */ Symbol("lstat");
-var si = /* @__PURE__ */ Symbol("onlstat");
-var rs = /* @__PURE__ */ Symbol("onread");
-var ns = /* @__PURE__ */ Symbol("onreadlink");
-var os2 = /* @__PURE__ */ Symbol("openfile");
-var hs = /* @__PURE__ */ Symbol("onopenfile");
-var pt = /* @__PURE__ */ Symbol("close");
-var ri = /* @__PURE__ */ Symbol("mode");
-var as = /* @__PURE__ */ Symbol("awaitDrain");
-var es = /* @__PURE__ */ Symbol("ondrain");
-var q = /* @__PURE__ */ Symbol("prefix");
-var de = class extends A {
-  path;
-  portable;
-  myuid = process.getuid && process.getuid() || 0;
-  myuser = process.env.USER || "";
-  maxReadSize;
-  linkCache;
-  statCache;
-  preservePaths;
-  cwd;
-  strict;
-  mtime;
-  noPax;
-  noMtime;
-  prefix;
-  fd;
-  blockLen = 0;
-  blockRemain = 0;
-  buf;
-  pos = 0;
-  remain = 0;
-  length = 0;
-  offset = 0;
-  win32;
-  absolute;
-  header;
-  type;
-  linkpath;
-  stat;
-  onWriteEntry;
+var Ft = () => new TypeError("Body has already been consumed");
+var fe = class extends V {
+  #e;
   #t = false;
-  constructor(t, e = {}) {
-    let i = se(e);
-    super(), this.path = f(t), this.portable = !!i.portable, this.maxReadSize = i.maxReadSize || Wn, this.linkCache = i.linkCache || /* @__PURE__ */ new Map(), this.statCache = i.statCache || /* @__PURE__ */ new Map(), this.preservePaths = !!i.preservePaths, this.cwd = f(i.cwd || process.cwd()), this.strict = !!i.strict, this.noPax = !!i.noPax, this.noMtime = !!i.noMtime, this.mtime = i.mtime, this.prefix = i.prefix ? f(i.prefix) : void 0, this.onWriteEntry = i.onWriteEntry, typeof i.onwarn == "function" && this.on("warn", i.onwarn);
-    let r = false;
-    if (!this.preservePaths) {
-      let [o, h] = ce(this.path);
-      o && typeof h == "string" && (this.path = h, r = o);
-    }
-    this.win32 = !!i.win32 || process.platform === "win32", this.win32 && (this.path = Qs(this.path.replaceAll(/\\/g, "/")), t = t.replaceAll(/\\/g, "/")), this.absolute = f(i.absolute || js.resolve(this.cwd, t)), this.path === "" && (this.path = "./"), r && this.warn("TAR_ENTRY_INFO", `stripping ${r} from absolute path`, { entry: this, path: r + this.path });
-    let n = this.statCache.get(this.absolute);
-    n ? this[si](n) : this[ss]();
-  }
-  warn(t, e, i = {}) {
-    return Dt(this, t, e, i);
-  }
-  emit(t, ...e) {
-    return t === "error" && (this.#t = true), super.emit(t, ...e);
-  }
-  [ss]() {
-    X.lstat(this.absolute, (t, e) => {
-      if (t) return this.emit("error", t);
-      this[si](e);
-    });
-  }
-  [si](t) {
-    this.statCache.set(this.absolute, t), this.stat = t, t.isFile() || (t.size = 0), this.type = Gn(t), this.emit("stat", t), this[tr]();
-  }
-  [tr]() {
-    switch (this.type) {
-      case "File":
-        return this[er]();
-      case "Directory":
-        return this[ir]();
-      case "SymbolicLink":
-        return this[is]();
-      default:
-        return this.end();
-    }
-  }
-  [ri](t) {
-    return Ji(t, this.type === "Directory", this.portable);
-  }
-  [q](t) {
-    return rr(t, this.prefix);
-  }
-  [fe]() {
-    if (!this.stat) throw new Error("cannot write header before stat");
-    this.type === "Directory" && this.portable && (this.noMtime = true), this.onWriteEntry?.(this), this.header = new F({ path: this[q](this.path), linkpath: this.type === "Link" && this.linkpath !== void 0 ? this[q](this.linkpath) : this.linkpath, mode: this[ri](this.stat.mode), uid: this.portable ? void 0 : this.stat.uid, gid: this.portable ? void 0 : this.stat.gid, size: this.stat.size, mtime: this.noMtime ? void 0 : this.mtime || this.stat.mtime, type: this.type === "Unsupported" ? void 0 : this.type, uname: this.portable ? void 0 : this.stat.uid === this.myuid ? this.myuser : "", atime: this.portable ? void 0 : this.stat.atime, ctime: this.portable ? void 0 : this.stat.ctime }), this.header.encode() && !this.noPax && super.write(new ft({ atime: this.portable ? void 0 : this.header.atime, ctime: this.portable ? void 0 : this.header.ctime, gid: this.portable ? void 0 : this.header.gid, mtime: this.noMtime ? void 0 : this.mtime || this.header.mtime, path: this[q](this.path), linkpath: this.type === "Link" && this.linkpath !== void 0 ? this[q](this.linkpath) : this.linkpath, size: this.header.size, uid: this.portable ? void 0 : this.header.uid, uname: this.portable ? void 0 : this.header.uname, dev: this.portable ? void 0 : this.stat.dev, ino: this.portable ? void 0 : this.stat.ino, nlink: this.portable ? void 0 : this.stat.nlink }).encode());
-    let t = this.header?.block;
-    if (!t) throw new Error("failed to encode header");
-    super.write(t);
-  }
-  [ir]() {
-    if (!this.stat) throw new Error("cannot create directory entry without stat");
-    this.path.slice(-1) !== "/" && (this.path += "/"), this.stat.size = 0, this[fe](), this.end();
-  }
-  [is]() {
-    X.readlink(this.absolute, (t, e) => {
-      if (t) return this.emit("error", t);
-      this[ns](e);
-    });
-  }
-  [ns](t) {
-    this.linkpath = f(t), this[fe](), this.end();
-  }
-  [sr](t) {
-    if (!this.stat) throw new Error("cannot create link entry without stat");
-    this.type = "Link", this.linkpath = f(js.relative(this.cwd, t)), this.stat.size = 0, this[fe](), this.end();
-  }
-  [er]() {
-    if (!this.stat) throw new Error("cannot create file entry without stat");
-    if (this.stat.nlink > 1) {
-      let t = `${this.stat.dev}:${this.stat.ino}`, e = this.linkCache.get(t);
-      if (e?.indexOf(this.cwd) === 0) return this[sr](e);
-      this.linkCache.set(t, this.absolute);
-    }
-    if (this[fe](), this.stat.size === 0) return this.end();
-    this[os2]();
-  }
-  [os2]() {
-    X.open(this.absolute, "r", (t, e) => {
-      if (t) return this.emit("error", t);
-      this[hs](e);
-    });
-  }
-  [hs](t) {
-    if (this.fd = t, this.#t) return this[pt]();
-    if (!this.stat) throw new Error("should stat before calling onopenfile");
-    this.blockLen = 512 * Math.ceil(this.stat.size / 512), this.blockRemain = this.blockLen;
-    let e = Math.min(this.blockLen, this.maxReadSize);
-    this.buf = Buffer.allocUnsafe(e), this.offset = 0, this.pos = 0, this.remain = this.stat.size, this.length = this.buf.length, this[ii]();
-  }
-  [ii]() {
-    let { fd: t, buf: e, offset: i, length: r, pos: n } = this;
-    if (t === void 0 || e === void 0) throw new Error("cannot read file without first opening");
-    X.read(t, e, i, r, n, (o, h) => {
-      if (o) return this[pt](() => this.emit("error", o));
-      this[rs](h);
-    });
-  }
-  [pt](t = () => {
-  }) {
-    this.fd !== void 0 && X.close(this.fd, t);
-  }
-  [rs](t) {
-    if (t <= 0 && this.remain > 0) {
-      let r = Object.assign(new Error("encountered unexpected EOF"), { path: this.absolute, syscall: "read", code: "EOF" });
-      return this[pt](() => this.emit("error", r));
-    }
-    if (t > this.remain) {
-      let r = Object.assign(new Error("did not encounter expected EOF"), { path: this.absolute, syscall: "read", code: "EOF" });
-      return this[pt](() => this.emit("error", r));
-    }
-    if (!this.buf) throw new Error("should have created buffer prior to reading");
-    if (t === this.remain) for (let r = t; r < this.length && t < this.blockRemain; r++) this.buf[r + this.offset] = 0, t++, this.remain++;
-    let e = this.offset === 0 && t === this.buf.length ? this.buf : this.buf.subarray(this.offset, this.offset + t);
-    this.write(e) ? this[es]() : this[as](() => this[es]());
-  }
-  [as](t) {
-    this.once("drain", t);
-  }
-  write(t, e, i) {
-    if (typeof e == "function" && (i = e, e = void 0), typeof t == "string" && (t = Buffer.from(t, typeof e == "string" ? e : "utf8")), this.blockRemain < t.length) {
-      let r = Object.assign(new Error("writing more data than expected"), { path: this.absolute });
-      return this.emit("error", r);
-    }
-    return this.remain -= t.length, this.blockRemain -= t.length, this.pos += t.length, this.offset += t.length, super.write(t, null, i);
-  }
-  [es]() {
-    if (!this.remain) return this.blockRemain && super.write(Buffer.alloc(this.blockRemain)), this[pt]((t) => t ? this.emit("error", t) : this.end());
-    if (!this.buf) throw new Error("buffer lost somehow in ONDRAIN");
-    this.offset >= this.length && (this.buf = Buffer.allocUnsafe(Math.min(this.blockRemain, this.buf.length)), this.offset = 0), this.length = this.buf.length - this.offset, this[ii]();
-  }
-};
-var ni = class extends de {
-  sync = true;
-  [ss]() {
-    this[si](X.lstatSync(this.absolute));
-  }
-  [is]() {
-    this[ns](X.readlinkSync(this.absolute));
-  }
-  [os2]() {
-    this[hs](X.openSync(this.absolute, "r"));
-  }
-  [ii]() {
-    let t = true;
-    try {
-      let { fd: e, buf: i, offset: r, length: n, pos: o } = this;
-      if (e === void 0 || i === void 0) throw new Error("fd and buf must be set in READ method");
-      let h = X.readSync(e, i, r, n, o);
-      this[rs](h), t = false;
-    } finally {
-      if (t) try {
-        this[pt](() => {
-        });
-      } catch {
-      }
-    }
-  }
-  [as](t) {
-    t();
-  }
-  [pt](t = () => {
-  }) {
-    this.fd !== void 0 && X.closeSync(this.fd), t();
-  }
-};
-var oi = class extends A {
-  blockLen = 0;
-  blockRemain = 0;
-  buf = 0;
-  pos = 0;
-  remain = 0;
-  length = 0;
-  preservePaths;
-  portable;
-  strict;
-  noPax;
-  noMtime;
-  readEntry;
-  type;
-  prefix;
-  path;
-  mode;
-  uid;
-  gid;
-  uname;
-  gname;
-  header;
-  mtime;
-  atime;
-  ctime;
-  linkpath;
-  size;
-  onWriteEntry;
-  warn(t, e, i = {}) {
-    return Dt(this, t, e, i);
-  }
-  constructor(t, e = {}) {
-    let i = se(e);
-    super(), this.preservePaths = !!i.preservePaths, this.portable = !!i.portable, this.strict = !!i.strict, this.noPax = !!i.noPax, this.noMtime = !!i.noMtime, this.onWriteEntry = i.onWriteEntry, this.readEntry = t;
-    let { type: r } = t;
-    if (r === "Unsupported") throw new Error("writing entry that should be ignored");
-    this.type = r, this.type === "Directory" && this.portable && (this.noMtime = true), this.prefix = i.prefix, this.path = f(t.path), this.mode = t.mode !== void 0 ? this[ri](t.mode) : void 0, this.uid = this.portable ? void 0 : t.uid, this.gid = this.portable ? void 0 : t.gid, this.uname = this.portable ? void 0 : t.uname, this.gname = this.portable ? void 0 : t.gname, this.size = t.size, this.mtime = this.noMtime ? void 0 : i.mtime || t.mtime, this.atime = this.portable ? void 0 : t.atime, this.ctime = this.portable ? void 0 : t.ctime, this.linkpath = t.linkpath !== void 0 ? f(t.linkpath) : void 0, typeof i.onwarn == "function" && this.on("warn", i.onwarn);
-    let n = false;
-    if (!this.preservePaths) {
-      let [h, a] = ce(this.path);
-      h && typeof a == "string" && (this.path = a, n = h);
-    }
-    this.remain = t.size, this.blockRemain = t.startBlockSize, this.onWriteEntry?.(this), this.header = new F({ path: this[q](this.path), linkpath: this.type === "Link" && this.linkpath !== void 0 ? this[q](this.linkpath) : this.linkpath, mode: this.mode, uid: this.portable ? void 0 : this.uid, gid: this.portable ? void 0 : this.gid, size: this.size, mtime: this.noMtime ? void 0 : this.mtime, type: this.type, uname: this.portable ? void 0 : this.uname, atime: this.portable ? void 0 : this.atime, ctime: this.portable ? void 0 : this.ctime }), n && this.warn("TAR_ENTRY_INFO", `stripping ${n} from absolute path`, { entry: this, path: n + this.path }), this.header.encode() && !this.noPax && super.write(new ft({ atime: this.portable ? void 0 : this.atime, ctime: this.portable ? void 0 : this.ctime, gid: this.portable ? void 0 : this.gid, mtime: this.noMtime ? void 0 : this.mtime, path: this[q](this.path), linkpath: this.type === "Link" && this.linkpath !== void 0 ? this[q](this.linkpath) : this.linkpath, size: this.size, uid: this.portable ? void 0 : this.uid, uname: this.portable ? void 0 : this.uname, dev: this.portable ? void 0 : this.readEntry.dev, ino: this.portable ? void 0 : this.readEntry.ino, nlink: this.portable ? void 0 : this.readEntry.nlink }).encode());
-    let o = this.header?.block;
-    if (!o) throw new Error("failed to encode header");
-    super.write(o), t.pipe(this);
-  }
-  [q](t) {
-    return rr(t, this.prefix);
-  }
-  [ri](t) {
-    return Ji(t, this.type === "Directory", this.portable);
-  }
-  write(t, e, i) {
-    typeof e == "function" && (i = e, e = void 0), typeof t == "string" && (t = Buffer.from(t, typeof e == "string" ? e : "utf8"));
-    let r = t.length;
-    if (r > this.blockRemain) throw new Error("writing more to entry than is appropriate");
-    return this.blockRemain -= r, super.write(t, i);
-  }
-  end(t, e, i) {
-    return this.blockRemain && super.write(Buffer.alloc(this.blockRemain)), typeof t == "function" && (i = t, e = void 0, t = void 0), typeof e == "function" && (i = e, e = void 0), typeof t == "string" && (t = Buffer.from(t, e ?? "utf8")), i && this.once("finish", i), t ? super.end(t, i) : super.end(i), this;
-  }
-};
-var Gn = (s3) => s3.isFile() ? "File" : s3.isDirectory() ? "Directory" : s3.isSymbolicLink() ? "SymbolicLink" : "Unsupported";
-var hi = class s2 {
-  tail;
-  head;
-  length = 0;
-  static create(t = []) {
-    return new s2(t);
-  }
-  constructor(t = []) {
-    for (let e of t) this.push(e);
-  }
-  *[Symbol.iterator]() {
-    for (let t = this.head; t; t = t.next) yield t.value;
-  }
-  removeNode(t) {
-    if (t.list !== this) throw new Error("removing node which does not belong to this list");
-    let e = t.next, i = t.prev;
-    return e && (e.prev = i), i && (i.next = e), t === this.head && (this.head = e), t === this.tail && (this.tail = i), this.length--, t.next = void 0, t.prev = void 0, t.list = void 0, e;
-  }
-  unshiftNode(t) {
-    if (t === this.head) return;
-    t.list && t.list.removeNode(t);
-    let e = this.head;
-    t.list = this, t.next = e, e && (e.prev = t), this.head = t, this.tail || (this.tail = t), this.length++;
-  }
-  pushNode(t) {
-    if (t === this.tail) return;
-    t.list && t.list.removeNode(t);
-    let e = this.tail;
-    t.list = this, t.prev = e, e && (e.next = t), this.tail = t, this.head || (this.head = t), this.length++;
-  }
-  push(...t) {
-    for (let e = 0, i = t.length; e < i; e++) Yn(this, t[e]);
-    return this.length;
-  }
-  unshift(...t) {
-    for (var e = 0, i = t.length; e < i; e++) Kn(this, t[e]);
-    return this.length;
-  }
-  pop() {
-    if (!this.tail) return;
-    let t = this.tail.value, e = this.tail;
-    return this.tail = this.tail.prev, this.tail ? this.tail.next = void 0 : this.head = void 0, e.list = void 0, this.length--, t;
-  }
-  shift() {
-    if (!this.head) return;
-    let t = this.head.value, e = this.head;
-    return this.head = this.head.next, this.head ? this.head.prev = void 0 : this.tail = void 0, e.list = void 0, this.length--, t;
-  }
-  forEach(t, e) {
-    e = e || this;
-    for (let i = this.head, r = 0; i; r++) t.call(e, i.value, r, this), i = i.next;
-  }
-  forEachReverse(t, e) {
-    e = e || this;
-    for (let i = this.tail, r = this.length - 1; i; r--) t.call(e, i.value, r, this), i = i.prev;
-  }
-  get(t) {
-    let e = 0, i = this.head;
-    for (; i && e < t; e++) i = i.next;
-    if (e === t && i) return i.value;
-  }
-  getReverse(t) {
-    let e = 0, i = this.tail;
-    for (; i && e < t; e++) i = i.prev;
-    if (e === t && i) return i.value;
-  }
-  map(t, e) {
-    e = e || this;
-    let i = new s2();
-    for (let r = this.head; r; ) i.push(t.call(e, r.value, this)), r = r.next;
-    return i;
-  }
-  mapReverse(t, e) {
-    e = e || this;
-    var i = new s2();
-    for (let r = this.tail; r; ) i.push(t.call(e, r.value, this)), r = r.prev;
-    return i;
-  }
-  reduce(t, e) {
-    let i, r = this.head;
-    if (arguments.length > 1) i = e;
-    else if (this.head) r = this.head.next, i = this.head.value;
-    else throw new TypeError("Reduce of empty list with no initial value");
-    for (var n = 0; r; n++) i = t(i, r.value, n), r = r.next;
-    return i;
-  }
-  reduceReverse(t, e) {
-    let i, r = this.tail;
-    if (arguments.length > 1) i = e;
-    else if (this.tail) r = this.tail.prev, i = this.tail.value;
-    else throw new TypeError("Reduce of empty list with no initial value");
-    for (let n = this.length - 1; r; n--) i = t(i, r.value, n), r = r.prev;
-    return i;
-  }
-  toArray() {
-    let t = new Array(this.length);
-    for (let e = 0, i = this.head; i; e++) t[e] = i.value, i = i.next;
-    return t;
-  }
-  toArrayReverse() {
-    let t = new Array(this.length);
-    for (let e = 0, i = this.tail; i; e++) t[e] = i.value, i = i.prev;
-    return t;
-  }
-  slice(t = 0, e = this.length) {
-    e < 0 && (e += this.length), t < 0 && (t += this.length);
-    let i = new s2();
-    if (e < t || e < 0) return i;
-    t < 0 && (t = 0), e > this.length && (e = this.length);
-    let r = this.head, n = 0;
-    for (n = 0; r && n < t; n++) r = r.next;
-    for (; r && n < e; n++, r = r.next) i.push(r.value);
-    return i;
-  }
-  sliceReverse(t = 0, e = this.length) {
-    e < 0 && (e += this.length), t < 0 && (t += this.length);
-    let i = new s2();
-    if (e < t || e < 0) return i;
-    t < 0 && (t = 0), e > this.length && (e = this.length);
-    let r = this.length, n = this.tail;
-    for (; n && r > e; r--) n = n.prev;
-    for (; n && r > t; r--, n = n.prev) i.push(n.value);
-    return i;
-  }
-  splice(t, e = 0, ...i) {
-    t > this.length && (t = this.length - 1), t < 0 && (t = this.length + t);
-    let r = this.head;
-    for (let o = 0; r && o < t; o++) r = r.next;
-    let n = [];
-    for (let o = 0; r && o < e; o++) n.push(r.value), r = this.removeNode(r);
-    r ? r !== this.tail && (r = r.prev) : r = this.tail;
-    for (let o of i) r = Zn(this, r, o);
-    return n;
-  }
-  reverse() {
-    let t = this.head, e = this.tail;
-    for (let i = t; i; i = i.prev) {
-      let r = i.prev;
-      i.prev = i.next, i.next = r;
-    }
-    return this.head = e, this.tail = t, this;
-  }
-};
-function Zn(s3, t, e) {
-  let i = t, r = t ? t.next : s3.head, n = new ue(e, i, r, s3);
-  return n.next === void 0 && (s3.tail = n), n.prev === void 0 && (s3.head = n), s3.length++, n;
-}
-function Yn(s3, t) {
-  s3.tail = new ue(t, s3.tail, void 0, s3), s3.head || (s3.head = s3.tail), s3.length++;
-}
-function Kn(s3, t) {
-  s3.head = new ue(t, void 0, s3.head, s3), s3.tail || (s3.tail = s3.head), s3.length++;
-}
-var ue = class {
-  list;
-  next;
-  prev;
-  value;
-  constructor(t, e, i, r) {
-    this.list = r, this.value = t, e ? (e.next = this, this.prev = e) : this.prev = void 0, i ? (i.prev = this, this.next = i) : this.next = void 0;
-  }
-};
-var pi = class {
-  path;
-  absolute;
-  entry;
-  stat;
-  readdir;
-  pending = false;
-  pendingLink = false;
-  ignore = false;
-  piped = false;
-  constructor(t, e) {
-    this.path = t || "./", this.absolute = e;
-  }
-};
-var nr = Buffer.alloc(1024);
-var li = /* @__PURE__ */ Symbol("onStat");
-var me = /* @__PURE__ */ Symbol("ended");
-var W = /* @__PURE__ */ Symbol("queue");
-var pe = /* @__PURE__ */ Symbol("pendingLinks");
-var Et = /* @__PURE__ */ Symbol("current");
-var Ft = /* @__PURE__ */ Symbol("process");
-var Ee = /* @__PURE__ */ Symbol("processing");
-var ai = /* @__PURE__ */ Symbol("processJob");
-var G = /* @__PURE__ */ Symbol("jobs");
-var ls = /* @__PURE__ */ Symbol("jobDone");
-var ci = /* @__PURE__ */ Symbol("addFSEntry");
-var or = /* @__PURE__ */ Symbol("addTarEntry");
-var ds = /* @__PURE__ */ Symbol("stat");
-var us = /* @__PURE__ */ Symbol("readdir");
-var fi = /* @__PURE__ */ Symbol("onreaddir");
-var di = /* @__PURE__ */ Symbol("pipe");
-var hr = /* @__PURE__ */ Symbol("entry");
-var cs = /* @__PURE__ */ Symbol("entryOpt");
-var ui = /* @__PURE__ */ Symbol("writeEntryClass");
-var lr = /* @__PURE__ */ Symbol("write");
-var fs6 = /* @__PURE__ */ Symbol("ondrain");
-var wt = class extends A {
-  sync = false;
-  opt;
-  cwd;
-  maxReadSize;
-  preservePaths;
-  strict;
-  noPax;
-  prefix;
-  linkCache;
-  statCache;
-  file;
-  portable;
-  zip;
-  readdirCache;
-  noDirRecurse;
-  follow;
-  noMtime;
-  mtime;
-  filter;
-  jobs;
-  [ui];
-  onWriteEntry;
-  [W];
-  [pe] = /* @__PURE__ */ new Map();
-  [G] = 0;
-  [Ee] = false;
-  [me] = false;
-  constructor(t = {}) {
-    if (super(), this.opt = t, this.file = t.file || "", this.cwd = t.cwd || process.cwd(), this.maxReadSize = t.maxReadSize, this.preservePaths = !!t.preservePaths, this.strict = !!t.strict, this.noPax = !!t.noPax, this.prefix = f(t.prefix || ""), this.linkCache = t.linkCache || /* @__PURE__ */ new Map(), this.statCache = t.statCache || /* @__PURE__ */ new Map(), this.readdirCache = t.readdirCache || /* @__PURE__ */ new Map(), this.onWriteEntry = t.onWriteEntry, this[ui] = de, typeof t.onwarn == "function" && this.on("warn", t.onwarn), this.portable = !!t.portable, t.gzip || t.brotli || t.zstd) {
-      if ((t.gzip ? 1 : 0) + (t.brotli ? 1 : 0) + (t.zstd ? 1 : 0) > 1) throw new TypeError("gzip, brotli, zstd are mutually exclusive");
-      if (t.gzip && (typeof t.gzip != "object" && (t.gzip = {}), this.portable && (t.gzip.portable = true), this.zip = new ze(t.gzip)), t.brotli && (typeof t.brotli != "object" && (t.brotli = {}), this.zip = new We(t.brotli)), t.zstd && (typeof t.zstd != "object" && (t.zstd = {}), this.zip = new Ye(t.zstd)), !this.zip) throw new Error("impossible");
-      let e = this.zip;
-      e.on("data", (i) => super.write(i)), e.on("end", () => super.end()), e.on("drain", () => this[fs6]()), this.on("resume", () => e.resume());
-    } else this.on("drain", this[fs6]);
-    this.noDirRecurse = !!t.noDirRecurse, this.follow = !!t.follow, this.noMtime = !!t.noMtime, t.mtime && (this.mtime = t.mtime), this.filter = typeof t.filter == "function" ? t.filter : () => true, this[W] = new hi(), this[G] = 0, this.jobs = Number(t.jobs) || 4, this[Ee] = false, this[me] = false;
-  }
-  [lr](t) {
-    return super.write(t);
-  }
-  add(t) {
-    return this.write(t), this;
-  }
-  end(t, e, i) {
-    return typeof t == "function" && (i = t, t = void 0), typeof e == "function" && (i = e, e = void 0), t && this.add(t), this[me] = true, this[Ft](), i && i(), this;
-  }
-  write(t) {
-    if (this[me]) throw new Error("write after end");
-    return typeof t == "string" ? this[ci](t) : this[or](t), this.flowing;
-  }
-  [or](t) {
-    let e = f(ar.resolve(this.cwd, t.path));
-    if (!this.filter(t.path, t)) t.resume();
-    else {
-      let i = new pi(t.path, e);
-      i.entry = new oi(t, this[cs](i)), i.entry.on("end", () => this[ls](i)), this[G] += 1, this[W].push(i);
-    }
-    this[Ft]();
-  }
-  [ci](t) {
-    let e = f(ar.resolve(this.cwd, t));
-    this[W].push(new pi(t, e)), this[Ft]();
-  }
-  [ds](t) {
-    t.pending = true, this[G] += 1;
-    let e = this.follow ? "stat" : "lstat";
-    mi[e](t.absolute, (i, r) => {
-      t.pending = false, this[G] -= 1, i ? this.emit("error", i) : this[li](t, r);
-    });
-  }
-  [li](t, e) {
-    if (this.statCache.set(t.absolute, e), t.stat = e, !this.filter(t.path, e)) t.ignore = true;
-    else if (e.isFile() && e.nlink > 1 && !this.linkCache.get(`${e.dev}:${e.ino}`) && !this.sync) if (t === this[Et]) this[ai](t);
-    else {
-      let i = `${e.dev}:${e.ino}`, r = this[pe].get(i);
-      r ? r.push(t) : this[pe].set(i, [t]), t.pendingLink = true, t.pending = true;
-    }
-    this[Ft]();
-  }
-  [us](t) {
-    t.pending = true, this[G] += 1, mi.readdir(t.absolute, (e, i) => {
-      if (t.pending = false, this[G] -= 1, e) return this.emit("error", e);
-      this[fi](t, i);
-    });
-  }
-  [fi](t, e) {
-    this.readdirCache.set(t.absolute, e), t.readdir = e, this[Ft]();
-  }
-  [Ft]() {
-    if (!this[Ee]) {
-      this[Ee] = true;
-      for (let t = this[W].head; t && this[G] < this.jobs; t = t.next) if (this[ai](t.value), t.value.ignore) {
-        let e = t.next;
-        this[W].removeNode(t), t.next = e;
-      }
-      this[Ee] = false, this[me] && this[W].length === 0 && this[G] === 0 && (this.zip ? this.zip.end(nr) : (super.write(nr), super.end()));
-    }
-  }
-  get [Et]() {
-    return this[W] && this[W].head && this[W].head.value;
-  }
-  [ls](t) {
-    this[W].shift(), this[G] -= 1;
-    let { stat: e } = t;
-    if (e && e.isFile() && e.nlink > 1) {
-      let i = `${e.dev}:${e.ino}`, r = this[pe].get(i);
-      if (r) {
-        this[pe].delete(i);
-        for (let n of r) n.pending = false, this[ai](n);
-      }
-    }
-    this[Ft]();
-  }
-  [ai](t) {
-    if (t.pending && t.pendingLink && t === this[Et] && (t.pending = false, t.pendingLink = false), !t.pending) {
-      if (t.entry) {
-        t === this[Et] && !t.piped && this[di](t);
-        return;
-      }
-      if (!t.stat) {
-        let e = this.statCache.get(t.absolute);
-        e ? this[li](t, e) : this[ds](t);
-      }
-      if (t.stat && !t.ignore) {
-        if (!this.noDirRecurse && t.stat.isDirectory() && !t.readdir) {
-          let e = this.readdirCache.get(t.absolute);
-          if (e ? this[fi](t, e) : this[us](t), !t.readdir) return;
-        }
-        if (t.entry = this[hr](t), !t.entry) {
-          t.ignore = true;
-          return;
-        }
-        t === this[Et] && !t.piped && this[di](t);
-      }
-    }
-  }
-  [cs](t) {
-    return { onwarn: (e, i, r) => this.warn(e, i, r), noPax: this.noPax, cwd: this.cwd, absolute: t.absolute, preservePaths: this.preservePaths, maxReadSize: this.maxReadSize, strict: this.strict, portable: this.portable, linkCache: this.linkCache, statCache: this.statCache, noMtime: this.noMtime, mtime: this.mtime, prefix: this.prefix, onWriteEntry: this.onWriteEntry };
-  }
-  [hr](t) {
-    this[G] += 1;
-    try {
-      return new this[ui](t.path, this[cs](t)).on("end", () => this[ls](t)).on("error", (i) => this.emit("error", i));
-    } catch (e) {
-      this.emit("error", e);
-    }
-  }
-  [fs6]() {
-    this[Et] && this[Et].entry && this[Et].entry.resume();
-  }
-  [di](t) {
-    t.piped = true, t.readdir && t.readdir.forEach((r) => {
-      let n = t.path, o = n === "./" ? "" : n.replace(/\/*$/, "/");
-      this[ci](o + r);
-    });
-    let e = t.entry, i = this.zip;
-    if (!e) throw new Error("cannot pipe without source");
-    i ? e.on("data", (r) => {
-      i.write(r) || e.pause();
-    }) : e.on("data", (r) => {
-      super.write(r) || e.pause();
-    });
-  }
-  pause() {
-    return this.zip && this.zip.pause(), super.pause();
-  }
-  warn(t, e, i = {}) {
-    Dt(this, t, e, i);
-  }
-};
-var kt = class extends wt {
-  sync = true;
-  constructor(t) {
-    super(t), this[ui] = ni;
-  }
-  pause() {
-  }
-  resume() {
-  }
-  [ds](t) {
-    let e = this.follow ? "statSync" : "lstatSync";
-    this[li](t, mi[e](t.absolute));
-  }
-  [us](t) {
-    this[fi](t, mi.readdirSync(t.absolute));
-  }
-  [di](t) {
-    let e = t.entry, i = this.zip;
-    if (t.readdir && t.readdir.forEach((r) => {
-      let n = t.path, o = n === "./" ? "" : n.replace(/\/*$/, "/");
-      this[ci](o + r);
-    }), !e) throw new Error("Cannot pipe without source");
-    i ? e.on("data", (r) => {
-      i.write(r);
-    }) : e.on("data", (r) => {
-      super[lr](r);
-    });
-  }
-};
-var Vn = (s3, t) => {
-  let e = new kt(s3), i = new Wt(s3.file, { mode: s3.mode || 438 });
-  e.pipe(i), fr(e, t);
-};
-var $n = (s3, t) => {
-  let e = new wt(s3), i = new et(s3.file, { mode: s3.mode || 438 });
-  e.pipe(i);
-  let r = new Promise((n, o) => {
-    i.on("error", o), i.on("close", n), e.on("error", o);
-  });
-  return dr(e, t).catch((n) => e.emit("error", n)), r;
-};
-var fr = (s3, t) => {
-  t.forEach((e) => {
-    e.charAt(0) === "@" ? Ct({ file: cr.resolve(s3.cwd, e.slice(1)), sync: true, noResume: true, onReadEntry: (i) => s3.add(i) }) : s3.add(e);
-  }), s3.end();
-};
-var dr = async (s3, t) => {
-  for (let e of t) e.charAt(0) === "@" ? await Ct({ file: cr.resolve(String(s3.cwd), e.slice(1)), noResume: true, onReadEntry: (i) => {
-    s3.add(i);
-  } }) : s3.add(e);
-  s3.end();
-};
-var Xn = (s3, t) => {
-  let e = new kt(s3);
-  return fr(e, t), e;
-};
-var qn = (s3, t) => {
-  let e = new wt(s3);
-  return dr(e, t).catch((i) => e.emit("error", i)), e;
-};
-var Qn = K(Vn, $n, Xn, qn, (s3, t) => {
-  if (!t?.length) throw new TypeError("no paths specified to add to archive");
-});
-var Jn = process.env.__FAKE_PLATFORM__ || process.platform;
-var Er = Jn === "win32";
-var { O_CREAT: wr, O_NOFOLLOW: ur, O_TRUNC: Sr, O_WRONLY: yr } = pr.constants;
-var Rr = Number(process.env.__FAKE_FS_O_FILENAME__) || pr.constants.UV_FS_O_FILEMAP || 0;
-var jn = Er && !!Rr;
-var to = 512 * 1024;
-var eo = Rr | Sr | wr | yr;
-var mr = !Er && typeof ur == "number" ? ur | Sr | wr | yr : null;
-var ms = mr !== null ? () => mr : jn ? (s3) => s3 < to ? eo : "w" : () => "w";
-var ps = (s3, t, e) => {
-  try {
-    return wi.lchownSync(s3, t, e);
-  } catch (i) {
-    if (i?.code !== "ENOENT") throw i;
-  }
-};
-var Ei = (s3, t, e, i) => {
-  wi.lchown(s3, t, e, (r) => {
-    i(r && r?.code !== "ENOENT" ? r : null);
-  });
-};
-var io = (s3, t, e, i, r) => {
-  if (t.isDirectory()) Es(we.resolve(s3, t.name), e, i, (n) => {
-    if (n) return r(n);
-    let o = we.resolve(s3, t.name);
-    Ei(o, e, i, r);
-  });
-  else {
-    let n = we.resolve(s3, t.name);
-    Ei(n, e, i, r);
-  }
-};
-var Es = (s3, t, e, i) => {
-  wi.readdir(s3, { withFileTypes: true }, (r, n) => {
-    if (r) {
-      if (r.code === "ENOENT") return i();
-      if (r.code !== "ENOTDIR" && r.code !== "ENOTSUP") return i(r);
-    }
-    if (r || !n.length) return Ei(s3, t, e, i);
-    let o = n.length, h = null, a = (l) => {
-      if (!h) {
-        if (l) return i(h = l);
-        if (--o === 0) return Ei(s3, t, e, i);
-      }
-    };
-    for (let l of n) io(s3, l, t, e, a);
-  });
-};
-var so = (s3, t, e, i) => {
-  t.isDirectory() && ws(we.resolve(s3, t.name), e, i), ps(we.resolve(s3, t.name), e, i);
-};
-var ws = (s3, t, e) => {
-  let i;
-  try {
-    i = wi.readdirSync(s3, { withFileTypes: true });
-  } catch (r) {
-    let n = r;
-    if (n?.code === "ENOENT") return;
-    if (n?.code === "ENOTDIR" || n?.code === "ENOTSUP") return ps(s3, t, e);
-    throw n;
-  }
-  for (let r of i) so(s3, r, t, e);
-  return ps(s3, t, e);
-};
-var Se = class extends Error {
-  path;
-  code;
-  syscall = "chdir";
-  constructor(t, e) {
-    super(`${e}: Cannot cd into '${t}'`), this.path = t, this.code = e;
-  }
-  get name() {
-    return "CwdError";
-  }
-};
-var St = class extends Error {
-  path;
-  symlink;
-  syscall = "symlink";
-  code = "TAR_SYMLINK_ERROR";
-  constructor(t, e) {
-    super("TAR_SYMLINK_ERROR: Cannot extract through symbolic link"), this.symlink = t, this.path = e;
-  }
-  get name() {
-    return "SymlinkError";
-  }
-};
-var no = (s3, t) => {
-  k.stat(s3, (e, i) => {
-    (e || !i.isDirectory()) && (e = new Se(s3, e?.code || "ENOTDIR")), t(e);
-  });
-};
-var gr = (s3, t, e) => {
-  s3 = f(s3);
-  let i = t.umask ?? 18, r = t.mode | 448, n = (r & i) !== 0, o = t.uid, h = t.gid, a = typeof o == "number" && typeof h == "number" && (o !== t.processUid || h !== t.processGid), l = t.preserve, c = t.unlink, d = f(t.cwd), y = (E, x) => {
-    E ? e(E) : x && a ? Es(x, o, h, (Le) => y(Le)) : n ? k.chmod(s3, r, e) : e();
-  };
-  if (s3 === d) return no(s3, y);
-  if (l) return ro.mkdir(s3, { mode: r, recursive: true }).then((E) => y(null, E ?? void 0), y);
-  let D = f(Si.relative(d, s3)).split("/");
-  Ss(d, D, r, c, d, void 0, y);
-};
-var Ss = (s3, t, e, i, r, n, o) => {
-  if (t.length === 0) return o(null, n);
-  let h = t.shift(), a = f(Si.resolve(s3 + "/" + h));
-  k.mkdir(a, e, br(a, t, e, i, r, n, o));
-};
-var br = (s3, t, e, i, r, n, o) => (h) => {
-  h ? k.lstat(s3, (a, l) => {
-    if (a) a.path = a.path && f(a.path), o(a);
-    else if (l.isDirectory()) Ss(s3, t, e, i, r, n, o);
-    else if (i) k.unlink(s3, (c) => {
-      if (c) return o(c);
-      k.mkdir(s3, e, br(s3, t, e, i, r, n, o));
-    });
-    else {
-      if (l.isSymbolicLink()) return o(new St(s3, s3 + "/" + t.join("/")));
-      o(h);
-    }
-  }) : (n = n || s3, Ss(s3, t, e, i, r, n, o));
-};
-var oo = (s3) => {
-  let t = false, e;
-  try {
-    t = k.statSync(s3).isDirectory();
-  } catch (i) {
-    e = i?.code;
-  } finally {
-    if (!t) throw new Se(s3, e ?? "ENOTDIR");
-  }
-};
-var _r = (s3, t) => {
-  s3 = f(s3);
-  let e = t.umask ?? 18, i = t.mode | 448, r = (i & e) !== 0, n = t.uid, o = t.gid, h = typeof n == "number" && typeof o == "number" && (n !== t.processUid || o !== t.processGid), a = t.preserve, l = t.unlink, c = f(t.cwd), d = (E) => {
-    E && h && ws(E, n, o), r && k.chmodSync(s3, i);
-  };
-  if (s3 === c) return oo(c), d();
-  if (a) return d(k.mkdirSync(s3, { mode: i, recursive: true }) ?? void 0);
-  let T = f(Si.relative(c, s3)).split("/"), D;
-  for (let E = T.shift(), x = c; E && (x += "/" + E); E = T.shift()) {
-    x = f(Si.resolve(x));
-    try {
-      k.mkdirSync(x, i), D = D || x;
-    } catch {
-      let Le = k.lstatSync(x);
-      if (Le.isDirectory()) continue;
-      if (l) {
-        k.unlinkSync(x), k.mkdirSync(x, i), D = D || x;
-        continue;
-      } else if (Le.isSymbolicLink()) return new St(x, x + "/" + T.join("/"));
-    }
-  }
-  return d(D);
-};
-var ys = /* @__PURE__ */ Object.create(null);
-var Or = 1e4;
-var Vt = /* @__PURE__ */ new Set();
-var Tr = (s3) => {
-  Vt.has(s3) ? Vt.delete(s3) : ys[s3] = s3.normalize("NFD").toLocaleLowerCase("en").toLocaleUpperCase("en"), Vt.add(s3);
-  let t = ys[s3], e = Vt.size - Or;
-  if (e > Or / 10) {
-    for (let i of Vt) if (Vt.delete(i), delete ys[i], --e <= 0) break;
-  }
-  return t;
-};
-var ho = process.env.TESTING_TAR_FAKE_PLATFORM || process.platform;
-var ao = ho === "win32";
-var lo = (s3) => s3.split("/").slice(0, -1).reduce((e, i) => {
-  let r = e.at(-1);
-  return r !== void 0 && (i = xr(r, i)), e.push(i || "/"), e;
-}, []);
-var yi = class {
-  #t = /* @__PURE__ */ new Map();
-  #i = /* @__PURE__ */ new Map();
-  #s = /* @__PURE__ */ new Set();
-  reserve(t, e) {
-    t = ao ? ["win32 parallelization disabled"] : t.map((r) => mt(xr(Tr(r))));
-    let i = new Set(t.map((r) => lo(r)).reduce((r, n) => r.concat(n)));
-    this.#i.set(e, { dirs: i, paths: t });
-    for (let r of t) {
-      let n = this.#t.get(r);
-      n ? n.push(e) : this.#t.set(r, [e]);
-    }
-    for (let r of i) {
-      let n = this.#t.get(r);
-      if (!n) this.#t.set(r, [/* @__PURE__ */ new Set([e])]);
-      else {
-        let o = n.at(-1);
-        o instanceof Set ? o.add(e) : n.push(/* @__PURE__ */ new Set([e]));
-      }
-    }
-    return this.#r(e);
-  }
-  #n(t) {
-    let e = this.#i.get(t);
-    if (!e) throw new Error("function does not have any path reservations");
-    return { paths: e.paths.map((i) => this.#t.get(i)), dirs: [...e.dirs].map((i) => this.#t.get(i)) };
-  }
-  check(t) {
-    let { paths: e, dirs: i } = this.#n(t);
-    return e.every((r) => r && r[0] === t) && i.every((r) => r && r[0] instanceof Set && r[0].has(t));
-  }
-  #r(t) {
-    return this.#s.has(t) || !this.check(t) ? false : (this.#s.add(t), t(() => this.#e(t)), true);
-  }
-  #e(t) {
-    if (!this.#s.has(t)) return false;
-    let e = this.#i.get(t);
-    if (!e) throw new Error("invalid reservation");
-    let { paths: i, dirs: r } = e, n = /* @__PURE__ */ new Set();
-    for (let o of i) {
-      let h = this.#t.get(o);
-      if (!h || h?.[0] !== t) continue;
-      let a = h[1];
-      if (!a) {
-        this.#t.delete(o);
-        continue;
-      }
-      if (h.shift(), typeof a == "function") n.add(a);
-      else for (let l of a) n.add(l);
-    }
-    for (let o of r) {
-      let h = this.#t.get(o), a = h?.[0];
-      if (!(!h || !(a instanceof Set))) if (a.size === 1 && h.length === 1) {
-        this.#t.delete(o);
-        continue;
-      } else if (a.size === 1) {
-        h.shift();
-        let l = h[0];
-        typeof l == "function" && n.add(l);
-      } else a.delete(t);
-    }
-    return this.#s.delete(t), n.forEach((o) => this.#r(o)), true;
-  }
-};
-var Lr = () => process.umask();
-var Dr = /* @__PURE__ */ Symbol("onEntry");
-var _s = /* @__PURE__ */ Symbol("checkFs");
-var Nr = /* @__PURE__ */ Symbol("checkFs2");
-var Os = /* @__PURE__ */ Symbol("isReusable");
-var P = /* @__PURE__ */ Symbol("makeFs");
-var Ts = /* @__PURE__ */ Symbol("file");
-var xs = /* @__PURE__ */ Symbol("directory");
-var gi = /* @__PURE__ */ Symbol("link");
-var Ar = /* @__PURE__ */ Symbol("symlink");
-var Ir = /* @__PURE__ */ Symbol("hardlink");
-var Re = /* @__PURE__ */ Symbol("ensureNoSymlink");
-var Cr = /* @__PURE__ */ Symbol("unsupported");
-var Fr = /* @__PURE__ */ Symbol("checkPath");
-var Rs = /* @__PURE__ */ Symbol("stripAbsolutePath");
-var yt = /* @__PURE__ */ Symbol("mkdir");
-var O = /* @__PURE__ */ Symbol("onError");
-var Ri = /* @__PURE__ */ Symbol("pending");
-var kr = /* @__PURE__ */ Symbol("pend");
-var $t = /* @__PURE__ */ Symbol("unpend");
-var gs = /* @__PURE__ */ Symbol("ended");
-var bs = /* @__PURE__ */ Symbol("maybeClose");
-var Ls = /* @__PURE__ */ Symbol("skip");
-var ge = /* @__PURE__ */ Symbol("doChown");
-var be = /* @__PURE__ */ Symbol("uid");
-var _e = /* @__PURE__ */ Symbol("gid");
-var Oe = /* @__PURE__ */ Symbol("checkedCwd");
-var fo = process.env.TESTING_TAR_FAKE_PLATFORM || process.platform;
-var Te = fo === "win32";
-var uo = 1024;
-var mo = (s3, t) => {
-  if (!Te) return u.unlink(s3, t);
-  let e = s3 + ".DELETE." + Mr(16).toString("hex");
-  u.rename(s3, e, (i) => {
-    if (i) return t(i);
-    u.unlink(e, t);
-  });
-};
-var po = (s3) => {
-  if (!Te) return u.unlinkSync(s3);
-  let t = s3 + ".DELETE." + Mr(16).toString("hex");
-  u.renameSync(s3, t), u.unlinkSync(t);
-};
-var vr = (s3, t, e) => s3 !== void 0 && s3 === s3 >>> 0 ? s3 : t !== void 0 && t === t >>> 0 ? t : e;
-var Xt = class extends rt {
-  [gs] = false;
-  [Oe] = false;
-  [Ri] = 0;
-  reservations = new yi();
-  transform;
-  writable = true;
-  readable = false;
-  uid;
-  gid;
-  setOwner;
-  preserveOwner;
-  processGid;
-  processUid;
-  maxDepth;
-  forceChown;
-  win32;
-  newer;
-  keep;
-  noMtime;
-  preservePaths;
-  unlink;
-  cwd;
-  strip;
-  processUmask;
-  umask;
-  dmode;
-  fmode;
-  chmod;
-  constructor(t = {}) {
-    if (t.ondone = () => {
-      this[gs] = true, this[bs]();
-    }, super(t), this.transform = t.transform, this.chmod = !!t.chmod, typeof t.uid == "number" || typeof t.gid == "number") {
-      if (typeof t.uid != "number" || typeof t.gid != "number") throw new TypeError("cannot set owner without number uid and gid");
-      if (t.preserveOwner) throw new TypeError("cannot preserve owner in archive and also set owner explicitly");
-      this.uid = t.uid, this.gid = t.gid, this.setOwner = true;
-    } else this.uid = void 0, this.gid = void 0, this.setOwner = false;
-    this.preserveOwner = t.preserveOwner === void 0 && typeof t.uid != "number" ? process.getuid?.() === 0 : !!t.preserveOwner, this.processUid = (this.preserveOwner || this.setOwner) && process.getuid ? process.getuid() : void 0, this.processGid = (this.preserveOwner || this.setOwner) && process.getgid ? process.getgid() : void 0, this.maxDepth = typeof t.maxDepth == "number" ? t.maxDepth : uo, this.forceChown = t.forceChown === true, this.win32 = !!t.win32 || Te, this.newer = !!t.newer, this.keep = !!t.keep, this.noMtime = !!t.noMtime, this.preservePaths = !!t.preservePaths, this.unlink = !!t.unlink, this.cwd = f(R.resolve(t.cwd || process.cwd())), this.strip = Number(t.strip) || 0, this.processUmask = this.chmod ? typeof t.processUmask == "number" ? t.processUmask : Lr() : 0, this.umask = typeof t.umask == "number" ? t.umask : this.processUmask, this.dmode = t.dmode || 511 & ~this.umask, this.fmode = t.fmode || 438 & ~this.umask, this.on("entry", (e) => this[Dr](e));
-  }
-  warn(t, e, i = {}) {
-    return (t === "TAR_BAD_ARCHIVE" || t === "TAR_ABORT") && (i.recoverable = false), super.warn(t, e, i);
-  }
-  [bs]() {
-    this[gs] && this[Ri] === 0 && (this.emit("prefinish"), this.emit("finish"), this.emit("end"));
-  }
-  [Rs](t, e) {
-    let i = t[e], { type: r } = t;
-    if (!i || this.preservePaths) return true;
-    let [n, o] = ce(i), h = o.replaceAll(/\\/g, "/").split("/");
-    if (h.includes("..") || Te && /^[a-z]:\.\.$/i.test(h[0] ?? "")) {
-      if (e === "path" || r === "Link") return this.warn("TAR_ENTRY_ERROR", `${e} contains '..'`, { entry: t, [e]: i }), false;
-      let a = R.posix.dirname(t.path), l = R.posix.normalize(R.posix.join(a, h.join("/")));
-      if (l.startsWith("../") || l === "..") return this.warn("TAR_ENTRY_ERROR", `${e} escapes extraction directory`, { entry: t, [e]: i }), false;
-    }
-    return n && (t[e] = String(o), this.warn("TAR_ENTRY_INFO", `stripping ${n} from absolute ${e}`, { entry: t, [e]: i })), true;
-  }
-  [Fr](t) {
-    let e = f(t.path), i = e.split("/");
-    if (this.strip) {
-      if (i.length < this.strip) return false;
-      if (t.type === "Link") {
-        let r = f(String(t.linkpath)).split("/");
-        if (r.length >= this.strip) t.linkpath = r.slice(this.strip).join("/");
-        else return false;
-      }
-      i.splice(0, this.strip), t.path = i.join("/");
-    }
-    if (isFinite(this.maxDepth) && i.length > this.maxDepth) return this.warn("TAR_ENTRY_ERROR", "path excessively deep", { entry: t, path: e, depth: i.length, maxDepth: this.maxDepth }), false;
-    if (!this[Rs](t, "path") || !this[Rs](t, "linkpath")) return false;
-    if (t.absolute = R.isAbsolute(t.path) ? f(R.resolve(t.path)) : f(R.resolve(this.cwd, t.path)), !this.preservePaths && typeof t.absolute == "string" && t.absolute.indexOf(this.cwd + "/") !== 0 && t.absolute !== this.cwd) return this.warn("TAR_ENTRY_ERROR", "path escaped extraction target", { entry: t, path: f(t.path), resolvedPath: t.absolute, cwd: this.cwd }), false;
-    if (t.absolute === this.cwd && t.type !== "Directory" && t.type !== "GNUDumpDir") return false;
-    if (this.win32) {
-      let { root: r } = R.win32.parse(String(t.absolute));
-      t.absolute = r + ts(String(t.absolute).slice(r.length));
-      let { root: n } = R.win32.parse(t.path);
-      t.path = n + ts(t.path.slice(n.length));
+  #i;
+  constructor(e, t, s, n, r) {
+    super(e, t, s, n), this.#e = r;
+  }
+  get bodyUsed() {
+    return this.#t;
+  }
+  get body() {
+    if (this.#i) return this.#i;
+    let e = false;
+    return this.#i = new ReadableStream({ pull: async (t) => {
+      e || (this.#s(), e = true);
+      let [s] = await this.#n(1);
+      s ? t.enqueue(s) : t.close();
+    } }, { highWaterMark: 0 });
+  }
+  #s() {
+    if (this.#t) throw Ft();
+    this.#t = true;
+  }
+  #r(e, t = 1 / 0) {
+    let s = this.#e;
+    for (; s && e.length < t; ) {
+      let n = s.readBody(this);
+      if (n === null) break;
+      if (n === void 0) return false;
+      e.push(n);
     }
     return true;
   }
-  [Dr](t) {
-    if (!this[Fr](t)) return t.resume();
-    switch (co.equal(typeof t.absolute, "string"), t.type) {
-      case "Directory":
-      case "GNUDumpDir":
-        t.mode && (t.mode = t.mode | 448);
-      case "File":
-      case "OldFile":
-      case "ContiguousFile":
-      case "Link":
-      case "SymbolicLink":
-        return this[_s](t);
+  async #n(e) {
+    let t = [];
+    for (; !this.#r(t, e); ) await this.#e?.fill();
+    return t;
+  }
+  async bytes() {
+    this.#s();
+    let e = [];
+    for (; !this.#r(e); ) await this.#e?.fill();
+    return z2(e);
+  }
+  async arrayBuffer() {
+    return (await this.bytes()).buffer;
+  }
+  async text() {
+    return this.#s(), zt(await this.#n());
+  }
+  async blob() {
+    return this.#s(), new Blob(await this.#n());
+  }
+};
+var Nt = (i2, e, t, s) => (i2.file && (s.file = i2.file), s.code = typeof t == "object" && t.code || e, s.tarCode = e, s);
+var at = (i2, e, t, s = {}) => Object.assign(typeof t == "object" ? t : new Error(`${e}: ${t}`), Nt(i2, e, t, s));
+var S = (i2, e, t, s = {}) => {
+  let n = Object.hasOwn(s, "recoverable") && s.recoverable === false;
+  if (i2.strict || n) throw at(i2, e, t, s);
+  Nt(i2, e, t, s), typeof t == "object" && (s = Object.assign(t, s), t = t.message), i2.onwarn?.(e, t, s);
+};
+var Ut = 0;
+var ie = 1;
+var Ce = 2;
+var me = 3;
+var Ct = 4;
+var ct = { type: "entryEnd" };
+var Zi = { type: "end" };
+var Ji = /* @__PURE__ */ new Set(["ExtendedHeader", "OldExtendedHeader", "GlobalExtendedHeader", "NextFileHasLongPath", "OldGnuLongPath", "NextFileHasLongLinkpath"]);
+var Lt = (i2) => {
+  let e = i2.indexOf(0);
+  return U(i2, 0, e === -1 ? i2.length : e);
+};
+var B = class {
+  maxMetaEntrySize;
+  position = 0;
+  offset = 0;
+  #e;
+  #t;
+  #i;
+  #s = [];
+  #r;
+  #n = 0;
+  #o;
+  #a = 0;
+  #c = Ut;
+  #h;
+  #d;
+  #y;
+  #g = 0;
+  #p = 0;
+  #l = 0;
+  #f;
+  #m;
+  #x;
+  #S;
+  #b = false;
+  #w;
+  #k = false;
+  #u = false;
+  #E = 0;
+  constructor(e = {}, t) {
+    e = this.#e = k(e), this.maxMetaEntrySize = e.maxMetaEntrySize || 1024 * 1024, this.#t = e.filter;
+    let s = e.platform === "win32";
+    this.#i = t ?? ((n, r, o) => new V(n, r, o, s));
+  }
+  warn(e, t, s) {
+    S(this.#e, e, t, s);
+  }
+  push(e) {
+    this.#b || this.#s.push(e);
+  }
+  end() {
+    this.#b = true;
+  }
+  get bodyRemain() {
+    let e = this.#r, t = this.#c;
+    return t !== Ce && t !== me || this.#s.length || e && this.#n < e.length ? 0 : this.#l;
+  }
+  skipBody() {
+    this.#u = this.#c === Ce, this.offset += this.#l, this.#p = this.#l = 0, this.#v();
+  }
+  next() {
+    if (this.#u) return this.#u = false, ct;
+    for (; ; ) {
+      let e = this.#r, t = this.#n;
+      if (!e || t === e.length) {
+        if (e = this.#r = this.#s.shift(), t = this.#n = 0, !e) {
+          if (!this.#b || this.#E === 2) return;
+          let l = this.#T();
+          if (l) return l;
+        }
+        continue;
+      }
+      let s = e.length - t, n = this.#c;
+      if (n <= ie) {
+        let l;
+        if (this.#a === 0 && s >= 512) this.#n = t + 512, l = this.#A(e, t);
+        else {
+          let d = this.#o ??= new Uint8Array(512), p = Math.min(512 - this.#a, s);
+          if (d.set(e.subarray(t, t + p), this.#a), this.#n = t + p, this.#a += p, this.#a < 512) continue;
+          this.#a = 0, l = this.#A(d, 0);
+        }
+        if (l) return l;
+        continue;
+      }
+      let r = this.#l, o = s < r ? s : r, a = this.#p, c = o < a ? o : a;
+      this.#n = t + o, this.offset += o, this.#l = r - o, this.#p = a - c;
+      let h = o === r;
+      if (n === Ct) {
+        let l = this.#y;
+        l.set(e.subarray(t, t + c), this.#g), this.#g += c, h && (this.#v(), this.#O(l));
+        continue;
+      }
+      if (h && this.#v(), n !== me) {
+        if (c === 0) {
+          if (h) return ct;
+          continue;
+        }
+        return this.#u = h, { type: "body", data: c === e.length ? e : e.subarray(t, t + c) };
+      }
+    }
+  }
+  #v() {
+    let e = this.#h;
+    e && (this.position = this.offset, this.#h = void 0), !e?.invalid && !this.#k && (this.#w = true), this.#k = false, this.#c = ie;
+  }
+  #T() {
+    let e = this.#c;
+    if (e > ie) {
+      let t = this.#h, s = (512 - this.#l % 512) % 512, n = this.#l + s;
+      this.#h = void 0, this.#y = void 0, this.#c = ie, !t?.invalid && !this.#k && (this.#w = true), this.#k = false, this.#u = e === Ce, this.warn("TAR_BAD_ARCHIVE", `Truncated input (needed ${n} more bytes, only ${s} available)`, { entry: t, header: this.#d });
+      return;
+    }
+    return this.#u ? (this.#u = false, ct) : (this.#E === 0 && (this.#E = 1, (e === Ut || this.#w === false) && this.warn("TAR_BAD_ARCHIVE", "Unrecognized archive format")), this.#E = 2, Zi);
+  }
+  #A(e, t) {
+    this.offset += 512, this.#w === void 0 && (this.#w = false);
+    let s = this.#f, n = this.#m, r = this.#x;
+    (n !== void 0 || r !== void 0) && (s = Object.assign(/* @__PURE__ */ Object.create(null), s), s.path ??= n, s.linkpath ??= r);
+    let o;
+    try {
+      o = new R(e, t, s, this.#S);
+    } catch (d) {
+      this.#f = this.#m = this.#x = void 0, this.warn("TAR_ENTRY_INVALID", d);
+      return;
+    }
+    if (o.nullBlock) {
+      this.#b = true, this.#r = void 0, this.#s.length = 0, this.#a = 0, this.#c = ie;
+      return;
+    }
+    let a = o.type, c = Ji.has(a);
+    if (!o.cksumValid) {
+      this.#R(o, "checksum failure", false);
+      return;
+    }
+    if (!o.path && !c) {
+      this.#R(o, "path is required", true);
+      return;
+    }
+    if ((a === "Link" || a === "SymbolicLink") && !(s?.linkpath ?? o.linkpath)) {
+      this.#R(o, "linkpath required", true);
+      return;
+    }
+    let h = o.size ?? 0;
+    if (this.#d = o, this.#p = h, this.#l = 512 * Math.ceil(h / 512), h || (this.#w = true), c) {
+      h > this.maxMetaEntrySize ? this.#c = me : h > 0 && (this.#y = new Uint8Array(h), this.#g = 0, this.#c = Ct);
+      return;
+    }
+    this.#f = this.#m = this.#x = void 0;
+    let l = this.#i(o, s, this.#S);
+    return !l.ignore && this.#t && !this.#t(l.path, l) && (l.ignore = true), h ? (this.#h = l, this.#c = l.ignore ? me : Ce) : (this.#c = ie, this.position = this.offset, this.#u = !l.ignore), { type: "entry", entry: l };
+  }
+  #R(e, t, s) {
+    this.#f = this.#m = this.#x = void 0;
+    let n = s && e.size || 0;
+    n && (this.#d = e, this.#p = n, this.#l = 512 * Math.ceil(n / 512), this.#c = me, this.#k = true), this.warn("TAR_ENTRY_INVALID", t, { header: e });
+  }
+  #O(e) {
+    switch (this.#d.type) {
+      case "ExtendedHeader":
+      case "OldExtendedHeader":
+        this.#f = I.parseBytes(e, this.#f, false);
+        break;
+      case "GlobalExtendedHeader":
+        this.#S = I.parseBytes(e, this.#S, true);
+        break;
+      case "NextFileHasLongPath":
+      case "OldGnuLongPath":
+        this.#m = Lt(e);
+        break;
       default:
-        return this[Cr](t);
+        this.#x = Lt(e);
     }
-  }
-  [O](t, e) {
-    t.name === "CwdError" ? this.emit("error", t) : (this.warn("TAR_ENTRY_ERROR", t, { entry: e }), this[$t](), e.resume());
-  }
-  [yt](t, e, i) {
-    gr(f(t), { uid: this.uid, gid: this.gid, processUid: this.processUid, processGid: this.processGid, umask: this.processUmask, preserve: this.preservePaths, unlink: this.unlink, cwd: this.cwd, mode: e }, i);
-  }
-  [ge](t) {
-    return this.forceChown || this.preserveOwner && (typeof t.uid == "number" && t.uid !== this.processUid || typeof t.gid == "number" && t.gid !== this.processGid) || typeof this.uid == "number" && this.uid !== this.processUid || typeof this.gid == "number" && this.gid !== this.processGid;
-  }
-  [be](t) {
-    return vr(this.uid, t.uid, this.processUid);
-  }
-  [_e](t) {
-    return vr(this.gid, t.gid, this.processGid);
-  }
-  [Ts](t, e) {
-    let i = typeof t.mode == "number" ? t.mode & 4095 : this.fmode, r = new et(String(t.absolute), { flags: ms(t.size), mode: i, autoClose: false });
-    r.on("error", (a) => {
-      r.fd && u.close(r.fd, () => {
-      }), r.write = () => true, this[O](a, t), e();
-    });
-    let n = 1, o = (a) => {
-      if (a) {
-        r.fd && u.close(r.fd, () => {
-        }), this[O](a, t), e();
-        return;
-      }
-      --n === 0 && r.fd !== void 0 && u.close(r.fd, (l) => {
-        l ? this[O](l, t) : this[$t](), e();
-      });
-    };
-    r.on("finish", () => {
-      let a = String(t.absolute), l = r.fd;
-      if (typeof l == "number" && t.mtime && !this.noMtime) {
-        n++;
-        let c = t.atime || /* @__PURE__ */ new Date(), d = t.mtime;
-        u.futimes(l, c, d, (y) => y ? u.utimes(a, c, d, (T) => o(T && y)) : o());
-      }
-      if (typeof l == "number" && this[ge](t)) {
-        n++;
-        let c = this[be](t), d = this[_e](t);
-        typeof c == "number" && typeof d == "number" && u.fchown(l, c, d, (y) => y ? u.chown(a, c, d, (T) => o(T && y)) : o());
-      }
-      o();
-    });
-    let h = this.transform && this.transform(t) || t;
-    h !== t && (h.on("error", (a) => {
-      this[O](a, t), e();
-    }), t.pipe(h)), h.pipe(r);
-  }
-  [xs](t, e) {
-    let i = typeof t.mode == "number" ? t.mode & 4095 : this.dmode;
-    this[yt](String(t.absolute), i, (r) => {
-      if (r) {
-        this[O](r, t), e();
-        return;
-      }
-      let n = 1, o = () => {
-        --n === 0 && (e(), this[$t](), t.resume());
-      };
-      t.mtime && !this.noMtime && (n++, u.utimes(String(t.absolute), t.atime || /* @__PURE__ */ new Date(), t.mtime, o)), this[ge](t) && (n++, u.chown(String(t.absolute), Number(this[be](t)), Number(this[_e](t)), o)), o();
-    });
-  }
-  [Cr](t) {
-    t.unsupported = true, this.warn("TAR_ENTRY_UNSUPPORTED", `unsupported entry type: ${t.type}`, { entry: t }), t.resume();
-  }
-  [Ar](t, e) {
-    let i = f(R.relative(this.cwd, R.resolve(R.dirname(String(t.absolute)), String(t.linkpath)))).split("/");
-    this[Re](t, this.cwd, i, () => this[gi](t, String(t.linkpath), "symlink", e), (r) => {
-      this[O](r, t), e();
-    });
-  }
-  [Ir](t, e) {
-    let i = f(R.resolve(this.cwd, String(t.linkpath))), r = f(String(t.linkpath)).split("/");
-    this[Re](t, this.cwd, r, () => this[gi](t, i, "link", e), (n) => {
-      this[O](n, t), e();
-    });
-  }
-  [Re](t, e, i, r, n) {
-    let o = i.shift();
-    if (this.preservePaths || o === void 0) return r();
-    let h = R.resolve(e, o);
-    u.lstat(h, (a, l) => {
-      if (a) return r();
-      if (l?.isSymbolicLink()) return n(new St(h, R.resolve(h, i.join("/"))));
-      this[Re](t, h, i, r, n);
-    });
-  }
-  [kr]() {
-    this[Ri]++;
-  }
-  [$t]() {
-    this[Ri]--, this[bs]();
-  }
-  [Ls](t) {
-    this[$t](), t.resume();
-  }
-  [Os](t, e) {
-    return t.type === "File" && !this.unlink && e.isFile() && e.nlink <= 1 && !Te;
-  }
-  [_s](t) {
-    this[kr]();
-    let e = [t.path];
-    t.linkpath && e.push(t.linkpath), this.reservations.reserve(e, (i) => this[Nr](t, i));
-  }
-  [Nr](t, e) {
-    let i = (h) => {
-      e(h);
-    }, r = () => {
-      this[yt](this.cwd, this.dmode, (h) => {
-        if (h) {
-          this[O](h, t), i();
-          return;
-        }
-        this[Oe] = true, n();
-      });
-    }, n = () => {
-      if (t.absolute !== this.cwd) {
-        let h = f(R.dirname(String(t.absolute)));
-        if (h !== this.cwd) return this[yt](h, this.dmode, (a) => {
-          if (a) {
-            this[O](a, t), i();
-            return;
-          }
-          o();
-        });
-      }
-      o();
-    }, o = () => {
-      u.lstat(String(t.absolute), (h, a) => {
-        if (a && (this.keep || this.newer && a.mtime > (t.mtime ?? a.mtime))) {
-          this[Ls](t), i();
-          return;
-        }
-        if (h || this[Os](t, a)) return this[P](null, t, i);
-        if (a.isDirectory()) {
-          if (t.type === "Directory") {
-            let l = this.chmod && t.mode && (a.mode & 4095) !== t.mode, c = (d) => this[P](d ?? null, t, i);
-            return l ? u.chmod(String(t.absolute), Number(t.mode), c) : c();
-          }
-          if (t.absolute !== this.cwd) return u.rmdir(String(t.absolute), (l) => this[P](l ?? null, t, i));
-        }
-        if (t.absolute === this.cwd) return this[P](null, t, i);
-        mo(String(t.absolute), (l) => this[P](l ?? null, t, i));
-      });
-    };
-    this[Oe] ? n() : r();
-  }
-  [P](t, e, i) {
-    if (t) {
-      this[O](t, e), i();
-      return;
-    }
-    switch (e.type) {
-      case "File":
-      case "OldFile":
-      case "ContiguousFile":
-        return this[Ts](e, i);
-      case "Link":
-        return this[Ir](e, i);
-      case "SymbolicLink":
-        return this[Ar](e, i);
-      case "Directory":
-      case "GNUDumpDir":
-        return this[xs](e, i);
-    }
-  }
-  [gi](t, e, i, r) {
-    u[i](e, String(t.absolute), (n) => {
-      n ? this[O](n, t) : (this[$t](), t.resume()), r();
-    });
   }
 };
-var ye = (s3) => {
+var Qi = 16 * 1024 * 1024;
+var Dt = 64 * 1024;
+var es = 1024 * 1024;
+var De = /* @__PURE__ */ Symbol.for("tar.readFile.skip");
+var ht = () => {
+};
+var ye = (i2) => Math.max(512, ...i2.map((e) => e.headLength));
+var ss = (i2) => {
   try {
-    return [null, s3()];
-  } catch (t) {
-    return [t, null];
+    let e = new R(i2);
+    return e.cksumValid || e.nullBlock;
+  } catch {
+    return false;
   }
 };
-var xe = class extends Xt {
-  sync = true;
-  [P](t, e) {
-    return super[P](t, e, () => {
-    });
+var ge = (i2, e, t = "") => i2.find((s) => s.detect(e)) ?? (ss(e) ? void 0 : i2.find((s) => s.extensions?.some((n) => t.endsWith(n))));
+var _t = (i2) => typeof i2.maxDecompressionRatio == "number" ? i2.maxDecompressionRatio : 1e3;
+var _e = (i2, e) => at(i2, "TAR_ABORT", e, { recoverable: false });
+var Mt = (i2, e, t) => _e(i2, new Error(`max decompression ratio exceeded: ${e.toFixed(2)} > ${t}`));
+var ns = () => new TypeError("The body of an entry cannot be read after a later entry");
+var we = class {
+  parser;
+  current;
+  ended = false;
+  constructor(e) {
+    this.parser = e;
   }
-  [_s](t) {
-    if (!this[Oe]) {
-      let n = this[yt](this.cwd, this.dmode);
-      if (n) return this[O](n, t);
-      this[Oe] = true;
+  entry() {
+    if (this.current = void 0, this.ended) return null;
+    for (let e; e = this.parser.next(); ) {
+      if (e.type === "end") return this.ended = true, null;
+      if (e.type === "entry" && !e.entry.ignore) return this.current = e.entry;
     }
-    if (t.absolute !== this.cwd) {
-      let n = f(R.dirname(String(t.absolute)));
-      if (n !== this.cwd) {
-        let o = this[yt](n, this.dmode);
-        if (o) return this[O](o, t);
-      }
-    }
-    let [e, i] = ye(() => u.lstatSync(String(t.absolute)));
-    if (i && (this.keep || this.newer && i.mtime > (t.mtime ?? i.mtime))) return this[Ls](t);
-    if (e || this[Os](t, i)) return this[P](null, t);
-    if (i.isDirectory()) {
-      if (t.type === "Directory") {
-        let o = this.chmod && t.mode && (i.mode & 4095) !== t.mode, [h] = o ? ye(() => {
-          u.chmodSync(String(t.absolute), Number(t.mode));
-        }) : [];
-        return this[P](h, t);
-      }
-      let [n] = ye(() => u.rmdirSync(String(t.absolute)));
-      this[P](n, t);
-    }
-    let [r] = t.absolute === this.cwd ? [] : ye(() => po(String(t.absolute)));
-    this[P](r, t);
   }
-  [Ts](t, e) {
-    let i = typeof t.mode == "number" ? t.mode & 4095 : this.fmode, r = (h) => {
-      let a;
+  body(e) {
+    if (e !== this.current) throw ns();
+    let t = this.parser.next();
+    if (t) return t.type === "body" ? t.data : (this.current = void 0, null);
+  }
+};
+var It = (i2, e) => {
+  if (i2.current) return;
+  let t = i2.parser.bodyRemain;
+  t && e[De]?.(t) && i2.parser.skipBody();
+};
+var rs = (i2) => {
+  if (v(i2)) return [i2].values();
+  if (tt(i2)) return [new Uint8Array(i2)].values();
+  if (N(i2) && (i2 = i2.stream()), ze(i2)) {
+    let e = i2.getReader();
+    return { next: () => e.read(), return: () => e.cancel() };
+  }
+  return Symbol.asyncIterator in i2 ? i2[Symbol.asyncIterator]() : i2[Symbol.iterator]();
+};
+var b = class {
+  parser;
+  #e;
+  #t;
+  #i;
+  #s;
+  #r;
+  #n;
+  #o = false;
+  constructor(e, t = {}) {
+    t = k(t);
+    let s = t.platform === "win32";
+    this.parser = new B(t, (n, r, o) => new fe(n, r, o, s, this)), this.#e = new we(this.parser), this.#t = t, this.#i = rs(e);
+  }
+  poll() {
+    return this.#o ? null : this.#e.entry();
+  }
+  readBody(e) {
+    return this.#e.body(e);
+  }
+  fill() {
+    return this.#n ??= this.#a();
+  }
+  async #a() {
+    try {
+      let e = this.#s ??= await this.#c(this.#i), t = this.#r;
+      this.#r = void 0, e === this.#i && It(this.#e, e);
+      let s = t ? { value: t, done: false } : await e.next();
+      s.done ? this.parser.end() : this.parser.push(s.value);
+    } finally {
+      this.#n = void 0;
+    }
+  }
+  async #c(e) {
+    let t = this.#t, s = [...t.codecs ?? [], T], n = ye(s), r;
+    for (; !r || r.length < n; ) {
+      let m = await e.next();
+      if (m.done) break;
+      r = r ? z2([r, m.value]) : m.value;
+    }
+    let o = r && ge(s, r, t.file);
+    if (!o) return this.#r = r, e;
+    let a = 0, c = 0, { readable: h, writable: l } = o.decompress(), d = l.getWriter(), p = h.getReader(), f = false;
+    (async () => {
       try {
-        u.closeSync(n);
-      } catch (l) {
-        a = l;
-      }
-      (h || a) && this[O](h || a, t), e();
-    }, n;
-    try {
-      n = u.openSync(String(t.absolute), ms(t.size), i);
-    } catch (h) {
-      return r(h);
-    }
-    let o = this.transform && this.transform(t) || t;
-    o !== t && (o.on("error", (h) => this[O](h, t)), t.pipe(o)), o.on("data", (h) => {
-      try {
-        u.writeSync(n, h, 0, h.length);
-      } catch (a) {
-        r(a);
-      }
-    }), o.on("end", () => {
-      let h = null;
-      if (t.mtime && !this.noMtime) {
-        let a = t.atime || /* @__PURE__ */ new Date(), l = t.mtime;
-        try {
-          u.futimesSync(n, a, l);
-        } catch (c) {
-          try {
-            u.utimesSync(String(t.absolute), a, l);
-          } catch {
-            h = c;
-          }
+        for (; ; ) {
+          if (await d.ready, f) return;
+          let m = r ? { value: r, done: false } : await e.next();
+          if (r = void 0, f) return;
+          if (m.done) return await d.close();
+          a += m.value.length, await d.write(m.value);
         }
+      } catch (m) {
+        f || await d.abort(m).catch(ht);
       }
-      if (this[ge](t)) {
-        let a = this[be](t), l = this[_e](t);
-        try {
-          u.fchownSync(n, Number(a), Number(l));
-        } catch (c) {
-          try {
-            u.chownSync(String(t.absolute), Number(a), Number(l));
-          } catch {
-            h = h || c;
-          }
-        }
+    })();
+    let u = _t(t);
+    return { next: async () => {
+      let m = await p.read().catch((g) => {
+        throw _e(t, g);
+      });
+      if (!m.done) {
+        c += m.value.length;
+        let g = c / a;
+        if (g > u) throw Mt(t, g, u);
       }
-      r(h);
-    });
+      return m;
+    }, return: async () => (f = true, await p.cancel().catch(ht), await d.abort().catch(ht), await e.return?.(), { value: void 0, done: true }) };
   }
-  [xs](t, e) {
-    let i = typeof t.mode == "number" ? t.mode & 4095 : this.dmode, r = this[yt](String(t.absolute), i);
-    if (r) {
-      this[O](r, t), e();
-      return;
-    }
-    if (t.mtime && !this.noMtime) try {
-      u.utimesSync(String(t.absolute), t.atime || /* @__PURE__ */ new Date(), t.mtime);
-    } catch {
-    }
-    if (this[ge](t)) try {
-      u.chownSync(String(t.absolute), Number(this[be](t)), Number(this[_e](t)));
-    } catch {
-    }
-    e(), t.resume();
-  }
-  [yt](t, e) {
+  async next() {
     try {
-      return _r(f(t), { uid: this.uid, gid: this.gid, processUid: this.processUid, processGid: this.processGid, umask: this.processUmask, preserve: this.preservePaths, unlink: this.unlink, cwd: this.cwd, mode: e });
-    } catch (i) {
-      return i;
-    }
-  }
-  [Re](t, e, i, r, n) {
-    if (this.preservePaths || i.length === 0) return r();
-    let o = e;
-    for (let h of i) {
-      o = R.resolve(o, h);
-      let [a, l] = ye(() => u.lstatSync(o));
-      if (a) return r();
-      if (l.isSymbolicLink()) return n(new St(o, R.resolve(e, i.join("/"))));
-    }
-    r();
-  }
-  [gi](t, e, i, r) {
-    let n = `${i}Sync`;
-    try {
-      u[n](e, String(t.absolute)), r(), t.resume();
-    } catch (o) {
-      return this[O](o, t);
-    }
-  }
-};
-var Eo = (s3) => {
-  let t = new xe(s3), e = s3.file, i = Br.statSync(e), r = s3.maxReadSize || 16 * 1024 * 1024;
-  new Be(e, { readSize: r, size: i.size }).pipe(t);
-};
-var wo = (s3, t) => {
-  let e = new Xt(s3), i = s3.maxReadSize || 16 * 1024 * 1024, r = s3.file;
-  return new Promise((o, h) => {
-    e.on("error", h), e.on("close", o), Br.stat(r, (a, l) => {
-      if (a) h(a);
-      else {
-        let c = new _t(r, { readSize: i, size: l.size });
-        c.on("error", h), c.pipe(e);
+      for (; ; ) {
+        let e = this.poll();
+        if (e) return { value: e, done: false };
+        if (e === null) break;
+        await this.fill();
       }
-    });
-  });
-};
-var So = K(Eo, wo, (s3) => new xe(s3), (s3) => new Xt(s3), (s3, t) => {
-  t?.length && Qi(s3, t);
-});
-var yo = (s3, t) => {
-  let e = new kt(s3), i = true, r, n;
-  try {
-    try {
-      r = v.openSync(s3.file, "r+");
-    } catch (a) {
-      if (a?.code === "ENOENT") r = v.openSync(s3.file, "w+");
-      else throw a;
+    } catch (e) {
+      throw await this.return(), e;
     }
-    let o = v.fstatSync(r), h = Buffer.alloc(512);
-    t: for (n = 0; n < o.size; n += 512) {
-      for (let c = 0, d = 0; c < 512; c += d) {
-        if (d = v.readSync(r, h, c, h.length - c, n + c), n === 0 && h[0] === 31 && h[1] === 139) throw new Error("cannot append to compressed archives");
-        if (!d) break t;
-      }
-      let a = new F(h);
-      if (!a.cksumValid) break;
-      let l = 512 * Math.ceil((a.size || 0) / 512);
-      if (n + l + 512 > o.size) break;
-      n += l, s3.mtimeCache && a.mtime && s3.mtimeCache.set(String(a.path), a.mtime);
-    }
-    i = false, Ro(s3, e, n, r, t);
-  } finally {
-    if (i) try {
-      v.closeSync(r);
-    } catch {
-    }
+    return this.return();
+  }
+  async return() {
+    return this.#o || (this.#o = true, this.#e.current = void 0, await (this.#s ?? this.#i).return?.()), { value: void 0, done: true };
+  }
+  [Symbol.asyncIterator]() {
+    return this;
   }
 };
-var Ro = (s3, t, e, i, r) => {
-  let n = new Wt(s3.file, { fd: i, start: e });
-  t.pipe(n), bo(t, r);
-};
-var go = (s3, t) => {
-  t = Array.from(t);
-  let e = new wt(s3), i = (n, o, h) => {
-    let a = (T, D) => {
-      T ? v.close(n, (E) => h(T)) : h(null, D);
-    }, l = 0;
-    if (o === 0) return a(null, 0);
-    let c = 0, d = Buffer.alloc(512), y = (T, D) => {
-      if (T || D === void 0) return a(T);
-      if (c += D, c < 512 && D) return v.read(n, d, c, d.length - c, l + c, y);
-      if (l === 0 && d[0] === 31 && d[1] === 139) return a(new Error("cannot append to compressed archives"));
-      if (c < 512) return a(null, l);
-      let E = new F(d);
-      if (!E.cksumValid) return a(null, l);
-      let x = 512 * Math.ceil((E.size ?? 0) / 512);
-      if (l + x + 512 > o || (l += x + 512, l >= o)) return a(null, l);
-      s3.mtimeCache && E.mtime && s3.mtimeCache.set(String(E.path), E.mtime), c = 0, v.read(n, d, 0, 512, l, y);
-    };
-    v.read(n, d, 0, 512, l, y);
+var lt = (i2, e) => new b(i2, e);
+var Me = ["|", "<", ">", "?", ":"];
+var dt = Me.map((i2) => String.fromCodePoint(61440 + Number(i2.codePointAt(0))));
+var os2 = new Map(Me.map((i2, e) => [i2, dt[e]]));
+var as = new Map(dt.map((i2, e) => [i2, Me[e]]));
+var hs = new TextEncoder();
+var ls = 16 * 1024 * 1024;
+var ve = 64 * 1024;
+var Ge = 4 * ve;
+var Si = 64 * 1024;
+var Qe = 64 * 1024;
+var et = (i2, e = false, t) => {
+  let s, n, r = false, o = false, a, c, h = e ? new Uint8Array(Qe) : void 0, l = 0, d = (u) => new Promise((m) => {
+    a = m, i2.write(u, () => m());
+  }), p = async (u) => {
+    l && await d(u.subarray(0, l)), l = 0;
+  }, f = () => {
+    o = true, a?.(), c?.();
+  }, w = () => {
+    f(), i2.destroy();
   };
-  return new Promise((n, o) => {
-    e.on("error", o);
-    let h = "r+", a = (l, c) => {
-      if (l && l.code === "ENOENT" && h === "r+") return h = "w+", v.open(s3.file, h, a);
-      if (l || !c) return o(l);
-      v.fstat(c, (d, y) => {
-        if (d) return v.close(c, () => o(d));
-        i(c, y.size, (T, D) => {
-          if (T) return o(T);
-          let E = new et(s3.file, { fd: c, start: D });
-          e.pipe(E), E.on("error", o), E.on("close", n), _o(e, t);
-        });
-      });
-    };
-    v.open(s3.file, h, a);
-  });
+  return i2.pause(), i2.on("data", (u) => {
+    t?.(u), t = void 0, r = false, i2.pause(), s.enqueue(u);
+  }), i2.on("end", () => {
+    o || s.close();
+  }), i2.on("error", (u) => {
+    s.error(u), n.error(u), f();
+  }), i2.on("close", f), { readable: new ReadableStream({ start: (u) => {
+    s = u;
+  }, pull: () => {
+    r = true, c?.(), i2.resume();
+  }, cancel: (u) => {
+    n.error(u), w();
+  } }, { highWaterMark: 0 }), writable: new WritableStream({ start: (u) => {
+    n = u;
+    let { signal: m } = u;
+    m.addEventListener("abort", () => {
+      s.error(m.reason), w();
+    });
+  }, write: async (u) => {
+    h ? (l + u.length > Qe && await p(h), u.length > Qe ? await d(u) : (h.set(u, l), l += u.length)) : await d(u), !r && !o && await new Promise((m) => c = m);
+  }, close: async () => {
+    h && await p(h), await new Promise((u) => {
+      a = u, i2.end();
+    });
+  } }) };
 };
-var bo = (s3, t) => {
-  t.forEach((e) => {
-    e.charAt(0) === "@" ? Ct({ file: Pr.resolve(s3.cwd, e.slice(1)), sync: true, noResume: true, onReadEntry: (i) => s3.add(i) }) : s3.add(e);
-  }), s3.end();
+var Os = (i2) => i2 >= As.MAX_LENGTH ? {} : { maxOutputLength: Math.max(1, Math.floor(i2)) };
+var St = (i2, e, t, s, n) => ({ ...i2, decompress: () => et(t({ chunkSize: Qe })), compress: (r) => et(e(r), true), decompressSync: (r, { maxOutputLength: o }) => {
+  try {
+    return n(r, Os(o));
+  } catch (a) {
+    throw a?.code !== "ERR_BUFFER_TOO_LARGE" ? a : new Error(`max decompression ratio exceeded: the output is larger than ${o} bytes`);
+  }
+}, compressSync: s });
+var Ai = (i2) => {
+  i2[9] = 255;
 };
-var _o = async (s3, t) => {
-  for (let e of t) e.charAt(0) === "@" ? await Ct({ file: Pr.resolve(String(s3.cwd), e.slice(1)), noResume: true, onReadEntry: (i) => s3.add(i) }) : s3.add(e);
-  s3.end();
+var bt = (i2 = Ts) => {
+  let { createBrotliCompress: e, createBrotliDecompress: t, brotliCompressSync: s, brotliDecompressSync: n, createZstdCompress: r, createZstdDecompress: o, zstdCompressSync: a, zstdDecompressSync: c } = i2, l = [{ ...St({ name: "gzip", headLength: 2, detect: (d) => d[0] === 31 && d[1] === 139 }, i2.createGzip, i2.createGunzip, i2.gzipSync, i2.gunzipSync), compress: ({ portable: d, ...p } = {}) => et(i2.createGzip(p), true, d ? Ai : void 0), compressSync: (d, { portable: p, ...f } = {}) => {
+    let w = i2.gzipSync(d, f);
+    return p && Ai(w), w;
+  } }];
+  return e && t && s && n && l.push(St({ name: "brotli", headLength: 0, detect: () => false, extensions: [".tar.br", ".tbr"] }, e, t, s, n)), r && o && a && c && l.push(St({ name: "zstd", headLength: 4, detect: (d) => d[0] === 40 && d[1] === 181 && d[2] === 47 && d[3] === 253 }, r, o, a, c)), l;
 };
-var vt = K(yo, go, () => {
-  throw new TypeError("file is required");
-}, () => {
-  throw new TypeError("file is required");
-}, (s3, t) => {
-  if (!Bs(s3)) throw new TypeError("file is required");
-  if (s3.gzip || s3.brotli || s3.zstd || s3.file.endsWith(".br") || s3.file.endsWith(".tbr")) throw new TypeError("cannot append to compressed archives");
-  if (!t?.length) throw new TypeError("no paths specified to add/replace");
-});
-var Oo = K(vt.syncFile, vt.asyncFile, vt.syncNoFile, vt.asyncNoFile, (s3, t = []) => {
-  vt.validate?.(s3, t), To(s3);
-});
-var To = (s3) => {
-  let t = s3.filter;
-  s3.mtimeCache || (s3.mtimeCache = /* @__PURE__ */ new Map()), s3.filter = t ? (e, i) => t(e, i) && !((s3.mtimeCache?.get(e) ?? i.mtime ?? 0) > (i.mtime ?? 0)) : (e, i) => !((s3.mtimeCache?.get(e) ?? i.mtime ?? 0) > (i.mtime ?? 0));
+var Q = zs;
+var Ns = process.platform === "win32" ? "win32" : "posix";
+var Us = bt();
+var x = (i2, e, t) => {
+  let s = y(i2);
+  return s.fs ??= e, s.platform ??= Ns, s.codecs = [...s.codecs ?? [], ...Us], t && (s.cwd = Fs(s.cwd ?? ""), s.processUid ??= process.getuid?.(), s.processGid ??= process.getgid?.(), s.processUname ??= process.env.USER, s.chmod && (s.processUmask ??= process.umask())), s;
 };
+var ko = (i2, e = {}) => lt(i2, x(e, Q, false));
 
 // packages/core/dist/sync/pullProgress.js
-import * as fs7 from "node:fs/promises";
+import * as fs6 from "node:fs/promises";
 import * as path7 from "node:path";
 var pullProgressSchema = external_exports.object({
   version: external_exports.literal(1),
@@ -44389,11 +42232,11 @@ async function readPullProgress(siteDir) {
   }
 }
 async function writePullProgress(siteDir, progress) {
-  await fs7.mkdir(path7.join(siteDir, LOCALDOCK_DIR), { recursive: true });
+  await fs6.mkdir(path7.join(siteDir, LOCALDOCK_DIR), { recursive: true });
   await writeFileAtomic(pullProgressPath(siteDir), JSON.stringify(progress));
 }
 async function clearPullProgress(siteDir) {
-  await fs7.rm(pullProgressPath(siteDir), { force: true });
+  await fs6.rm(pullProgressPath(siteDir), { force: true });
 }
 async function filesLeftToPull(siteDir, remote, done) {
   const kept = {};
@@ -44411,18 +42254,18 @@ async function filesLeftToPull(siteDir, remote, done) {
 async function removePartialDownloads(siteDir) {
   let entries;
   try {
-    entries = await fs7.readdir(siteDir, { recursive: true });
+    entries = await fs6.readdir(siteDir, { recursive: true });
   } catch {
     return;
   }
   for (const rel of entries) {
     if (rel.endsWith(PART_SUFFIX))
-      await fs7.rm(path7.join(siteDir, rel), { force: true });
+      await fs6.rm(path7.join(siteDir, rel), { force: true });
   }
 }
 async function unchangedLocally(siteDir, rel, entry) {
   try {
-    const st2 = await fs7.lstat(localJoin(siteDir, rel));
+    const st2 = await fs6.lstat(localJoin(siteDir, rel));
     return st2.isFile() && st2.size === entry.size && st2.mtimeMs === entry.localMtimeMs;
   } catch {
     return false;
@@ -44439,7 +42282,7 @@ async function downloadArchive(shell, docroot, siteDir, wanted, options = {}) {
   const result = { files: {}, failed: [] };
   if (wanted.size === 0)
     return result;
-  const totalBytes = [...wanted.values()].reduce((sum, f2) => sum + f2.size, 0);
+  const totalBytes = [...wanted.values()].reduce((sum, f) => sum + f.size, 0);
   let bytes = 0;
   let reportedAt = 0;
   const report = (force = false) => {
@@ -44479,56 +42322,52 @@ function splitBySize(files, n) {
     return [new Map(files)];
   const groups = Array.from({ length: n }, () => ({ bytes: 0, files: /* @__PURE__ */ new Map() }));
   for (const [rel, meta3] of [...files].sort((a, b2) => b2[1].size - a[1].size)) {
-    const lightest = groups.reduce((min, g2) => g2.bytes < min.bytes ? g2 : min);
+    const lightest = groups.reduce((min, g) => g.bytes < min.bytes ? g : min);
     lightest.files.set(rel, meta3);
     lightest.bytes += meta3.size;
   }
-  return groups.filter((g2) => g2.files.size > 0).map((g2) => g2.files);
+  return groups.filter((g) => g.files.size > 0).map((g) => g.files);
 }
 async function downloadOne(shell, root, siteDir, wanted, result, options) {
   const pending = new Map(wanted);
-  const writes = [];
-  let current;
-  const parser = new rt({ strict: true });
-  parser.on("entry", (entry) => {
-    current = entry;
-    const rel = entry.path.replace(/^\.\//, "");
-    const meta3 = pending.get(rel);
-    if (!meta3 || !REGULAR.has(entry.type)) {
-      entry.resume();
-      return;
-    }
-    pending.delete(rel);
-    writes.push(writeEntry(entry, siteDir, rel, options.onBytes).then(async ({ hash: hash2, file: file2 }) => {
-      const st2 = await fs8.stat(file2);
-      const entry2 = { hash: hash2, size: st2.size, remoteMtime: meta3.mtime, localMtimeMs: st2.mtimeMs };
-      result.files[rel] = entry2;
-      options.onFile?.(rel, entry2);
-    }, (err) => {
-      result.failed.push({ path: rel, error: err instanceof Error ? err.message : String(err) });
-    }));
-  });
-  const parsed = new Promise((resolve5, reject) => {
-    parser.on("end", resolve5);
-    parser.on("error", (err) => reject(new LocalDockError(`The server's file archive was unreadable: ${err.message}`, "REMOTE_COMMAND_FAILED")));
-  });
   const command = `cd ${shq(root)} && tar -czf - --null --no-recursion --ignore-failed-read -T -`;
   const list = [...wanted.keys()].map((rel) => `./${rel}\0`).join("");
-  try {
-    const res = await shell.exec(command, { stdin: list, stdout: parser, signal: options.signal });
+  const input2 = new PassThrough();
+  let execError;
+  const run = shell.exec(command, { stdin: list, stdout: input2, signal: options.signal }).then((res) => {
     if (res.code > 1) {
       throw new LocalDockError(`Archiving server files failed (exit ${res.code}): ${res.stderr.trim() || "no output"}`, "REMOTE_COMMAND_FAILED");
     }
-    parser.end();
-    await parsed;
+    input2.end();
+  }).catch((err) => {
+    execError = err;
+    input2.destroy(err instanceof Error ? err : new Error(String(err)));
+  });
+  try {
+    for await (const entry of ko(input2, { strict: true, maxDecompressionRatio: Infinity })) {
+      const rel = entry.path.replace(/^\.\//, "");
+      const meta3 = pending.get(rel);
+      if (!meta3 || !REGULAR.has(entry.type))
+        continue;
+      pending.delete(rel);
+      const written = await writeEntry(entry, siteDir, rel, options.onBytes);
+      if ("error" in written) {
+        result.failed.push({ path: rel, error: written.error });
+        continue;
+      }
+      const st2 = await fs7.stat(written.file);
+      const baseline = { hash: written.hash, size: st2.size, remoteMtime: meta3.mtime, localMtimeMs: st2.mtimeMs };
+      result.files[rel] = baseline;
+      options.onFile?.(rel, baseline);
+    }
   } catch (err) {
-    parsed.catch(() => {
-    });
-    current?.destroy();
-    throw err;
-  } finally {
-    await Promise.all(writes);
+    if (execError === void 0) {
+      throw new LocalDockError(`The server's file archive was unreadable: ${err instanceof Error ? err.message : String(err)}`, "REMOTE_COMMAND_FAILED");
+    }
   }
+  await run;
+  if (execError !== void 0)
+    throw execError;
   for (const rel of pending.keys())
     result.failed.push({ path: rel, error: "Not in the server archive (deleted or unreadable since listing)" });
 }
@@ -44536,10 +42375,9 @@ async function writeEntry(entry, siteDir, rel, onBytes) {
   let file2;
   try {
     file2 = localJoin(siteDir, rel);
-    await fs8.mkdir(path8.dirname(file2), { recursive: true });
+    await fs7.mkdir(path8.dirname(file2), { recursive: true });
   } catch (err) {
-    entry.resume();
-    throw err;
+    return { error: err instanceof Error ? err.message : String(err) };
   }
   const tmp = `${file2}${PART_SUFFIX}`;
   const out = createWriteStream(tmp);
@@ -44547,27 +42385,36 @@ async function writeEntry(entry, siteDir, rel, onBytes) {
   out.on("error", (err) => writeError ??= err);
   const hash2 = createHash3("sha1");
   let complete = false;
+  const reader = entry.body.getReader();
   try {
-    for await (const chunk of entry) {
+    for (; ; ) {
+      const { done, value } = await reader.read();
+      if (done)
+        break;
+      const chunk = Buffer.from(value);
       hash2.update(chunk);
       onBytes(chunk.length);
       if (!writeError && !out.write(chunk))
         await once(out, "drain").catch(() => {
         });
     }
-    complete = !entry.destroyed;
+    complete = true;
   } finally {
+    reader.releaseLock();
     out.end();
     await once(out, "close").catch(() => {
     });
     if (writeError || !complete)
-      await fs8.rm(tmp, { force: true });
+      await fs7.rm(tmp, { force: true });
   }
   if (writeError)
-    throw writeError;
-  if (!complete)
-    throw new LocalDockError("Download stopped part-way", "CANCELLED");
-  await renameRetry(tmp, file2);
+    return { error: writeError.message };
+  try {
+    await renameRetry(tmp, file2);
+  } catch (err) {
+    await fs7.rm(tmp, { force: true });
+    return { error: err instanceof Error ? err.message : String(err) };
+  }
   return { hash: hash2.digest("hex"), file: file2 };
 }
 
@@ -44597,21 +42444,21 @@ async function writeServerSnapshot(siteDir, snapshot) {
 }
 function serverDifferences(baseline, remote) {
   const changed = {};
-  for (const [p2, hash2] of remote)
-    if (baseline[p2]?.hash !== hash2)
-      changed[p2] = hash2;
-  for (const p2 of Object.keys(baseline))
-    if (!remote.has(p2))
-      changed[p2] = null;
+  for (const [p, hash2] of remote)
+    if (baseline[p]?.hash !== hash2)
+      changed[p] = hash2;
+  for (const p of Object.keys(baseline))
+    if (!remote.has(p))
+      changed[p] = null;
   return changed;
 }
 function serverHashes(baseline, snapshot) {
-  const hashes = new Map(Object.entries(baseline).map(([p2, e]) => [p2, e.hash]));
-  for (const [p2, hash2] of Object.entries(snapshot?.changed ?? {})) {
+  const hashes = new Map(Object.entries(baseline).map(([p, e]) => [p, e.hash]));
+  for (const [p, hash2] of Object.entries(snapshot?.changed ?? {})) {
     if (hash2 === null)
-      hashes.delete(p2);
+      hashes.delete(p);
     else
-      hashes.set(p2, hash2);
+      hashes.set(p, hash2);
   }
   return hashes;
 }
@@ -44619,8 +42466,8 @@ async function forgetServerDifferences(siteDir, paths) {
   const snapshot = await readServerSnapshot(siteDir);
   if (!snapshot || paths.length === 0)
     return;
-  for (const p2 of paths)
-    delete snapshot.changed[p2];
+  for (const p of paths)
+    delete snapshot.changed[p];
   await writeServerSnapshot(siteDir, snapshot);
 }
 
@@ -44686,7 +42533,7 @@ function tableGroup(table, prefix) {
   const core = CORE[rest];
   if (core)
     return core;
-  if (COMMERCE_PREFIXES.some((p2) => rest.startsWith(p2)))
+  if (COMMERCE_PREFIXES.some((p) => rest.startsWith(p)))
     return "commerce";
   return "plugins";
 }
@@ -44707,13 +42554,13 @@ function groupTables(tables, prefix) {
 
 // packages/core/dist/db/searchReplace.js
 function urlReplacePairs(fromUrl, toUrl) {
-  const to2 = toUrl.replace(/\/$/, "");
+  const to = toUrl.replace(/\/$/, "");
   const pairs = [];
   for (const from of urlVariants(fromUrl)) {
-    if (from === to2)
+    if (from === to)
       continue;
-    pairs.push([from, to2]);
-    pairs.push([from.replace(/\//g, "\\/"), to2.replace(/\//g, "\\/")]);
+    pairs.push([from, to]);
+    pairs.push([from.replace(/\//g, "\\/"), to.replace(/\//g, "\\/")]);
   }
   return pairs;
 }
@@ -44722,8 +42569,8 @@ function searchReplaceScript(params) {
     db: params.db,
     tables: params.tables,
     prefix: params.tablePrefix,
-    from: params.pairs.map((p2) => p2[0]),
-    to: params.pairs.map((p2) => p2[1])
+    from: params.pairs.map((p) => p[0]),
+    to: params.pairs.map((p) => p[1])
   }), "utf-8").toString("base64");
   return `<?php
 error_reporting(E_ALL & ~E_DEPRECATED);
@@ -44830,7 +42677,7 @@ async function readRemoteDbCredentials(sftp, docroot) {
     user: assertValid("database user", v2.dbUser, isValidDbIdentifier),
     password: v2.dbPassword,
     host: assertValid("database host", v2.dbHost ?? "localhost", isValidDbHost),
-    tablePrefix: assertValid("table prefix", v2.tablePrefix ?? "wp_", (p2) => /^[A-Za-z0-9_]{1,32}$/.test(p2))
+    tablePrefix: assertValid("table prefix", v2.tablePrefix ?? "wp_", (p) => /^[A-Za-z0-9_]{1,32}$/.test(p))
   };
 }
 function isLocalDbHost(dbHost) {
@@ -45019,8 +42866,8 @@ RewriteRule ^(.*)$ ${base}/wp-content/uploads/$1 [R=302,L]
 </IfModule>
 `;
 }
-function phpString(s3) {
-  return `'${s3.replace(/[\\']/g, (c) => `\\${c}`)}'`;
+function phpString(s) {
+  return `'${s.replace(/[\\']/g, (c) => `\\${c}`)}'`;
 }
 function devMuPlugin(productionUrl) {
   return `<?php
@@ -45140,12 +42987,12 @@ var Ddev = class {
     this.launcher = options.launcher ?? detachedLauncher;
     this.platform = options.platform ?? process.platform;
   }
-  ddev(cwd, args, io2 = {}) {
+  ddev(cwd, args, io = {}) {
     this.log.debug(`ddev ${args.join(" ")}`);
-    return this.runner.run(this.binary, args, { cwd, env: this.env, ...io2 });
+    return this.runner.run(this.binary, args, { cwd, env: this.env, ...io });
   }
-  async must(cwd, args, what, io2) {
-    const r = await this.ddev(cwd, args, io2);
+  async must(cwd, args, what, io) {
+    const r = await this.ddev(cwd, args, io);
     if (r.code !== 0) {
       throw new LocalDockError(`${what} failed: ${(r.stderr || r.stdout).trim() || `exit ${r.code}`}`, "DOCKER_START_FAILED");
     }
@@ -45219,7 +43066,7 @@ var Ddev = class {
   async runningProjects() {
     const r = await this.runner.run(this.binary, ["list", "-j"], { cwd: os3.homedir(), env: this.env });
     const list = jsonLines(r.stdout).map((o) => o["raw"]).find(Array.isArray);
-    return (list ?? []).filter((p2) => p2.status === "running" && typeof p2.name === "string").map((p2) => p2.name);
+    return (list ?? []).filter((p) => p.status === "running" && typeof p.name === "string").map((p) => p.name);
   }
   /** Stop DDEV's shared services (router, SSH agent). Only call it when no project is running: it stops those too. */
   async poweroff() {
@@ -45406,8 +43253,8 @@ var Ddev = class {
    * runs inside WordPress so serialized objects are handled too).
    */
   async searchReplace(projectDir, pairs) {
-    for (const [from, to2] of pairs) {
-      await this.must(projectDir, ["wp", "search-replace", from, to2, "--all-tables-with-prefix", "--skip-columns=guid", "--precise", "--quiet"], "wp search-replace");
+    for (const [from, to] of pairs) {
+      await this.must(projectDir, ["wp", "search-replace", from, to, "--all-tables-with-prefix", "--skip-columns=guid", "--precise", "--quiet"], "wp search-replace");
     }
   }
   /** Stream a SQL file into the local database (no DROP of other tables). */
@@ -45415,8 +43262,8 @@ var Ddev = class {
     await this.must(projectDir, ["exec", "-s", "db", "mysql", `-u${DDEV_DB.user}`, `-p${DDEV_DB.password}`, DDEV_DB.name], "Local SQL import", { stdin: createReadStream3(sqlFile) });
   }
 };
-function normalizeStatus(s3) {
-  switch ((s3 ?? "").toLowerCase()) {
+function normalizeStatus(s) {
+  switch ((s ?? "").toLowerCase()) {
     case "running":
       return "running";
     case "stopped":
@@ -45430,7 +43277,7 @@ function normalizeStatus(s3) {
     case "":
       return "unknown";
     default:
-      return /stopped|not running/i.test(s3 ?? "") ? "stopped" : "unknown";
+      return /stopped|not running/i.test(s ?? "") ? "stopped" : "unknown";
   }
 }
 function ddevInstallLocations(platform = process.platform, env = process.env, home2 = os3.homedir()) {
@@ -45484,20 +43331,20 @@ function windowsDirs(env, home2) {
   };
 }
 async function firstExisting(paths) {
-  for (const p2 of paths) {
+  for (const p of paths) {
     try {
-      await access(p2);
-      return p2;
+      await access(p);
+      return p;
     } catch {
     }
   }
   return void 0;
 }
-function sleep(ms2, signal) {
+function sleep(ms, signal) {
   return new Promise((resolve5) => {
     if (signal?.aborted)
       return resolve5();
-    const timer = setTimeout(done, ms2);
+    const timer = setTimeout(done, ms);
     signal?.addEventListener("abort", done, { once: true });
     function done() {
       clearTimeout(timer);
@@ -45508,7 +43355,7 @@ function sleep(ms2, signal) {
 }
 
 // packages/core/dist/operations/fileSync.js
-import * as fs9 from "node:fs/promises";
+import * as fs8 from "node:fs/promises";
 async function requireState(siteDir) {
   const state = await readSiteState(siteDir);
   if (!state)
@@ -45524,7 +43371,7 @@ async function computeSiteChanges(ctx, siteDir, exclude = {}, options = {}) {
   ctx.progress({ phase: "scan", message: "Scanning server files\u2026" });
   const remote = await listRemoteFiles(ctx.shell, state.docroot, matcher, { signal: ctx.signal });
   const only = options.only ? new Set(options.only.map(normalizeRelPath)) : null;
-  const toHash = reuseBaselineHashes(remote, state.files).filter((p2) => !only || only.has(p2));
+  const toHash = reuseBaselineHashes(remote, state.files).filter((p) => !only || only.has(p));
   if (toHash.length > 0) {
     ctx.progress({ phase: "scan", message: `Checking ${toHash.length} changed server file(s)\u2026`, current: 0, total: toHash.length });
     const hashes = await hashRemoteFiles(ctx.shell, state.docroot, toHash, {
@@ -45533,19 +43380,19 @@ async function computeSiteChanges(ctx, siteDir, exclude = {}, options = {}) {
     });
     let touched = 0;
     for (const [rel, h] of hashes) {
-      const f2 = remote.get(rel);
-      f2.hash = h;
+      const f = remote.get(rel);
+      f.hash = h;
       const base = state.files[rel];
-      if (base && base.hash === h && base.size === f2.size && base.remoteMtime !== f2.mtime) {
-        base.remoteMtime = f2.mtime;
+      if (base && base.hash === h && base.size === f.size && base.remoteMtime !== f.mtime) {
+        base.remoteMtime = f.mtime;
         touched++;
       }
     }
     if (touched > 0)
       await writeSiteState(siteDir, state);
   }
-  const remoteHashes = new Map([...remote].filter(([, f2]) => f2.hash !== void 0).map(([p2, f2]) => [p2, f2.hash]));
-  const entries = computeChangeSet(new Map(Object.entries(state.files).map(([p2, e]) => [p2, e.hash])), new Map([...local].map(([p2, f2]) => [p2, f2.hash])), remoteHashes);
+  const remoteHashes = new Map([...remote].filter(([, f]) => f.hash !== void 0).map(([p, f]) => [p, f.hash]));
+  const entries = computeChangeSet(new Map(Object.entries(state.files).map(([p, e]) => [p, e.hash])), new Map([...local].map(([p, f]) => [p, f.hash])), remoteHashes);
   if (!only)
     await writeServerSnapshot(siteDir, { checkedAt: (/* @__PURE__ */ new Date()).toISOString(), changed: serverDifferences(state.files, remoteHashes) });
   return { state, entries, local, remote };
@@ -45560,7 +43407,7 @@ async function localSiteChanges(siteDir, options = {}) {
     return options.since.local;
   };
   const [local, snapshot] = await Promise.all([scan(), readServerSnapshot(siteDir)]);
-  const entries = computeChangeSet(new Map(Object.entries(state.files).map(([p2, e]) => [p2, e.hash])), new Map([...local].map(([p2, f2]) => [p2, f2.hash])), serverHashes(state.files, snapshot));
+  const entries = computeChangeSet(new Map(Object.entries(state.files).map(([p, e]) => [p, e.hash])), new Map([...local].map(([p, f]) => [p, f.hash])), serverHashes(state.files, snapshot));
   return { entries, serverCheckedAt: snapshot?.checkedAt ?? null, local };
 }
 function selectEntries(changes, paths, direction, allowConflicts) {
@@ -45593,7 +43440,7 @@ async function pushFiles(ctx, siteDir, paths, options = {}) {
       const localFile = localJoin(siteDir, e.path);
       const remoteFile = remoteJoin(docroot, e.path);
       await ctx.sftp.upload(localFile, remoteFile);
-      const [rst, lst] = await Promise.all([ctx.sftp.stat(remoteFile), fs9.stat(localFile)]);
+      const [rst, lst] = await Promise.all([ctx.sftp.stat(remoteFile), fs8.stat(localFile)]);
       state.files[e.path] = {
         hash: changes.local.get(e.path)?.hash ?? await sha1File(localFile),
         size: lst.size,
@@ -45618,7 +43465,7 @@ async function pushFiles(ctx, siteDir, paths, options = {}) {
     if (ctx.asRoot && result.transferred.length > 0) {
       const account = assertValid("cPanel account", options.account ?? state.account, isValidCpanelUser);
       await chownToAccount(ctx, account, docroot, [
-        ...result.transferred.map((p2) => remoteJoin(docroot, p2)),
+        ...result.transferred.map((p) => remoteJoin(docroot, p)),
         ...[...madeDirs].filter((d) => d.startsWith(docroot + "/"))
       ]);
     }
@@ -45630,9 +43477,9 @@ async function pushFiles(ctx, siteDir, paths, options = {}) {
   return result;
 }
 async function chownToAccount(ctx, account, docroot, paths) {
-  const inside = paths.filter((p2) => p2.startsWith(docroot + "/"));
-  for (let i = 0; i < inside.length; i += 200) {
-    const batch = inside.slice(i, i + 200);
+  const inside = paths.filter((p) => p.startsWith(docroot + "/"));
+  for (let i2 = 0; i2 < inside.length; i2 += 200) {
+    const batch = inside.slice(i2, i2 + 200);
     const res = await ctx.shell.exec(`chown -h ${shq(`${account}:${account}`)} -- ${batch.map(shq).join(" ")}`);
     if (res.code !== 0) {
       ctx.logger.warn(`chown failed for some files: ${res.stderr.trim()}`);
@@ -45655,7 +43502,7 @@ async function pullFiles(ctx, siteDir, paths, options = {}) {
     result.transferred.push(...Object.keys(down.files));
     result.failed.push(...down.failed);
     const del = await mapLimit(deletes, ctx.concurrency, async (e) => {
-      await fs9.rm(localJoin(siteDir, e.path), { force: true });
+      await fs8.rm(localJoin(siteDir, e.path), { force: true });
       delete state.files[e.path];
       result.deleted.push(e.path);
       options.onFile?.(e.path);
@@ -45684,14 +43531,14 @@ function downloadFiles(ctx, siteDir, docroot, files, onFile) {
 }
 
 // packages/core/dist/operations/site.js
-import * as fs10 from "node:fs/promises";
+import * as fs9 from "node:fs/promises";
 import * as os4 from "node:os";
 import * as path11 from "node:path";
 var PROJECT_SCAFFOLD_ENTRIES = /* @__PURE__ */ new Set([".git", ".orca", ".gitignore", ".gitattributes", ".DS_Store", "Thumbs.db", ".vscode", ".idea"]);
 var IGNORABLE_PROJECT_ENTRIES = /* @__PURE__ */ new Set([LOCALDOCK_DIR, ...PROJECT_SCAFFOLD_ENTRIES]);
 async function isEmptyProject(projectDir) {
   try {
-    return (await fs10.readdir(projectDir)).every((e) => IGNORABLE_PROJECT_ENTRIES.has(e));
+    return (await fs9.readdir(projectDir)).every((e) => IGNORABLE_PROJECT_ENTRIES.has(e));
   } catch {
     return true;
   }
@@ -45728,9 +43575,9 @@ function phpVersionFromHtaccess(content) {
   for (const line of content.split("\n")) {
     if (line.trim().startsWith("#"))
       continue;
-    const m2 = /x-httpd-(?:ea-|alt-)?php(\d)(\d)(?!\d)/i.exec(line);
-    if (m2)
-      return `${m2[1]}.${m2[2]}`;
+    const m = /x-httpd-(?:ea-|alt-)?php(\d)(\d)(?!\d)/i.exec(line);
+    if (m)
+      return `${m[1]}.${m[2]}`;
   }
   return void 0;
 }
@@ -45806,7 +43653,7 @@ async function pullSite(ctx, opts) {
   await writeLocalFiles(opts.projectDir, state);
   ctx.progress({ phase: "ddev", message: "Configuring DDEV\u2026" });
   const versions = await detectServerVersions(ctx).catch(() => ({}));
-  const sitePhp = await fs10.readFile(path11.join(opts.projectDir, ".htaccess"), "utf-8").then(phpVersionFromHtaccess, () => void 0);
+  const sitePhp = await fs9.readFile(path11.join(opts.projectDir, ".htaccess"), "utf-8").then(phpVersionFromHtaccess, () => void 0);
   await ctx.ddev.configure(opts.projectDir, { projectName: opts.site.domain, phpVersion: sitePhp ?? versions.php, database: versions.database });
   if (opts.start) {
     await startSite(ctx, opts.projectDir, { importDump: true });
@@ -45827,24 +43674,24 @@ function dumpPath(projectDir) {
   return path11.join(projectDir, LOCALDOCK_DIR, "db.sql");
 }
 async function writeLocalFiles(projectDir, state) {
-  await fs10.writeFile(path11.join(projectDir, "wp-config.php"), localWpConfig(state.tablePrefix), { mode: 384 });
+  await fs9.writeFile(path11.join(projectDir, "wp-config.php"), localWpConfig(state.tablePrefix), { mode: 384 });
   await writeDevMuPlugin(projectDir, state);
   const uploads = path11.join(projectDir, "wp-content", "uploads");
-  await fs10.mkdir(uploads, { recursive: true });
-  await fs10.writeFile(path11.join(uploads, ".htaccess"), uploadsProxyHtaccess(state.productionUrl));
+  await fs9.mkdir(uploads, { recursive: true });
+  await fs9.writeFile(path11.join(uploads, ".htaccess"), uploadsProxyHtaccess(state.productionUrl));
   const htaccess = path11.join(projectDir, ".htaccess");
   try {
-    const content = await fs10.readFile(htaccess, "utf-8");
+    const content = await fs9.readFile(htaccess, "utf-8");
     const clean = sanitizeHtaccess(content);
     if (clean !== content)
-      await fs10.writeFile(htaccess, clean);
+      await fs9.writeFile(htaccess, clean);
   } catch {
   }
 }
 async function writeDevMuPlugin(projectDir, state) {
   const mu = path11.join(projectDir, "wp-content", "mu-plugins");
-  await fs10.mkdir(mu, { recursive: true });
-  await fs10.writeFile(path11.join(mu, "localdock-dev.php"), devMuPlugin(state.productionUrl));
+  await fs9.mkdir(mu, { recursive: true });
+  await fs9.writeFile(path11.join(mu, "localdock-dev.php"), devMuPlugin(state.productionUrl));
 }
 async function startSite(ctx, projectDir, opts = {}) {
   const state = await requireState(projectDir);
@@ -45890,11 +43737,11 @@ async function pushDatabase(ctx, projectDir, groups) {
   if (creds.tablePrefix !== state.tablePrefix) {
     throw new LocalDockError(`The live table prefix (${creds.tablePrefix}) differs from the pulled one (${state.tablePrefix}).`, "CONFLICT_DETECTED", false);
   }
-  const tmp = await fs10.mkdtemp(path11.join(os4.tmpdir(), "localdock-push-"));
+  const tmp = await fs9.mkdtemp(path11.join(os4.tmpdir(), "localdock-push-"));
   const file2 = path11.join(tmp, "push.sql");
   try {
     const byGroup = groupTables(await ctx.ddev.listTables(projectDir), state.tablePrefix);
-    const tables = groups.flatMap((g2) => byGroup[g2]);
+    const tables = groups.flatMap((g) => byGroup[g]);
     if (tables.length === 0)
       throw new LocalDockError("No tables in the selected groups", "NOT_FOUND", false);
     ctx.progress({ phase: "database", message: `Exporting ${tables.length} local table(s)\u2026` });
@@ -45913,7 +43760,7 @@ async function pushDatabase(ctx, projectDir, groups) {
       throw err;
     }
   } finally {
-    await fs10.rm(tmp, { recursive: true, force: true });
+    await fs9.rm(tmp, { recursive: true, force: true });
   }
 }
 async function rollbackDatabase(ctx, projectDir, backupPath) {
@@ -45931,13 +43778,13 @@ async function pullDatabase(ctx, projectDir) {
 }
 
 // packages/core/dist/operations/reset.js
-import { promises as fs11 } from "node:fs";
+import { promises as fs10 } from "node:fs";
 import * as path12 from "node:path";
 async function planProjectReset(projectDir) {
   const dir = path12.resolve(projectDir);
   let entries;
   try {
-    entries = await fs11.readdir(dir);
+    entries = await fs10.readdir(dir);
   } catch {
     throw new LocalDockError(`No such folder: ${dir}`, "NOT_FOUND", false);
   }
@@ -45960,7 +43807,7 @@ async function resetProject(plan, ddev, onProgress = () => {
   }
   for (const entry of plan.remove) {
     onProgress(`Deleting ${entry}`);
-    await fs11.rm(path12.join(plan.projectDir, entry), { recursive: true, force: true, maxRetries: 3 });
+    await fs10.rm(path12.join(plan.projectDir, entry), { recursive: true, force: true, maxRetries: 3 });
   }
 }
 
@@ -46068,8 +43915,8 @@ function groupLabel(path15) {
 var HOST_LABELS_KEY = "hostLabels";
 var BINDINGS_KEY = "siteBindings";
 var PULLS_KEY = "unfinishedPulls";
-function bindingOf(s3) {
-  return { hostId: s3.hostId, account: s3.account, domain: s3.domain, docroot: s3.docroot, productionUrl: s3.productionUrl, tablePrefix: s3.tablePrefix };
+function bindingOf(s) {
+  return { hostId: s.hostId, account: s.account, domain: s.domain, docroot: s.docroot, productionUrl: s.productionUrl, tablePrefix: s.tablePrefix };
 }
 var SYNC_ROWS_MS = 300;
 var STEP_NAMES = {
@@ -46086,8 +43933,8 @@ var NOT_CONNECTED = new Proxy({}, {
 function hostSummary(h) {
   return { id: h.id, label: h.label, detail: `${h.username}@${h.host}${h.port === 22 ? "" : `:${h.port}`}`, connected: h.connected };
 }
-function siteSummary(s3) {
-  return { account: s3.account, domain: s3.domain, docroot: s3.docroot, wpVersion: s3.wpVersion, aliases: s3.aliases };
+function siteSummary(s) {
+  return { account: s.account, domain: s.domain, docroot: s.docroot, wpVersion: s.wpVersion, aliases: s.aliases };
 }
 var LocalDockController = class {
   constructor(deps) {
@@ -46368,8 +44215,8 @@ var LocalDockController = class {
       logger: this.logger,
       signal: this.abort.signal,
       concurrency: this.deps.concurrency ?? 12,
-      progress: (u2) => {
-        this.job = { title, message: u2.message, current: u2.current, total: u2.total, cancellable };
+      progress: (u) => {
+        this.job = { title, message: u.message, current: u.current, total: u.total, cancellable };
         this.emit();
       }
     };
@@ -46394,7 +44241,7 @@ var LocalDockController = class {
   }
   async pull(hostId, account, domain2, includeUploads) {
     const project = await this.requireProject();
-    const site = this.discovered?.hostId === hostId ? this.discovered.sites.find((s3) => s3.account === account && s3.domain === domain2) : void 0;
+    const site = this.discovered?.hostId === hostId ? this.discovered.sites.find((s) => s.account === account && s.domain === domain2) : void 0;
     if (!site) throw new LocalDockError("Scan the server again; that site is not in the current list.", "NOT_FOUND", false);
     await this.runPull(project, { hostId, account: site.account, domain: site.domain, docroot: site.docroot, includeUploads }, siteSummary(site), false);
   }
@@ -46456,27 +44303,27 @@ var LocalDockController = class {
     await this.bind(project.path, result.state);
     await this.forgetPull(project.path);
     this.discovered = null;
-    this.notice = result.failed.length ? { kind: "error", text: `Pulled ${result.fileCount - result.failed.length} of ${result.fileCount} files. ${result.failed.length} failed: ${result.failed.slice(0, 3).map((f2) => f2.path).join(", ")}\u2026` } : { kind: "success", text: installed ? `Pulled ${domain2} and started it with DDEV.` : ddev.version === null ? `Pulled ${domain2}, files and database. Install DDEV, then Start loads the database locally.` : `Pulled ${domain2}, files and database. Docker isn\u2019t running yet; Start loads the database locally once it is.` };
+    this.notice = result.failed.length ? { kind: "error", text: `Pulled ${result.fileCount - result.failed.length} of ${result.fileCount} files. ${result.failed.length} failed: ${result.failed.slice(0, 3).map((f) => f.path).join(", ")}\u2026` } : { kind: "success", text: installed ? `Pulled ${domain2} and started it with DDEV.` : ddev.version === null ? `Pulled ${domain2}, files and database. Install DDEV, then Start loads the database locally.` : `Pulled ${domain2}, files and database. Docker isn\u2019t running yet; Start loads the database locally once it is.` };
     await this.deps.host.notify("LocalDock", `Pulled ${domain2}`).catch(() => {
     });
     await (this.here(project.path) ? this.refreshTracking(result.state) : this.refresh());
   }
   async refreshTracking(state) {
     const project = await this.requireProject();
-    const s3 = state ?? await readSiteState(project.path);
-    if (!s3) return this.refresh();
+    const s = state ?? await readSiteState(project.path);
+    if (!s) return this.refresh();
     const prev = this.view.view === "tracking" && this.trackingDir === project.path ? this.view : null;
     this.trackingDir = project.path;
     this.setView({
       view: "tracking",
       site: {
-        domain: s3.domain,
-        productionUrl: s3.productionUrl,
-        account: s3.account,
-        hostId: s3.hostId,
-        hostLabel: await this.hostLabel(s3.hostId) ?? "SSH host",
-        pulledAt: s3.pulledAt,
-        lastPushedAt: s3.lastPushedAt
+        domain: s.domain,
+        productionUrl: s.productionUrl,
+        account: s.account,
+        hostId: s.hostId,
+        hostLabel: await this.hostLabel(s.hostId) ?? "SSH host",
+        pulledAt: s.pulledAt,
+        lastPushedAt: s.lastPushedAt
       },
       ddev: await this.ddevInfo(project.path),
       changes: prev?.changes ?? null,
@@ -46536,7 +44383,7 @@ var LocalDockController = class {
     const matcher = new PathMatcher(excludePatterns());
     let timer;
     try {
-      const w2 = watchFiles(dir, { recursive: true }, (_event, name) => {
+      const w = watchFiles(dir, { recursive: true }, (_event, name) => {
         const rel = name && String(name).split(path13.sep).join("/");
         if (!rel || matcher.excludes(rel)) return;
         if (this.localFiles?.dir === dir) this.localFiles.changed.add(rel);
@@ -46544,9 +44391,9 @@ var LocalDockController = class {
         clearTimeout(timer);
         timer = setTimeout(() => void this.updateLocalChanges(dir), 1500);
       });
-      w2.on("error", () => {
+      w.on("error", () => {
       });
-      this.watcher = { dir, close: () => (clearTimeout(timer), w2.close()) };
+      this.watcher = { dir, close: () => (clearTimeout(timer), w.close()) };
     } catch (err) {
       this.localFiles = null;
       this.logger.warn(`Watching ${dir} for changes: ${err.message}`);
@@ -46593,7 +44440,7 @@ var LocalDockController = class {
       const rows = this.syncingRows(dir, paths);
       let r;
       try {
-        const onFile = (p2) => rows.done(p2);
+        const onFile = (p) => rows.done(p);
         r = direction === "push" ? await pushFiles(ctx, dir, paths, { allowConflicts, onFile }) : await pullFiles(ctx, dir, paths, { allowConflicts, onFile });
       } finally {
         rows.stop();
@@ -46628,9 +44475,9 @@ var LocalDockController = class {
     };
     update((row) => queued.has(row.path) ? { ...row, syncing: true } : row);
     return {
-      done: (p2) => {
-        if (!queued.has(p2)) return;
-        finished.add(p2);
+      done: (p) => {
+        if (!queued.has(p)) return;
+        finished.add(p);
         timer ??= setTimeout(flush, SYNC_ROWS_MS);
       },
       stop: () => {
@@ -46731,7 +44578,7 @@ var LocalDockController = class {
   async loadDbGroups() {
     const project = await this.requireProject();
     const groups = await localTableGroups(this.deps.ddev, project.path);
-    const options = Object.keys(TABLE_GROUPS).filter((g2) => groups[g2].length > 0).map((g2) => ({ id: g2, ...TABLE_GROUPS[g2], tables: groups[g2].length }));
+    const options = Object.keys(TABLE_GROUPS).filter((g) => groups[g].length > 0).map((g) => ({ id: g, ...TABLE_GROUPS[g], tables: groups[g].length }));
     if (this.view.view === "tracking") {
       this.view = { ...this.view, dbGroups: options };
       this.emit();
@@ -46773,8 +44620,8 @@ var LocalDockController = class {
    * database push's URL rewrite at another domain.
    */
   bindingKey(dir) {
-    const p2 = path13.resolve(dir);
-    return process.platform === "win32" ? p2.toLowerCase() : p2;
+    const p = path13.resolve(dir);
+    return process.platform === "win32" ? p.toLowerCase() : p;
   }
   async bind(dir, state) {
     const all = await this.deps.host.storageGet(BINDINGS_KEY) ?? {};
@@ -46894,11 +44741,11 @@ var PluginOrcaHost = class {
     const ctx = await this.orca.host.call("workspace.readContext");
     if (!ctx?.workspaceId) return null;
     const { workspaces } = await this.orca.host.call("workspace.list");
-    const ws2 = workspaces.find((w2) => w2.id === ctx.workspaceId);
-    if (!ws2) return null;
-    const name = ws2.project ?? ws2.name;
-    if (ws2.hostId !== null && ws2.hostId !== "local") return { path: ws2.path, name, remote: true };
-    return { path: path14.resolve(ws2.path), name };
+    const ws = workspaces.find((w) => w.id === ctx.workspaceId);
+    if (!ws) return null;
+    const name = ws.project ?? ws.name;
+    if (ws.hostId !== null && ws.hostId !== "local") return { path: ws.path, name, remote: true };
+    return { path: path14.resolve(ws.path), name };
   }
   /**
    * The Host aliases in the user's ~/.ssh/config. Orca doesn't share its SSH
@@ -47059,9 +44906,9 @@ function startWorker(orca, host) {
   const ctl = new LocalDockController({
     host,
     ddev: new Ddev(),
-    publish: (s3) => {
-      posts.publish(s3);
-      status(s3);
+    publish: (s) => {
+      posts.publish(s);
+      status(s);
     }
   });
   orca.panels.handle(REQUEST_STATE, async () => toJson(posts.latest() ?? await ctl.dispatch({ type: "refresh" })));
